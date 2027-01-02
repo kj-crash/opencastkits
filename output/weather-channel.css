@@ -1,0 +1,140 @@
+/* Broadcast pacing and hierarchy, using the selected OpenCastKits theme. */
+body .stage.weather-context .weather-card.wx-broadcast{
+ --wx-bg:var(--desk-bg,var(--bg));--wx-panel:var(--desk-panel,var(--panel));--wx-ink:var(--desk-ink,var(--text));--wx-muted:var(--desk-muted,var(--text-soft));--wx-accent:var(--desk-accent,var(--accent));--wx-line:var(--desk-line,var(--line));--wx-font:var(--desk-font,var(--font));
+ display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:clamp(54px,9vh,100px) auto auto minmax(0,1fr) auto auto;gap:0;padding:0;isolation:isolate;background:var(--wx-bg)!important;color:var(--wx-ink);font-family:var(--wx-font);text-align:left;
+}
+body .wx-broadcast::before{content:''!important;position:absolute!important;inset:0!important;width:auto!important;height:auto!important;background:radial-gradient(ellipse at 5% 60%,color-mix(in srgb,var(--wx-accent) 10%,transparent),transparent 65%)!important;pointer-events:none;z-index:-1}
+body .weather-card.wx-broadcast .weather-head{position:static;inset:auto;grid-row:1;height:auto;padding:0 3vw;grid-template-columns:minmax(0,1fr) minmax(0,30%);border-bottom:2px solid var(--wx-accent);background:var(--wx-panel);gap:2vw;display:grid;align-items:center}
+body .wx-broadcast #weather-lifecycle{position:absolute;z-index:5;top:clamp(64px,10vh,110px);left:3vw;right:3vw;padding:12px 16px;background:color-mix(in srgb,var(--wx-panel) 96%,var(--wx-accent));border:1px solid var(--wx-accent);box-shadow:0 12px 28px #0005;color:var(--wx-ink)}
+body .wx-broadcast #weather-lifecycle[hidden]{display:none!important}
+body .wx-broadcast #weather-lifecycle .kiosk-state{margin:0;max-width:none;gap:16px;align-items:center}
+body .wx-broadcast #weather-lifecycle .kiosk-state-mark{width:52px;height:52px;font-size:38px}
+body .wx-broadcast #weather-lifecycle .kiosk-kicker{margin:0 0 4px;color:var(--wx-accent)}
+body .wx-broadcast #weather-lifecycle .kiosk-state h2{font-size:clamp(20px,2.4vw,38px);line-height:1.05;margin:0}
+body .wx-broadcast #weather-lifecycle .kiosk-empty{margin:5px 0 0;color:var(--wx-muted);font-size:clamp(13px,1.2vw,19px);line-height:1.3}
+body .wx-broadcast #weather-lifecycle .kiosk-now-playing-actions{margin-top:10px}
+body .wx-broadcast .weather-source{font:700 clamp(13px,1.65vw,30px) var(--wx-font);color:var(--wx-ink);letter-spacing:-.035em;white-space:nowrap;display:flex;align-items:center;gap:.7em}
+.wx-broadcast .weather-source b{background:var(--wx-accent);color:var(--wx-bg);padding:.23em .38em;letter-spacing:-.1em;font-size:1.2em}.wx-broadcast .weather-source span{font-weight:500;letter-spacing:.15em;font-size:.65em;color:var(--wx-muted);border-left:1px solid var(--wx-line);padding-left:1em}
+body .wx-broadcast .weather-clock{order:-1;margin-right:auto;font-family:var(--wx-font);font-weight:700;font-size:clamp(15px,var(--weather-clock-size,3vw),6vh);color:var(--wx-ink);text-align:left;letter-spacing:-.04em;white-space:nowrap}
+body .wx-broadcast .weather-copy{display:none!important}
+body .wx-broadcast .channel-warning{position:static;grid-row:2;height:auto;max-height:19vh;overflow:auto;padding:1vh 3vw;background:#742418;color:#fff1e4;border-bottom:2px solid #ffbe79;display:block}
+body .wx-broadcast .channel-warning strong{font:700 clamp(18px,2.2vw,32px) var(--wx-font)}body .wx-broadcast .channel-warning>div{font:400 clamp(13px,1.3vw,19px)/1.4 var(--wx-font);max-height:none}
+body .wx-broadcast[data-alert=true]{grid-template-rows:clamp(54px,9vh,100px) minmax(0,clamp(72px,16vh,260px)) auto minmax(0,1fr) auto auto}
+body .wx-broadcast[data-alert=true] .channel-warning{min-height:0;max-height:none;overflow:auto}
+body .wx-broadcast[data-alert=true] .wx-main{min-height:0}
+body .wx-broadcast[data-alert=true] .channel-current{min-height:0;align-content:center}
+body .wx-broadcast[data-alert=true] .channel-icon{max-height:min(17vh,220px)}
+body .wx-broadcast[data-alert=true] .channel-temp{font-size:min(11.5vw,19vh)}
+@media(min-width:701px){
+ body .wx-broadcast[data-alert=true] .wx-main{height:clamp(180px,24vh,420px);min-height:180px}
+ body .wx-broadcast[data-alert=true] .channel-current{position:relative;inset:auto;height:100%;overflow:hidden;align-content:start}
+}
+.wx-heading{grid-row:3;display:flex;align-items:end;justify-content:space-between;padding:2.7vh 3vw 2vh;gap:2vw}.wx-heading p{margin:0 0 .5em;color:var(--wx-accent);font-size:clamp(10px,.85vw,17px);font-weight:700;letter-spacing:.19em}.wx-heading h1{display:inline-block;width:fit-content;max-width:100%;font:700 clamp(26px,3.5vw,68px)/1.06 var(--wx-font);letter-spacing:-.05em;margin:0}.wx-heading h1:focus-visible{outline:0;text-decoration-line:underline;text-decoration-style:dashed;text-decoration-thickness:3px;text-decoration-color:var(--wx-accent);text-underline-offset:.18em}.wx-heading small{display:block;margin-top:.35em;color:var(--wx-muted);font-size:clamp(12px,1vw,18px)}.wx-heading>span{font-size:clamp(10px,.75vw,15px);color:var(--wx-muted);text-align:right;max-width:35%}
+.wx-main{grid-row:4;min-height:0;position:relative;margin:0 3vw 2vh;border-top:1px solid var(--wx-line);border-bottom:1px solid var(--wx-line)}
+body .wx-broadcast .wx-panel{position:absolute;inset:0;width:auto;height:auto;padding:2.5vh 0;box-sizing:border-box;overflow:auto;background:transparent;border:0;display:block}
+body .wx-broadcast .channel-current{display:grid;grid-template-columns:48% 1fr;gap:4vw;align-items:center}
+.wx-observation{display:grid;grid-template-columns:38% 1fr;align-items:center;column-gap:1.5vw;row-gap:1vh}.wx-observation>span{grid-column:1/-1;font-size:clamp(11px,1vw,19px);color:var(--wx-muted)}
+body .wx-broadcast .channel-icon{width:100%;height:clamp(90px,17vh,220px);max-height:none;filter:drop-shadow(0 8px 18px #0003)}body .wx-broadcast .channel-temp{font:700 clamp(60px,11.5vw,19vh)/1 var(--wx-font);letter-spacing:-.08em;color:var(--wx-ink);white-space:nowrap}.wx-broadcast .channel-temp small{font-size:.3em;letter-spacing:-.04em;vertical-align:top;line-height:1.7}
+body .wx-broadcast .channel-condition{grid-column:1/-1;font:500 clamp(24px,3vw,52px)/1.1 var(--wx-font);margin:1vh 0;letter-spacing:-.04em}
+.wx-readings{border-left:1px solid var(--wx-line);padding-left:3vw;min-width:0}
+body .wx-broadcast .channel-metrics{display:grid;grid-template-columns:1fr;gap:0;margin:0}body .wx-broadcast .channel-metrics>div{display:flex;justify-content:space-between;align-items:baseline;gap:1em;border-bottom:1px solid var(--wx-line);padding:1.1vh 0}
+body .wx-broadcast .channel-metrics span{font:400 clamp(15px,1.7vw,30px) var(--wx-font);color:var(--wx-muted);text-transform:none;letter-spacing:0}body .wx-broadcast .channel-metrics strong{font:700 clamp(17px,2vw,36px) var(--wx-font);color:var(--wx-ink);white-space:nowrap}
+body .wx-broadcast .channel-outlook{font:400 clamp(12px,1.2vw,21px)/1.4 var(--wx-font);color:var(--wx-muted);margin:1.5vh 0 0;max-height:10vh;overflow:auto}
+body .wx-broadcast #channel-hours,body .wx-broadcast #channel-days{height:100%;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1vw}
+body .wx-broadcast #channel-days{grid-template-columns:repeat(5,minmax(0,1fr))}
+body .wx-broadcast .channel-hour,body .wx-broadcast .channel-day{position:static;padding:1.8vh 1vw;display:flex;flex-direction:column;justify-content:space-around;align-items:center;gap:1vh;min-height:0;height:auto;background:var(--wx-panel);border:1px solid var(--wx-line);border-top:4px solid var(--wx-accent);border-radius:var(--desk-radius,0px);text-align:center}
+body .wx-broadcast .channel-hour time,body .wx-broadcast .channel-day h3{font:700 clamp(14px,1.7vw,30px) var(--wx-font);color:var(--wx-accent);margin:0;letter-spacing:.01em;white-space:nowrap}
+body .wx-broadcast .channel-hour svg,body .wx-broadcast .channel-day svg{width:clamp(40px,6.5vw,120px);height:clamp(40px,9vh,110px);flex-shrink:0}
+body .wx-broadcast .channel-hour strong{font:700 clamp(26px,4vw,72px)/1 var(--wx-font);color:var(--wx-ink)}body .wx-broadcast .channel-hour>span,body .wx-broadcast .channel-day>p{font:400 clamp(12px,1.25vw,23px)/1.3 var(--wx-font);color:var(--wx-ink);margin:0}
+body .wx-broadcast .channel-hour small,body .wx-broadcast .channel-chance{font:400 clamp(11px,1.1vw,20px) var(--wx-font);color:var(--wx-muted)}
+body .wx-broadcast .channel-highlow{display:flex;gap:1.5vw;align-items:center}.wx-broadcast .channel-highlow>div{display:grid;gap:.7vh}.wx-broadcast .channel-highlow small{font-size:clamp(9px,.8vw,16px);color:var(--wx-muted)}body .wx-broadcast .channel-highlow b{font:700 clamp(24px,3.3vw,60px)/1 var(--wx-font);color:var(--wx-ink)}body .wx-broadcast .channel-highlow span{font:500 clamp(20px,2.3vw,42px)/1 var(--wx-font);color:var(--wx-muted)}
+body .wx-broadcast .channel-missing{grid-column:1/-1;align-self:center;padding:3vw;color:var(--wx-muted);font:400 clamp(18px,2vw,32px)/1.5 var(--wx-font)}
+body .wx-broadcast #wx-radar-panel{display:grid;grid-template-columns:68% 1fr;gap:2vw}.wx-radar-frame{position:relative;min-height:0;background:var(--wx-panel);border:1px solid var(--wx-line);display:grid;place-items:center;overflow:hidden}.wx-radar-frame>p{padding:2vw;color:var(--wx-muted);font-size:clamp(16px,1.6vw,28px)}
+body .wx-broadcast .weather-radar{display:block;position:absolute;inset:0;width:100%;height:100%;padding:0;object-fit:contain;background:transparent;border:0;border-radius:0;box-shadow:none}
+.wx-radar-copy{align-self:center}.wx-radar-copy>p{font-size:clamp(11px,1vw,18px);letter-spacing:.12em;color:var(--wx-accent)}.wx-radar-copy h2{font:700 clamp(22px,2.7vw,48px)/1.12 var(--wx-font);letter-spacing:-.04em;margin:1vh 0 2vh}.wx-radar-copy>div{font-size:clamp(15px,1.4vw,25px);line-height:1.4}.wx-radar-copy small{display:block;margin-top:3vh;font-size:clamp(11px,1vw,18px);color:var(--wx-muted);line-height:1.5}
+.wx-segments{grid-row:5;display:flex;gap:1vw;padding:0 3vw 1.6vh}.wx-segments button{cursor:pointer;flex:1;min-height:44px;padding:.65em .7em;border:1px solid var(--wx-line);border-radius:var(--desk-radius,0px);background:var(--wx-panel);color:var(--wx-muted);font:500 clamp(11px,1.1vw,20px) var(--wx-font)}.wx-segments button[aria-pressed=true]{color:var(--wx-ink);border-color:var(--wx-accent);box-shadow:inset 0 -3px var(--wx-accent)}.wx-segments #wx-pause{flex:0 0 auto;min-width:64px}.wx-segments button:focus-visible{outline:3px solid var(--wx-accent);outline-offset:3px}
+.wx-footer{grid-row:6;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 2vw;align-items:center;min-height:7vh;padding:1vh 3vw;background:var(--wx-panel);border-top:1px solid var(--wx-accent)}.wx-footer>strong{grid-row:1/3;font-size:clamp(11px,1vw,18px);color:var(--wx-accent);letter-spacing:.1em}.wx-footer>div{font-size:clamp(12px,1.3vw,24px);line-height:1.35;max-height:2.7em;overflow:hidden}.wx-footer>span{font-size:clamp(9px,.65vw,13px);color:var(--wx-muted);letter-spacing:.04em;margin-top:.35em}
+body .wx-broadcast [hidden]{display:none!important}
+@media(max-aspect-ratio:1/1){
+ .wx-heading{padding:2vh 5vw 1.5vh}.wx-heading>span{display:none}.wx-main{margin:0 5vw 1.5vh}.wx-segments{padding:0 5vw 1.5vh;flex-wrap:wrap;gap:6px}.wx-segments button{flex:1 1 40%;font-size:12px;min-height:44px}.wx-segments #wx-pause{flex-basis:100%;min-height:44px}
+ body .wx-broadcast .channel-current{grid-template-columns:1fr;gap:1.5vh;padding:1.5vh 0}.wx-observation{grid-template-columns:30% 1fr;column-gap:5vw;row-gap:0}.wx-observation>span{font-size:10px}.wx-readings{border-left:0;padding:0}body .wx-broadcast .channel-icon{height:80px}body .wx-broadcast .channel-temp{font-size:76px}body .wx-broadcast .channel-condition{font-size:23px;margin:.5vh 0}body .wx-broadcast .channel-metrics{grid-template-columns:1fr 1fr;gap:0 4vw}body .wx-broadcast .channel-metrics>div{padding:.6vh 0}body .wx-broadcast .channel-metrics span{font-size:12px}body .wx-broadcast .channel-metrics strong{font-size:14px}body .wx-broadcast .channel-outlook{font-size:12px;max-height:5vh}
+ body .wx-broadcast #channel-hours,body .wx-broadcast #channel-days{display:flex;flex-direction:column;gap:6px;height:auto}body .wx-broadcast .channel-hour,body .wx-broadcast .channel-day{display:grid;grid-template-columns:1.1fr 42px 1fr 1fr;gap:8px;padding:10px 8px;border-top-width:1px;border-left:3px solid var(--wx-accent);border-radius:0}body .wx-broadcast .channel-hour svg,body .wx-broadcast .channel-day svg{width:38px;height:38px}body .wx-broadcast .channel-hour>span,body .wx-broadcast .channel-day>p{display:none}body .wx-broadcast .channel-hour strong{font-size:25px}body .wx-broadcast .channel-highlow{gap:8px}.wx-broadcast .channel-highlow small{font-size:8px}body .wx-broadcast .channel-highlow b{font-size:22px}body .wx-broadcast .channel-highlow span{font-size:18px}body .wx-broadcast .channel-chance,body .wx-broadcast .channel-hour small{font-size:10px}body .wx-broadcast .channel-day h3,body .wx-broadcast .channel-hour time{font-size:12px}
+ body .wx-broadcast #wx-radar-panel{grid-template-columns:1fr;grid-template-rows:minmax(180px,1fr) auto;gap:10px}.wx-radar-copy>p,.wx-radar-copy h2,.wx-radar-copy small{display:none}.wx-radar-copy>div{font-size:12px}.wx-footer{padding:1vh 5vw;gap:0 3vw}.wx-footer>strong{font-size:9px;max-width:50px}.wx-footer>div{font-size:11px}.wx-footer>span{font-size:8px}
+}
+@media(max-width:700px){
+ /* Phones use one honest reading order. The panel must grow with the
+    narrative; the card owns scrolling when the kiosk rail leaves less room. */
+ body .stage.weather-context .weather-card.wx-broadcast{
+  display:flex;flex-direction:column;align-items:stretch;
+  overflow-y:auto;overflow-x:hidden;
+ }
+ body .wx-broadcast .wx-main{flex:0 0 auto;overflow:visible;min-height:0}
+ body .wx-broadcast .wx-panel{position:static;inset:auto;height:auto;overflow:visible}
+ body .wx-broadcast .wx-segments{flex:0 0 auto}
+ body .wx-broadcast .channel-current{align-items:start}
+ body .wx-broadcast[data-alert=true] .channel-current{min-height:clamp(190px,28vh,320px);align-content:start}
+ body .wx-broadcast .channel-outlook{max-height:none;overflow:visible}
+ /* The ordinary ticker repeats the forecast hierarchy on narrow dedicated
+    Weather. Alerts stay in the main warning band above the heading. */
+ body .wx-broadcast .wx-footer{display:none}
+}
+/* Nest Hub-class landscape: make the current view a complete first-look card.
+   The data stays intact; the hierarchy shares the short stage instead of
+   handing essential forecast copy to an inner scroller. */
+@media(min-width:1000px) and (max-height:760px) and (min-aspect-ratio:3/2){
+ body .wx-broadcast .wx-main{margin-bottom:1vh}
+ body .wx-broadcast .wx-panel{overflow:visible}
+ .wx-heading{padding:1.4vh 3vw 1vh}
+ .wx-heading h1{font-size:clamp(26px,3vw,42px)}
+ body .wx-broadcast .channel-current{grid-template-columns:minmax(0,40%) minmax(0,1fr);gap:1.5vw;padding:1.2vh 0}
+ .wx-observation{grid-template-columns:30% 1fr;column-gap:1vw;row-gap:.45vh}
+ body .wx-broadcast:not([data-alert=true]) .channel-icon{height:15vh}
+ body .wx-broadcast:not([data-alert=true]) .channel-temp{font-size:clamp(64px,10.5vw,116px)}
+ body .wx-broadcast .channel-condition{font-size:clamp(20px,2.3vw,32px);margin:.5vh 0}
+ .wx-observation>span{font-size:clamp(12px,1.05vw,16px)}
+ .wx-readings{padding-left:2vw}
+ body .wx-broadcast .channel-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1.25vw}
+ body .wx-broadcast .channel-metrics>div{padding:.45vh 0}
+ body .wx-broadcast .channel-metrics span{font-size:clamp(14px,1.4vw,18px)}
+ body .wx-broadcast .channel-metrics strong{font-size:clamp(17px,1.7vw,24px)}
+ body .wx-broadcast .channel-outlook{font-size:clamp(14px,1.37vw,19px);line-height:1.3;max-height:none;overflow:visible;margin:.8vh 0 0}
+}
+@media(prefers-reduced-motion:no-preference){.wx-broadcast .wx-panel:not([hidden]){animation:wx-onair .35s ease-out}@keyframes wx-onair{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}
+
+@media(min-width:1000px) and (max-height:760px) and (min-aspect-ratio:3/2){
+ body .wx-broadcast[data-alert=true] .channel-current{grid-template-columns:minmax(0,40%) minmax(0,1fr);align-content:start}
+ body .wx-broadcast[data-alert=true] .wx-main{height:120px;min-height:120px}
+ body .wx-broadcast[data-alert=true] .channel-current{position:relative;inset:auto;height:100%;padding:0;overflow:hidden}
+ body .wx-broadcast[data-alert=true] .channel-icon{height:clamp(48px,8vh,96px);max-height:96px}
+ body .wx-broadcast[data-alert=true] .channel-temp{font-size:clamp(48px,7vw,84px)}
+ body .wx-broadcast[data-alert=true] .channel-condition{font-size:clamp(18px,2vw,28px);margin:.5vh 0}
+}
+
+/* Subtle independent SVG layers; weather layout and data remain unchanged. */
+.wx-icon{overflow:visible}.wx-icon .wx-sun{transform-origin:32px 31px}.wx-icon .wx-moon{transform-origin:32px 32px}
+@media(prefers-reduced-motion:no-preference){
+ .wx-icon .wx-sun{animation:wx-sun-turn 24s linear infinite}
+ .wx-icon .wx-cloud{animation:wx-cloud-drift 6s ease-in-out infinite alternate}
+ .wx-icon .wx-moon{animation:wx-moon-sway 7s ease-in-out infinite alternate}
+ .wx-icon .wx-rain{animation:wx-rain-fall 1.4s linear infinite}
+ .wx-icon .wx-snow{animation:wx-snow-fall 3.5s ease-in-out infinite}
+ .wx-icon .wx-fog{animation:wx-cloud-drift 5s ease-in-out infinite alternate}
+ .wx-icon .wx-bolt{animation:wx-bolt-glow 4s ease-in-out infinite alternate}
+ .channel-day:nth-child(even) .wx-icon *,.channel-hour:nth-child(even) .wx-icon *{animation-delay:-1.2s}
+}
+@keyframes wx-sun-turn{to{transform:rotate(360deg)}}
+@keyframes wx-cloud-drift{from{transform:translateX(-2px)}to{transform:translateX(2px)}}
+@keyframes wx-moon-sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+@keyframes wx-rain-fall{0%{transform:translate(2px,-3px);opacity:.35}45%{opacity:1}100%{transform:translate(-2px,4px);opacity:.35}}
+@keyframes wx-snow-fall{0%{transform:translate(-1px,-3px);opacity:.4}50%{transform:translate(2px,0);opacity:1}100%{transform:translate(-1px,4px);opacity:.4}}
+@keyframes wx-bolt-glow{from{filter:drop-shadow(0 0 0 transparent)}to{filter:drop-shadow(0 0 3px #ff70d2)}}
+/* Keep the kiosk weather artwork live while leaving non-weather stages quiet. */
+.stage:not(.weather-context) .wx-icon *{animation-play-state:paused!important}
+
+/* Keep HA sky readings beside the core observation when the wide card has room. */
+body .wx-broadcast #channel-sky-source{display:block;margin-top:1vh;color:var(--wx-muted);font:400 clamp(11px,.9vw,16px) var(--wx-font)}
+@media(min-width:1100px) and (min-aspect-ratio:1/1){
+ body .wx-broadcast .channel-metrics.sky-metrics{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1.5vw}
+ body .wx-broadcast .channel-metrics.sky-metrics span{font-size:clamp(14px,1.25vw,21px)}
+ body .wx-broadcast .channel-metrics.sky-metrics strong{font-size:clamp(16px,1.5vw,25px)}
+}

@@ -1,0 +1,453 @@
+/* Every Cast scene owns its layout. Template positions and provider artwork
+   cannot participate in the agenda or playback grids. */
+body.cast-display {
+  --cast-ink: var(--text, #fff0fb);
+  --cast-muted: var(--text-soft, #c3a9d4);
+  --cast-accent: var(--accent, #ff4fc8);
+  --cast-line: var(--chip-border, #53316e);
+  --cast-panel: var(--panel, #1b1233);
+  --cast-radius: 8px;
+  --cast-font: "Space Grotesk", system-ui, sans-serif;
+}
+
+body.cast-display .stage.sports .sports-card,
+body.cast-display .stage.contextual .context-card:not(:is(.calendar-scene,[data-kind="ambient_agenda"],[data-kind="calendar_event"],[data-kind="birthday_rollup"])) {
+  color: var(--cast-ink);
+  font-family: var(--cast-font);
+  background:
+    radial-gradient(ellipse at 14% 52%, #a52cff25, transparent 52%),
+    radial-gradient(ellipse at 87% 18%, #20d5df1b, transparent 42%),
+    linear-gradient(135deg, var(--bg, #100b22), var(--panel, #21123d) 65%, var(--bg, #100b22));
+  border: 1px solid var(--cast-line);
+}
+
+body.cast-display .stage.sports .sports-card {
+  padding: clamp(18px, 3vh, 36px) clamp(25px, 4vw, 64px);
+  gap: clamp(8px, 1.4vh, 18px);
+}
+body.cast-display .sports-card .sport-head {
+  border-bottom: 2px solid var(--cast-accent);
+  padding-bottom: clamp(8px, 1.4vh, 18px);
+  color: #ff88df;
+  font-size: clamp(13px, 1.3vw, 20px);
+  letter-spacing: .1em;
+}
+body.cast-display .sports-card .sport-title {
+  color: var(--cast-ink);
+  font-family: var(--cast-font);
+  font-size: clamp(21px, min(3vw, 4.5vh), 48px);
+  line-height: 1.12;
+  letter-spacing: -.04em;
+}
+body.cast-display .sports-card .sport-side {
+  padding: clamp(6px, 1vh, 14px);
+  box-sizing: border-box;
+  border: 1px solid var(--cast-line);
+  border-bottom: 3px solid var(--cast-accent);
+  border-radius: var(--cast-radius);
+  background: linear-gradient(180deg, #29194a66, #1b1233e8);
+}
+body.cast-display .sports-card :is(.sport-name, .sport-score, .sport-clock) {
+  color: var(--cast-ink);
+  font-family: var(--cast-font);
+}
+body.cast-display .sports-card .sport-name {
+  font-size: clamp(18px, min(2.4vw, 3.4vh), 36px);
+  line-height: 1.12;
+}
+body.cast-display .sports-card .sport-score { font-size: clamp(38px, 5.5vw, 92px); }
+/* The remote league badge is decorative and can fail on a receiver. The
+   league name in the header remains visible and is more reliable. */
+body.cast-display .sports-card .sport-league-logo { display: none; }
+body.cast-display .sports-card :is(.sport-record, .sport-date, .sport-weather, .sport-subtitle, .sport-rows, .sport-detail) {
+  color: var(--cast-muted);
+  font-family: var(--cast-font);
+}
+body.cast-display .sports-card .sport-record,
+body.cast-display .sports-card .sport-subtitle,
+body.cast-display .sports-card .sport-rows,
+body.cast-display .sports-card .sport-detail {
+  font-size: clamp(14px, 1.35vw, 21px);
+  line-height: 1.3;
+}
+body.cast-display .sports-card .sport-weather { font-size: clamp(14px, 1.4vw, 22px); }
+body.cast-display .sports-card .sport-date { font-size: clamp(12px, 1.15vw, 18px); }
+body.cast-display .sports-card :is(.sport-status, .sport-vs) { color: #ff88df; }
+body.cast-display .sports-card .sport-status { font-size: clamp(18px, 2vw, 30px); }
+body.cast-display .sports-card .sport-footer { border-top: 1px solid var(--cast-line); }
+
+/* Fight cards carry long fighter names and a denser center status than team
+   cards. Give UFC/PFL a narrower center rail and predictable side-card
+   minimums so the matchup stays readable at the same viewport as NHL. */
+body.cast-display .sports-card.ufc-scene .sport-matchup {
+  grid-template-columns: minmax(0, 1fr) minmax(112px, .34fr) minmax(0, 1fr);
+  gap: clamp(16px, 2.4vw, 42px);
+}
+body.cast-display .sports-card.ufc-scene .sport-side { min-width: 0; }
+body.cast-display .sports-card.ufc-scene .sport-side img {
+  width: min(var(--sport-art-width, 17vw), 19vw);
+  height: min(var(--sport-art-height, 29vh), 24vh);
+}
+body.cast-display .sports-card.ufc-scene .sport-name {
+  max-width: 100%;
+  font-size: clamp(16px, min(2.1vw, 3.1vh), 32px);
+  overflow-wrap: anywhere;
+}
+body.cast-display .sports-card.ufc-scene .sport-title {
+  font-size: clamp(20px, min(2.7vw, 4.2vh), 44px);
+}
+body.cast-display .sports-card.ufc-scene .sport-rows {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .6vh 1.2vw;
+  align-items: start;
+  min-width: 0;
+  font-size: clamp(13px, 1.25vw, 20px);
+  line-height: 1.2;
+}
+body.cast-display .sports-card.ufc-scene .sport-rows span {
+  white-space: normal;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+/* Short Cast receivers need an explicit two-column media stage. The generic
+   spotlight grid lets a long title grow back into the poster column at 800x480. */
+@media (max-width: 850px) and (max-height: 520px) {
+  body.cast-display[data-template="bigclock"] .stage.cast-media .b-clock {
+    position: absolute;
+    top: 3vh;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  body.cast-display[data-template="bigclock"] .stage.cast-media:not(.cast-media-no-poster) {
+    grid-template-columns: minmax(0, 1fr) minmax(160px, 30vw) !important;
+    grid-template-areas: "category poster" "identity poster" "meta poster" "plot poster"
+                         "ratings poster" "progress poster" !important;
+  }
+  body.cast-display[data-template="spotlight"] .stage {
+    grid-template-columns: minmax(0, 1fr) minmax(160px, 30vw) !important;
+    grid-template-areas: "category poster" "identity poster" "meta poster" "plot poster"
+                         "ratings poster" "progress poster" !important;
+  }
+  body.cast-display[data-template="spotlight"] .b-identity {
+    width: min(100%, 44vw);
+    max-width: 44vw;
+    min-width: 0;
+  }
+  body.cast-display[data-template="spotlight"] .b-poster {
+    width: 100%;
+    height: 46vh;
+  }
+  body.cast-display[data-template="bigclock"] .stage.cast-media .b-poster {
+    width: 100%;
+    height: 46vh;
+  }
+}
+/* A large receiver needs a readable center field, not team cards pinned to
+   opposite edges of the canvas. */
+@media (min-width: 1100px) {
+  body.cast-display .sports-card .sport-matchup {
+    width: min(100%, 1200px);
+    margin-inline: auto;
+    grid-template-columns: minmax(0, 1fr) minmax(140px, .48fr) minmax(0, 1fr);
+    gap: clamp(28px, 3vw, 80px);
+  }
+  body.cast-display .sports-card .sport-side { width: 100%; }
+}
+
+body.cast-display .stage.contextual .context-card:not(:is(.calendar-scene,[data-kind="ambient_agenda"],[data-kind="calendar_event"],[data-kind="birthday_rollup"])) {
+  padding: clamp(22px, 4vh, 48px) clamp(28px, 5vw, 78px);
+  gap: clamp(12px, 2vh, 28px) 4vw;
+}
+body.cast-display .context-card:not(:is(.calendar-scene,[data-kind="ambient_agenda"],[data-kind="calendar_event"])) .context-head {
+  border-bottom: 2px solid var(--cast-accent);
+  padding-bottom: clamp(10px, 1.4vh, 20px);
+}
+body.cast-display .context-card:not(:is(.calendar-scene,[data-kind="ambient_agenda"],[data-kind="calendar_event"])) .context-source,
+body.cast-display .context-card:not(:is(.calendar-scene,[data-kind="ambient_agenda"],[data-kind="calendar_event"])) .context-status {
+  color: #ff88df;
+  font-family: var(--cast-font);
+  font-size: clamp(14px, 1.45vw, 22px);
+  letter-spacing: .12em;
+}
+body.cast-display .context-card:not(:is(.calendar-scene,[data-kind="ambient_agenda"],[data-kind="calendar_event"])) .context-clock {
+  color: var(--cast-ink);
+  font-family: var(--cast-font);
+  font-size: clamp(38px, 5vw, 80px);
+}
+body.cast-display .context-card:not(:is(.calendar-scene,[data-kind="ambient_agenda"],[data-kind="calendar_event"])) .context-weather {
+  color: var(--cast-muted);
+  font-size: clamp(14px, 1.4vw, 22px);
+}
+body.cast-display .context-card:not(:is(.calendar-scene,[data-kind="ambient_agenda"],[data-kind="calendar_event"])) .context-title {
+  color: var(--cast-ink);
+  font-family: var(--cast-font);
+  font-size: clamp(34px, min(4.5vw, 7vh), 72px);
+  line-height: 1.08;
+  letter-spacing: -.045em;
+}
+body.cast-display .context-card:not(:is(.calendar-scene,[data-kind="ambient_agenda"],[data-kind="calendar_event"])) .context-subtitle {
+  color: #f6d8f4;
+  font-size: clamp(19px, 2vw, 30px);
+  line-height: 1.2;
+}
+body.cast-display .context-card:not(:is(.calendar-scene,[data-kind="ambient_agenda"],[data-kind="calendar_event"])) .context-detail {
+  color: var(--cast-muted);
+  font-size: clamp(17px, 1.55vw, 25px);
+  line-height: 1.35;
+}
+body.cast-display .context-card:not(:is(.calendar-scene,[data-kind="ambient_agenda"],[data-kind="calendar_event"])) .context-rows {
+  border-top-color: var(--cast-line);
+  color: var(--cast-ink);
+  font-size: clamp(15px, 1.4vw, 22px);
+  max-height: 20vh;
+}
+body.cast-display .context-card:not(:is(.calendar-scene,[data-kind="ambient_agenda"],[data-kind="calendar_event"])) .context-rows span {
+  border: 1px solid var(--cast-line);
+  border-radius: var(--cast-radius);
+  background: var(--cast-panel);
+  padding: .5em .7em;
+}
+body.cast-display .context-card:not(:is(.calendar-scene,[data-kind="ambient_agenda"],[data-kind="calendar_event"])) .context-art {
+  background: #29194a66;
+  border: 1px solid var(--cast-line);
+  padding: 2vw;
+  box-sizing: border-box;
+}
+
+/* Contexts without dependable artwork should spend their space on the
+   announcement and readable supporting facts, rather than an empty art bay. */
+body.cast-display .context-card.no-art:is([data-kind="gaming"],[data-kind="game_release"],[data-kind="tv_release"]) .context-copy {
+  width: min(100%, 86ch);
+  max-width: none;
+}
+body.cast-display .context-card.no-art:is([data-kind="gaming"],[data-kind="game_release"],[data-kind="tv_release"]) .context-title {
+  font-size: clamp(40px, min(5vw, 7.5vh), 76px);
+  overflow-wrap: anywhere;
+}
+body.cast-display .context-card.no-art:is([data-kind="gaming"],[data-kind="game_release"],[data-kind="tv_release"]) .context-detail {
+  font-size: clamp(19px, 1.8vw, 27px);
+}
+body.cast-display .context-card.no-art:is([data-kind="gaming"],[data-kind="game_release"],[data-kind="tv_release"]) .context-rows {
+  font-size: clamp(17px, 1.65vw, 24px);
+  max-height: 24vh;
+  align-content: start;
+}
+body.cast-display .context-card.no-art:is([data-kind="gaming"],[data-kind="game_release"],[data-kind="tv_release"]) .context-rows span {
+  min-width: 0;
+  max-width: min(100%, 25em);
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  line-height: 1.25;
+}
+/* The same long provider fact can arrive with artwork. Keep that row from
+   consuming the receiver's entire metadata area. */
+body.cast-display .context-card:not(.no-art):is([data-kind="gaming"],[data-kind="game_release"],[data-kind="tv_release"]) .context-rows span {
+  min-width: 0;
+  max-width: min(100%, 25em);
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* TV releases use the same editorial card as games, but episode titles tend
+   to be longer and should keep the metadata column from collapsing the copy. */
+body.cast-display .context-card:is([data-kind="tv_release"]) .context-copy {
+  max-width: min(100%, 72ch);
+}
+body.cast-display .context-card:is([data-kind="tv_release"]) .context-title {
+  font-size: clamp(32px, min(4.3vw, 6.5vh), 68px);
+  overflow-wrap: anywhere;
+}
+body.cast-display .context-card:is([data-kind="tv_release"]) .context-detail {
+  max-width: 68ch;
+}
+
+/* Agenda is a complete scene at every receiver size. Match the calendar
+   type, not only a provider subtype: otherwise a renamed subtype inherits
+   the generic clock/art layout and can overlap the event. */
+body.cast-display .stage.contextual .context-card.no-art:is(.calendar-scene,[data-kind="ambient_agenda"],[data-kind="calendar_event"]):not([data-kind="birthday_rollup"]) {
+  display: grid;
+  box-sizing: border-box;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  grid-template-rows: auto minmax(0, 1fr) !important;
+  grid-template-areas: "source source" "copy rows";
+  gap: 2vh 4vw;
+  padding: 6vh 6vw;
+  border: 1px solid var(--cast-line);
+  background: radial-gradient(ellipse at 82% 12%, #ff4fc82b, transparent 42%),
+              linear-gradient(135deg, #100b22, #21123d 64%, #100b22) !important;
+  color: var(--cast-ink);
+  font-family: var(--cast-font);
+}
+body.cast-display .context-card.no-art:is(.calendar-scene,[data-kind="ambient_agenda"],[data-kind="calendar_event"]):not([data-kind="birthday_rollup"]) .context-head {
+  display: contents;
+  border: 0;
+  padding: 0;
+}
+body.cast-display .context-card.no-art:is(.calendar-scene,[data-kind="ambient_agenda"],[data-kind="calendar_event"]):not([data-kind="birthday_rollup"]) .context-source {
+  grid-area: source;
+  align-self: center;
+  width: max-content;
+  color: #ff70d2;
+  font-size: clamp(14px, 1.3vw, 22px);
+  letter-spacing: .18em;
+}
+body.cast-display .context-card.no-art:is(.calendar-scene,[data-kind="ambient_agenda"],[data-kind="calendar_event"]):not([data-kind="birthday_rollup"]) :is(.context-time,.context-weather,.context-art) {
+  display: none !important;
+}
+body.cast-display .context-card.no-art:is(.calendar-scene,[data-kind="ambient_agenda"],[data-kind="calendar_event"]):not([data-kind="birthday_rollup"]) .context-copy {
+  grid-area: copy;
+  position: static;
+  align-self: center;
+  width: auto;
+  max-width: none;
+  max-height: 100%;
+  height: auto;
+  min-height: 0;
+  overflow: auto;
+  text-align: left;
+  border-left: 4px solid var(--cast-accent);
+  padding: 1.5vh 2vw;
+  box-sizing: border-box;
+  background: rgba(33, 18, 61, .82);
+}
+body.cast-display .context-card.no-art:is(.calendar-scene,[data-kind="ambient_agenda"],[data-kind="calendar_event"]):not([data-kind="birthday_rollup"]) .context-title {
+  color: var(--cast-ink);
+  font-size: clamp(28px, 4.1vw, 58px);
+  line-height: 1.06;
+  overflow-wrap: anywhere;
+}
+body.cast-display .context-card.no-art:is(.calendar-scene,[data-kind="ambient_agenda"],[data-kind="calendar_event"]):not([data-kind="birthday_rollup"]) .context-subtitle {
+  margin-top: 1.2vh;
+  color: var(--cast-muted);
+  font-size: clamp(17px, 1.8vw, 27px);
+  line-height: 1.2;
+}
+body.cast-display .context-card.no-art:is(.calendar-scene,[data-kind="ambient_agenda"],[data-kind="calendar_event"]):not([data-kind="birthday_rollup"]) .context-detail {
+  margin-top: .8vh;
+  color: var(--cast-muted);
+  font-size: clamp(15px, 1.35vw, 21px);
+}
+body.cast-display .context-card.no-art:is(.calendar-scene,[data-kind="ambient_agenda"],[data-kind="calendar_event"]):not([data-kind="birthday_rollup"]) .context-rows {
+  grid-area: rows;
+  align-self: center;
+  width: auto;
+  max-height: 72vh;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  padding: 0;
+  border-top: 1px solid var(--cast-line);
+  color: var(--cast-ink);
+  font-size: clamp(15px, 1.6vw, 24px);
+  overflow: auto;
+}
+body.cast-display .context-card.no-art:is(.calendar-scene,[data-kind="ambient_agenda"],[data-kind="calendar_event"]):not([data-kind="birthday_rollup"]) .context-rows span {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: .35vh;
+  padding: 1.5vh .6vw;
+  border: 0;
+  border-bottom: 1px solid var(--cast-line);
+  border-radius: 0;
+  background: transparent;
+  white-space: normal;
+}
+body.cast-display .context-card.no-art:is(.calendar-scene,[data-kind="ambient_agenda"],[data-kind="calendar_event"]):not([data-kind="birthday_rollup"]) .context-rows time {
+  color: #ff70d2;
+  font-size: .78em;
+  font-weight: 700;
+  letter-spacing: .035em;
+}
+body.cast-display .context-card.no-art:is(.calendar-scene,[data-kind="ambient_agenda"],[data-kind="calendar_event"]):not([data-kind="birthday_rollup"]) .context-rows strong {
+  color: var(--cast-ink);
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+@media (max-height: 650px) and (min-aspect-ratio: 6/5) {
+  body.cast-display .stage.sports .sports-card { padding-block: 18px; gap: 8px; }
+  body.cast-display .sports-card .sport-head { padding-bottom: 8px; }
+  body.cast-display .sports-card .sport-side { padding: 6px; gap: 5px; }
+  body.cast-display .sports-card .sport-side img { max-height: 18vh; }
+  body.cast-display .sports-card .sport-footer { padding-top: 6px; }
+  body.cast-display .stage.contextual .context-card:not(:is(.calendar-scene,[data-kind="ambient_agenda"],[data-kind="calendar_event"])) { padding-block: 20px; gap: 10px 4vw; }
+  body.cast-display .context-card:not(:is(.calendar-scene,[data-kind="ambient_agenda"],[data-kind="calendar_event"])) .context-rows { max-height: 17vh; padding-top: 8px; }
+  body.cast-display .stage.contextual .context-card.no-art:is(.calendar-scene,[data-kind="ambient_agenda"],[data-kind="calendar_event"]):not([data-kind="birthday_rollup"]) {
+    grid-template-rows: auto minmax(0, 1fr) !important;
+    gap: 1vh 3vw;
+    padding: 3vh 4vw;
+  }
+  body.cast-display .context-card.no-art:is(.calendar-scene,[data-kind="ambient_agenda"],[data-kind="calendar_event"]):not([data-kind="birthday_rollup"]) .context-copy {
+    padding: 1vh 1.5vw;
+  }
+  body.cast-display .context-card.no-art:is(.calendar-scene,[data-kind="ambient_agenda"],[data-kind="calendar_event"]):not([data-kind="birthday_rollup"]) .context-rows span {
+    padding-block: .8vh;
+  }
+}
+
+/* Big Clock defaults to one centered column. On short landscape Cast
+   receivers that leaves the poster in the same column and lets the identity
+   strip collide with the clock. Keep the proven two-column media geometry at
+   tablet/desktop widths too, with a small vertical relief for the title. */
+@media (min-width: 851px) and (max-height: 650px) {
+  body.cast-display[data-template="bigclock"] .stage.cast-media {
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 30vw) !important;
+    grid-template-areas: "clock poster" "identity poster" "meta poster" "plot poster"
+                         "ratings poster" "progress poster" !important;
+  }
+  body.cast-display[data-template="bigclock"] .stage.cast-media .b-identity {
+    top: -16vh;
+    min-width: 0;
+    max-width: 44vw;
+  }
+  body.cast-display[data-template="bigclock"] .stage.cast-media .b-poster {
+    width: 100%;
+    height: 46vh;
+  }
+}
+
+/* The same Cast media geometry applies to a full-height Hub Max. Keep the
+   no-poster variant centered by deriving the override from the actual hidden
+   block as a final guard against a late settings refresh. */
+@media (min-width: 851px) {
+  body.cast-display[data-template="bigclock"] .stage.cast-media:not(.cast-media-no-poster) {
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 30vw) !important;
+    grid-template-areas: "clock poster" "identity poster" "meta poster" "plot poster"
+                         "ratings poster" "progress poster" !important;
+  }
+  body.cast-display[data-template="bigclock"] .stage.cast-media:has(.b-poster[hidden]) {
+    grid-template-columns: 1fr !important;
+    grid-template-areas: "clock" "identity" "progress" !important;
+  }
+  body.cast-display[data-template="bigclock"] .stage.cast-media:has(.b-poster[hidden]) .b-identity {
+    top: -15vh;
+  }
+  body.cast-display[data-template="bigclock"] .stage.cast-media:has(.b-poster[hidden]) .b-progress {
+    top: 1vh;
+  }
+  body.cast-display[data-template="bigclock"] .stage.cast-media:not(.cast-media-no-poster) .b-poster {
+    height: min(46vh, 22vh);
+  }
+}
+
+/* Context scenes suppress the regular playback blocks. Playback keeps the
+   selected template; Big Clock needs its centered clock and backdrop. */
+body.cast-display .stage.contextual > .block,
+body.cast-display .stage.sports > .block,
+body.cast-display .stage.weather-context > .block { display: none !important; }
+body.cast-display .stage.cast-media > :is(.context-card, .sports-card, .weather-card) { display: none !important; }
+
+/* Sky belongs to ambient and context scenes. Its opaque daytime fill sits
+   above Plex fanart and washes out Cast playback, even for night media. */
+body.cast-display.cast-media-active .sky-layer { display: none; }

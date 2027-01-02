@@ -1,0 +1,21 @@
+services:
+  opencastkits:
+    build: .
+    image: opencastkits:local
+    container_name: opencastkits
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      # Browser-only use works with localhost. For Cast, set PAGE_URL in an
+      # untracked opencastkits.env file to this server's reachable LAN URL ending /image.
+      PAGE_URL: ${PAGE_URL:-http://localhost:8084/image}
+      LIVING_ROOM_HUB_IP: ${LIVING_ROOM_HUB_IP:-}
+      GARAGE_HUB_IP: ${GARAGE_HUB_IP:-}
+      BEDROOM_HUB_IP: ${BEDROOM_HUB_IP:-}
+      OCK_HA_ORIGIN: ${OCK_HA_ORIGIN:-}
+      OCK_PERSON_STATUS_LABELS: ${OCK_PERSON_STATUS_LABELS:-}
+      OCK_AUTH_USER: ${OCK_AUTH_USER:-}
+      OCK_AUTH_PASSWORD_HASH: ${OCK_AUTH_PASSWORD_HASH:-}
+
+    volumes:
+      - ./data:/config

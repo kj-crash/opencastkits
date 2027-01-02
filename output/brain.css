@@ -1,0 +1,332 @@
+/* Live has its own visual language; receiver templates remain independent. */
+.brain-shell,.brain-dock,.brain-toast{display:none}
+body.brain-live{--desk-bg:#100b22;--desk-panel:#1b1233;--desk-panel-strong:#29194a;--desk-ink:#fff0fb;--desk-muted:#c3a9d4;--desk-accent:#ff4fc8;--desk-cyan:#6cf4e5;--desk-line:#53316e;--desk-radius:8px;--desk-font:'Space Grotesk',system-ui,sans-serif;background:var(--desk-bg)}
+body.brain-live[data-live-theme="ice"]{--desk-bg:#0a0e14;--desk-panel:#0f1722;--desk-panel-strong:#172536;--desk-ink:#eef7ff;--desk-muted:#a9c2d8;--desk-accent:#7fb8e8;--desk-cyan:#9de8ff;--desk-line:#2e4a63}
+body.brain-live[data-live-theme="crimson"]{--desk-bg:#100b0d;--desk-panel:#1a1113;--desk-panel-strong:#2a171b;--desk-ink:#fff1f2;--desk-muted:#d2aeb4;--desk-accent:#e85454;--desk-cyan:#ff9d9d;--desk-line:#5c3036}
+body.brain-live[data-live-theme="emerald"]{--desk-bg:#0a100d;--desk-panel:#0f1a14;--desk-panel-strong:#18291f;--desk-ink:#effff5;--desk-muted:#a9cdb7;--desk-accent:#5bc98f;--desk-cyan:#a7f3d0;--desk-line:#2c4a3a}
+body.brain-live[data-live-theme="concrete"]{--desk-bg:#1b1d20;--desk-panel:#26292e;--desk-panel-strong:#33373d;--desk-ink:#f5f5f5;--desk-muted:#c0c3c8;--desk-accent:#c9973b;--desk-cyan:#e8d49b;--desk-line:#55595f}
+body.brain-live[data-live-theme="trophy"]{--desk-bg:#161001;--desk-panel:#241b04;--desk-panel-strong:#352806;--desk-ink:#fff8d7;--desk-muted:#d8c98f;--desk-accent:#ffd447;--desk-cyan:#fff0a8;--desk-line:#6e5a14}
+body.brain-live[data-live-theme="bsides"]{--desk-bg:#142226;--desk-panel:#1c3036;--desk-panel-strong:#28434b;--desk-ink:#effcff;--desk-muted:#a9c3c8;--desk-accent:#d96c2c;--desk-cyan:#ffc09b;--desk-line:#3e565e}
+body.brain-live .idle-screen{background:radial-gradient(ellipse at 13% 68%,#8d28b844,transparent 52%),radial-gradient(ellipse at 86% 24%,#1cc7dc20,transparent 42%),linear-gradient(135deg,#100b22,#1b1035 64%,#100b22);color:var(--desk-ink);overflow:hidden}
+body.brain-live .idle-screen:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 49.9%,#ff4fc808 50%,transparent 50.1%),repeating-linear-gradient(0deg,transparent,transparent 5px,#ffffff03 6px);pointer-events:none}
+body.brain-live .idle-house{position:absolute;left:4vw;top:16vh;right:56vw;bottom:52vh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1.6vh;text-align:center;z-index:2;font-family:var(--desk-font)}
+body.brain-live .idle-kicker{color:var(--desk-accent);font:700 1.05vw var(--desk-font);letter-spacing:.24em}
+body.brain-live .idle-greeting{font:500 2.5vw var(--desk-font);color:var(--desk-ink);letter-spacing:-.04em}
+body.brain-live .idle-clock{font:700 9vw/.94 var(--desk-font);letter-spacing:-.085em;white-space:nowrap;color:var(--desk-ink)}
+body.brain-live .idle-date{font:500 1.15vw var(--desk-font);color:var(--desk-muted);letter-spacing:0}
+body.brain-live .idle-weather{width:100%;font-family:var(--desk-font);color:var(--desk-ink);margin-top:1.2vh;max-width:42vw}
+body.brain-live .idle-weather-primary{display:flex;align-items:baseline;justify-content:center;gap:.75vw;line-height:1}
+body.brain-live .idle-weather-primary strong{font-size:3.4vw;letter-spacing:-.07em;font-weight:700;white-space:nowrap}
+body.brain-live .idle-weather-primary span{font-size:1.35vw;font-weight:500;color:var(--desk-muted);white-space:nowrap}
+body.brain-live .idle-weather-secondary{display:flex;flex-wrap:wrap;justify-content:center;gap:.35vw 1vw;margin-top:.8vh;color:var(--desk-muted);font-size:.95vw;line-height:1.25}
+body.brain-live .idle-weather-secondary span:not(:empty)+span:not(:empty):before{content:'·';margin-right:1vw;color:var(--desk-accent)}
+body.brain-live .idle-weather-status{margin-top:.55vh;color:var(--desk-muted);font-size:.72vw;letter-spacing:.08em;text-transform:uppercase}
+body.brain-live.idle:not(.kiosk-destination-active) .brain-shell{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-rows:auto minmax(0,1fr) minmax(0,.9fr);grid-template-areas:'mast mast' '. house' 'activity agenda';gap:2vh 2vw;position:fixed;inset:3.5vh 4vw calc(8vh + var(--control-rail,0px) + 2vh);z-index:3;min-height:0;overflow:hidden;pointer-events:none;font-family:var(--desk-font);color:var(--desk-ink)}
+.brain-shell button,.brain-shell a{pointer-events:auto}
+.brain-mast{position:relative;grid-area:mast;min-width:0;min-height:4vh;display:flex;align-items:center;justify-content:flex-start;border:0;padding:0;box-sizing:border-box;font-size:1vw;letter-spacing:.13em}
+.brain-mast{justify-content:space-between;gap:12px}
+.brain-connection{display:flex;align-items:center;gap:.6vw}.brain-connection:before{content:'';width:.5vw;height:.5vw;border-radius:50%;background:var(--desk-accent);box-shadow:0 0 12px #ff4fc860}.brain-connection.stale:before{background:#ffbc73;box-shadow:none}
+.brain-panel{position:absolute;background:var(--desk-panel);border:1px solid var(--desk-line);border-radius:var(--desk-radius);box-sizing:border-box;padding:2.3vh 1.8vw;overflow:hidden;pointer-events:auto}
+.brain-eyebrow{display:flex;justify-content:space-between;align-items:center;font-size:.88vw;text-transform:uppercase;letter-spacing:.17em;color:var(--desk-muted);margin-bottom:1.6vh}.brain-eyebrow b{font-weight:500;color:var(--desk-accent)}
+#brain-house{position:relative;grid-area:house;min-width:0;min-height:0;height:auto;border-top:4px solid var(--desk-accent);overflow:auto;background:linear-gradient(120deg,#3a1d58,var(--desk-panel) 78%)}
+.brain-lead{display:grid;grid-template-columns:1fr auto;gap:1.8vw;align-items:center}.brain-headline{font-size:3.2vw;line-height:1.02;letter-spacing:-.055em;margin:0 0 1.2vh;font-weight:700;max-width:35vw}.brain-summary{font-size:1.05vw;color:var(--desk-muted);line-height:1.5;max-width:36vw}.brain-orbit{width:5vw;height:5vw;position:relative;border:1px solid var(--desk-line);border-radius:50%;display:grid;place-items:center;font-size:2.4vw;color:var(--desk-accent);flex-shrink:0}.brain-orbit:before{content:'';position:absolute;inset:-.7vw;border:1px dashed var(--desk-line);border-radius:50%}
+.brain-openings{display:flex;gap:.6vw;margin-top:2vh;flex-wrap:wrap}.brain-tag{border:1px solid var(--desk-line);padding:.45em .65em;font-size:.88vw;line-height:1.2;overflow-wrap:anywhere}.brain-tag.warm{border-color:#a875ff;color:#ffdc93}.brain-tag small{font-size:inherit;opacity:.72}
+#brain-house[data-tone=amber]{border-top-color:#ff4fc8;background:linear-gradient(120deg,#291542,var(--desk-panel) 75%)}#brain-house[data-tone=amber] .brain-headline{color:#ff8cdd}#brain-house[data-tone=red]{border-top-color:#ff766b}
+.brain-ack,.brain-retry{margin-top:1vh;min-width:44px;min-height:44px;box-sizing:border-box;font:600 .95vw var(--desk-font);border:1px solid currentColor;background:transparent;color:var(--desk-accent);padding:.45em .8em;cursor:pointer}.brain-ack:disabled,.brain-retry:disabled{opacity:.6}.brain-ack[hidden],.brain-retry[hidden]{display:none}
+#brain-activity{position:relative;grid-area:activity;min-width:0;min-height:0;width:auto;height:auto;overflow:auto;background:transparent;border:0;border-top:1px solid var(--desk-line);padding-left:0;padding-right:0}
+.brain-event{display:grid;grid-template-columns:.5vw 1fr auto;align-items:center;gap:.8vw;padding:1.15vh 0;border-bottom:1px solid var(--desk-line);font-size:1vw}.brain-event:before{content:'';width:.32vw;height:.32vw;border-radius:50%;background:var(--desk-accent)}.brain-event time{color:var(--desk-muted);font:500 .83vw var(--desk-font)}.brain-event:first-of-type{color:var(--desk-ink)}.brain-event-more button{min-height:44px;padding:.45em .8em;border:1px solid var(--desk-accent);border-radius:.25em;color:var(--desk-accent);background:transparent;font:600 inherit;cursor:pointer}.brain-event-more button:hover,.brain-event-more button:focus-visible{background:var(--desk-accent);color:var(--desk-bg)}.brain-event-more button:focus-visible{outline:3px solid #6cf4e5;outline-offset:3px}.brain-empty{font-size:1.06vw;line-height:1.55;color:var(--desk-muted);max-width:32vw;margin:0}.brain-agenda-more{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;padding:.45em .8em;border:1px solid var(--desk-accent);border-radius:.25em;color:var(--desk-accent);background:transparent;text-decoration:none;font-weight:700;cursor:pointer}.brain-agenda-more:hover,.brain-agenda-more:focus-visible{background:var(--desk-accent);color:var(--desk-bg)}.brain-agenda-more:focus-visible{outline:3px solid #6cf4e5;outline-offset:3px}
+.brain-activity-view{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:5vh 5vw;background:#080b08dd;pointer-events:auto}.brain-activity-dialog{width:min(900px,90vw);max-width:100%;min-width:0;max-height:84vh;box-sizing:border-box;overflow:hidden;background:var(--desk-panel);border:1px solid var(--desk-accent);color:var(--desk-ink);padding:clamp(18px,3vh,32px);box-shadow:0 20px 80px #000b}.brain-activity-dialog header{display:flex;justify-content:space-between;align-items:flex-start;gap:2vw;min-width:0;border-bottom:1px solid var(--desk-line);padding-bottom:2vh}.brain-activity-dialog header>div{min-width:0}.brain-activity-dialog h2{margin:0;font-size:clamp(24px,3vw,44px);overflow-wrap:anywhere}.brain-activity-dialog header p:last-child{margin:.8vh 0 0;color:var(--desk-muted);overflow-wrap:anywhere}.brain-activity-dialog .brain-eyebrow{margin:0 0 .8vh}.brain-activity-dialog button{min-width:44px;min-height:44px;padding:.5em .8em;border:1px solid var(--desk-accent);background:transparent;color:var(--desk-accent);font:600 1rem var(--desk-font);cursor:pointer}.brain-activity-dialog button:focus-visible{outline:3px solid #6cf4e5;outline-offset:3px}.brain-activity-dialog button:hover{background:var(--desk-accent);color:var(--desk-bg)}#brain-activity-list{min-width:0;max-height:62vh;overflow:auto;scroll-padding:1rem;padding:1vh .25rem 1vh 0;outline-offset:3px}.brain-activity-record{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);min-width:0;gap:.5vh 2vw;padding:1.2vh 0;border-bottom:1px solid var(--desk-line)}.brain-activity-record time,.brain-activity-record strong,.brain-activity-record span{min-width:0;overflow-wrap:anywhere}.brain-activity-record time,.brain-activity-record span{color:var(--desk-muted);font-size:.85em}.brain-activity-record span{grid-column:2;grid-row:1}.brain-activity-record strong{grid-column:1;grid-row:2;font-weight:500}.brain-activity-record time{grid-column:1;grid-row:1}
+#brain-agenda{position:relative;grid-area:agenda;min-width:0;min-height:0;height:auto;display:grid;grid-template-columns:1fr 1fr;gap:1.5vw;overflow:auto}.brain-birthday{border-right:1px solid var(--desk-line);padding-right:1.8vw}.brain-birthday h2{font-size:1.75vw;letter-spacing:-.04em;line-height:1.1;margin:0 0 .7vh}.brain-birthday .birthday-when{font-size:1vw;color:var(--desk-accent)}.brain-birthday ul{padding:0;list-style:none;font-size:.9vw;line-height:1.4;color:var(--desk-muted);margin:1.4vh 0 0}.brain-birthday li{margin-top:.6vh}.brain-agenda-item{font-size:.95vw;border-bottom:1px solid var(--desk-line);padding:1vh 0;line-height:1.35}.brain-agenda-item strong{font-weight:500;display:block}.brain-agenda-item span{font-size:.8vw;color:var(--desk-muted)}
+body.brain-live .brain-dock{display:flex;position:fixed;bottom:var(--control-rail,0px);left:0;right:0;height:8vh;z-index:15;align-items:center;background:#130b28f5;border-top:2px solid var(--desk-accent);color:var(--desk-ink);font-family:var(--desk-font);box-sizing:border-box;padding:0 3vw;gap:2vw}
+.brain-dock-copy{min-width:0;flex:1;font-size:1.05vw;line-height:1.25;overflow-wrap:anywhere}.brain-dock-people{display:flex;gap:1vw;font-size:.85vw;white-space:nowrap;color:var(--desk-muted)}.brain-person[data-home=true]{color:#fff0fb}.brain-person:before{content:'· ';font-weight:900}
+.brain-dock-actions{display:flex;flex:0 0 auto;gap:clamp(6px,.6vw,12px);align-items:center}.brain-dock-close{flex:0 0 auto;min-width:44px;min-height:44px;padding:.35em .8em;border:1px solid var(--desk-accent);border-radius:4px;background:#291542;color:var(--desk-ink);font:700 clamp(12px,1vw,16px) var(--desk-font);cursor:pointer;white-space:nowrap}.brain-dock-close:hover,.brain-dock-close:focus-visible{background:var(--desk-accent);color:var(--desk-bg)}.brain-dock-close:focus-visible{outline:3px solid var(--desk-cyan);outline-offset:2px}
+/* Preserve the established Plex Now Playing receiver chrome. */
+body.brain-live.kiosk-now-playing .brain-dock{background:#121713f5;border-top:1px solid #536249;color:#eaf1db}
+body.brain-live.kiosk-now-playing .brain-dock-people{color:#bdc7b6}
+body.brain-live.kiosk-now-playing .brain-person[data-home=true]{color:#d2f86b}
+body.brain-live.kiosk-now-playing .brain-toast.show{background:#d2f86b;color:#13180d;border-left-color:#fff}
+body.brain-live .screen-controls{bottom:9vh;z-index:18;opacity:0;transition:opacity .2s}body.brain-live .screen-controls:hover,body.brain-live .screen-controls:focus-within{opacity:1}
+body.brain-live .brain-toast.show{display:flex;position:fixed;left:3vw;right:auto;top:3vh;z-index:25;background:var(--desk-accent);color:#170b28;padding:1.8vh 2vw;box-shadow:0 10px 60px #0008;gap:1vw;align-items:center;font:600 1.15vw var(--desk-font);width:min(52vw,760px);max-width:calc(100vw - 6vw);box-sizing:border-box;border-left:5px solid var(--desk-cyan)}.brain-toast small{font-size:.8vw;opacity:.65;display:block;margin-top:.4vh}
+/* OpenCastKits Weather synthwave broadcast styling. */
+body.brain-live .brain-panel{background:linear-gradient(155deg,var(--desk-panel-strong),var(--desk-panel));border:1px solid var(--desk-line);box-shadow:0 12px 40px #07031188,0 0 24px #b32cff0b}
+body.brain-live .brain-eyebrow{color:var(--desk-muted)}
+body.brain-live .brain-headline{font-family:'Oswald',var(--desk-font);font-weight:500;letter-spacing:-.025em;text-transform:uppercase}
+body.brain-live .brain-orbit{border-color:#765392;color:var(--desk-cyan);box-shadow:0 0 26px #ff4fc81a}
+body.brain-live .brain-orbit:before{border-color:#765392}
+body.brain-live #brain-house[data-tone=amber]{border-top-color:#ff4fc8;background:linear-gradient(120deg,#291542,var(--desk-panel) 78%)}
+body.brain-live #brain-house[data-tone=amber] .brain-headline{color:#fff0fb}
+body.brain-live .brain-tag{border-color:#68467f;background:#21143a;color:var(--desk-ink)}
+body.brain-live .brain-event{border-color:#42628b}
+body.brain-live .brain-weather-link{color:var(--desk-muted)}body.brain-live .brain-weather-link:hover{color:#fff}
+@media(max-aspect-ratio:1/1){body.brain-live.idle:not(.kiosk-destination-active) .brain-shell{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto;grid-template-areas:'mast' 'house' 'activity' 'agenda';gap:8px;inset:max(24vh,188px) 4vw calc(8vh + var(--control-rail,0px));overflow:auto;padding:0 0 8px;scrollbar-color:var(--desk-line) transparent}body.brain-live.idle:not(.kiosk-destination-active) .idle-house{left:4vw;right:4vw;top:5vh;bottom:auto;height:26vh;gap:.8vh;justify-content:flex-start}.brain-live .idle-clock{font-size:clamp(64px,17vw,118px)!important}.brain-live .idle-greeting{font-size:clamp(20px,4.5vw,30px)!important}.brain-live .idle-kicker,.brain-live .idle-date{font-size:clamp(12px,2.5vw,20px)!important}body.brain-live.idle:not(.kiosk-destination-active) :is(.idle-house,.idle-house>*,.brain-mast,#brain-house,#brain-activity,#brain-agenda){translate:none!important;width:auto!important}body.brain-live.idle:not(.kiosk-destination-active) .brain-mast{min-height:46px;padding-bottom:8px}body.brain-live.idle:not(.kiosk-destination-active) #brain-house,body.brain-live.idle:not(.kiosk-destination-active) #brain-activity,body.brain-live.idle:not(.kiosk-destination-active) #brain-agenda{left:auto;right:auto;top:auto;bottom:auto;height:auto;min-height:0;padding:14px;overflow:visible}body.brain-live.idle:not(.kiosk-destination-active) #brain-house{min-height:150px}body.brain-live.idle:not(.kiosk-destination-active) #brain-activity{min-height:110px}body.brain-live.idle:not(.kiosk-destination-active) #brain-agenda{min-height:150px;grid-template-columns:1fr 1fr;gap:10px}body.brain-live.idle:not(.kiosk-destination-active) #brain-house{grid-area:house}body.brain-live.idle:not(.kiosk-destination-active) #brain-activity{grid-area:activity}body.brain-live.idle:not(.kiosk-destination-active) #brain-agenda{grid-area:agenda}.brain-live.idle:not(.kiosk-destination-active) .brain-headline{font-size:clamp(22px,5vw,32px)!important}.brain-live.idle:not(.kiosk-destination-active) .brain-summary,.brain-live.idle:not(.kiosk-destination-active) .brain-event,.brain-live.idle:not(.kiosk-destination-active) .brain-tag,.brain-live.idle:not(.kiosk-destination-active) .brain-birthday ul{font-size:clamp(13px,3.3vw,16px);line-height:1.3}.brain-live.idle:not(.kiosk-destination-active) .brain-eyebrow,.brain-live.idle:not(.kiosk-destination-active) .brain-event time{font-size:12px}.brain-live.idle:not(.kiosk-destination-active) .brain-birthday h2{font-size:clamp(18px,4vw,24px)}body.brain-live .brain-dock{min-height:54px;height:auto}.brain-live .brain-dock-copy{font-size:clamp(12px,2.5vw,17px)}.brain-live .brain-dock-people{display:none}.brain-live .brain-toast.show{font-size:14px;max-width:85vw}}
+@media(min-aspect-ratio:1/1){body.brain-live .idle-house{bottom:52vh}body.brain-live.idle:not(.kiosk-destination-active) #brain-house{min-height:0}body.brain-live.idle:not(.kiosk-destination-active) #brain-activity{min-height:0}body.brain-live.idle:not(.kiosk-destination-active) #brain-agenda{min-height:158px}}
+@media(max-width:480px){body.brain-live.idle:not(.kiosk-destination-active) .brain-lead{grid-template-columns:minmax(0,1fr) auto;gap:10px}.brain-live.idle:not(.kiosk-destination-active) .brain-orbit{width:40px;height:40px;font-size:22px}.brain-live.idle:not(.kiosk-destination-active) #brain-agenda .brain-birthday{border:0;padding-right:0}}
+/* Weather gets a broadcast package, with radar, data desk, and station strap. */
+body.brain-live .stage.weather-context .weather-card{bottom:8vh;padding:0;grid-template-columns:62% 1fr;grid-template-rows:12vh 1fr;gap:0;background:#120d29}
+body.brain-live .weather-head{padding:0 3vw;background:#1d123d;border-bottom:4px solid #ff4fc8}.brain-live .weather-source{font-family:'Oswald',sans-serif;font-size:1.9vw;letter-spacing:.03em;color:#fff}.brain-live .weather-clock{font-size:2.8vw}
+body.brain-live .weather-radar{box-sizing:border-box;padding:2vh 1vw 7vh 2vw;border-radius:0;background:radial-gradient(ellipse,#3b1d59,#100b22);box-shadow:none}
+body.brain-live .weather-copy{align-self:stretch;background:linear-gradient(155deg,#29194a,#130d2b);padding:3vh 2.3vw;gap:1.8vh;display:flex;flex-direction:column;justify-content:center}
+body.brain-live .weather-title{font-family:'Oswald',sans-serif;font-size:3.6vw;line-height:1.06;letter-spacing:-.02em;text-transform:uppercase}.brain-live .weather-subtitle{font-size:1.45vw;color:#6cf4e5}.brain-live .weather-body{font-size:1.05vw;line-height:1.5;max-height:13vh;overflow:auto}.brain-live .weather-stats{font-size:1.05vw;gap:1vh}.brain-live .weather-stats span{border-top:1px solid #ffffff30;padding-top:1vh}
+.brain-weather-now{display:none}.brain-live .brain-weather-now{display:flex;align-items:center;gap:1.3vw;border-bottom:1px solid #ffffff45;padding-bottom:1.4vh}.brain-weather-temp{font:600 5vw/.9 'Oswald',sans-serif;color:#fff}.brain-weather-meta{font-size:.95vw;color:#c3a9d4;line-height:1.65}.brain-weather-strap{display:none}.brain-live .brain-weather-strap{display:flex;position:absolute;left:2vw;bottom:2vh;width:57vw;font:700 .95vw system-ui;color:#eadcf7;justify-content:space-between;border-top:1px solid #53316e;padding-top:1vh}.brain-weather-strap b{background:#ff4fc8;color:#170b28;padding:.3em .6em}
+body.brain-live .context-card[data-kind=household_attention]{background:linear-gradient(120deg,#431711,#190d0b);border-left:1.4vw solid #ff7057;padding-bottom:12vh}.brain-live .context-card[data-kind=household_attention] .context-title{font-family:'Oswald',sans-serif;text-transform:uppercase;font-size:6vw}.brain-live .context-card[data-kind=household_attention] .context-status{color:#ffad91}
+body.brain-live .sports-card,body.brain-live .context-card{bottom:calc(8vh + var(--control-rail,0px))}
+.brain-live [hidden]{display:none!important}
+@media(max-aspect-ratio:1/1){body.brain-live .idle-house{top:12vh;right:4vw;bottom:auto;height:26vh;justify-content:flex-start;gap:1.2vh}.brain-live .idle-clock{font-size:18vw!important}.brain-live .idle-greeting{font-size:4.5vw!important}.brain-live .idle-kicker,.brain-live .idle-date{font-size:clamp(12px,2.5vw,20px)!important}.brain-live .idle-weather{font-size:clamp(14px,2.5vw,22px)!important}.brain-live #brain-house{top:40vh;left:4vw;height:22vh}.brain-live #brain-activity{top:63vh;left:4vw;width:40vw;height:24vh}.brain-live #brain-agenda{top:63vh;left:48vw;height:24vh;display:block}.brain-live .brain-upnext{display:none}.brain-live .brain-birthday{border:0}.brain-live .brain-headline{font-size:5vw!important}.brain-live .brain-summary,.brain-live .brain-event,.brain-live .brain-tag,.brain-live .brain-birthday ul{font-size:2.2vw}.brain-live .brain-eyebrow,.brain-live .brain-event time,.brain-live .brain-ack{font-size:2vw}.brain-live .brain-birthday h2{font-size:3.2vw}.brain-live .birthday-when{font-size:2.3vw}brain-live .brain-dock-copy{font-size:2.5vw}brain-live .brain-dock-people{display:none}.brain-live .brain-toast.show{font-size:3vw;max-width:75vw}.brain-live .brain-toast small{font-size:2vw}}
+@media (max-width:700px){body.brain-live .brain-dock{height:auto;min-height:8vh;padding:.8vh 3vw;align-items:center;gap:2.5vw}body.brain-live .brain-dock-copy{font-size:clamp(12px,2.5vw,17px);line-height:1.25;white-space:normal;overflow:visible;text-overflow:clip}}
+@media(max-aspect-ratio:1/1){}
+@media(prefers-reduced-motion:reduce){.brain-live *{transition:none!important;animation:none!important}}
+body.brain-live nav[aria-label="OpenCastKits control pages"]{opacity:0;transition:opacity .2s;top:auto!important;bottom:9vh;max-width:90vw}body.brain-live nav[aria-label="OpenCastKits control pages"]:hover,body.brain-live nav[aria-label="OpenCastKits control pages"]:focus-within{opacity:1}body.brain-live nav[aria-label="OpenCastKits control pages"] a{color:#d2f86b}body.brain-live .stage{bottom:8vh}
+/* Tablet Home panels use border-box geometry and explicit safe-area insets. */
+@media (min-width:481px) and (max-width:700px){body.brain-live .idle-house{gap:.8vh}body.brain-live .idle-clock{font-size:14vw!important}body.brain-live .idle-greeting{font-size:3.5vw!important}body.brain-live .idle-weather{width:92vw;max-width:92vw;margin-top:.8vh;line-height:1.15;text-wrap:balance}body.brain-live .brain-panel{box-sizing:border-box;padding-block:1.2vh}body.brain-live #brain-house{top:43vh;bottom:auto;height:25vh}body.brain-live #brain-house.device-alert #brain-summary{margin-top:0;line-height:1.25}body.brain-live #brain-house.device-alert #brain-device-health{display:block;margin-top:.8vh;line-height:1.25;max-width:100%}body.brain-live #brain-house.fit-compact{padding-block:.7vh}body.brain-live #brain-house.fit-compact .brain-eyebrow{margin-bottom:.65vh;font-size:1.55vw}body.brain-live #brain-house.fit-compact .brain-lead{gap:1vw}body.brain-live #brain-house.fit-compact .brain-headline{font-size:3.2vw!important;line-height:.98;margin-bottom:.55vh}body.brain-live #brain-house.fit-compact .brain-summary{font-size:clamp(12px,1.55vw,16px);line-height:1.15}body.brain-live #brain-house.fit-compact .brain-openings{gap:.3vw;margin-top:.65vh}body.brain-live #brain-house.fit-compact .brain-tag{padding:.18em .35em;font-size:clamp(12px,1.35vw,14px);line-height:1.05}body.brain-live #brain-house.fit-compact .brain-ack{margin-top:.45vh;font-size:clamp(12px,1.35vw,16px);padding:.25em .5em}body.brain-live #brain-activity,body.brain-live #brain-agenda{top:69vh;height:18vh;bottom:auto}body.brain-live #brain-activity,body.brain-live #brain-agenda{padding-block:.8vh}body.brain-live #brain-activity .brain-eyebrow,body.brain-live #brain-agenda .brain-eyebrow{margin-bottom:.8vh}body.brain-live #brain-activity .brain-event{font-size:clamp(12px,1.55vw,16px);padding:.3vh 0}body.brain-live #brain-activity .brain-event time{font-size:clamp(12px,1.4vw,15px)}body.brain-live #brain-activity .brain-event-more{color:var(--desk-muted)}body.brain-live #brain-agenda{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1vw}body.brain-live #brain-agenda .brain-upnext{display:block;min-width:0}body.brain-live #brain-agenda .brain-birthday{padding-right:1vw;min-width:0}body.brain-live #brain-agenda .brain-birthday h2{font-size:clamp(16px,2.3vw,22px)}body.brain-live #brain-agenda .birthday-when{font-size:clamp(12px,1.7vw,16px)}body.brain-live #brain-agenda .brain-birthday ul{font-size:clamp(12px,1.55vw,15px);line-height:1.2;margin-top:.7vh}body.brain-live #brain-agenda .brain-agenda-item{font-size:clamp(12px,1.8vw,16px);padding:.45vh 0;line-height:1.2}body.brain-live #brain-agenda .brain-agenda-item span,body.brain-live #brain-agenda .brain-agenda-more{font-size:clamp(12px,1.55vw,15px);line-height:1.2}body.brain-live #brain-agenda .brain-agenda-more{color:var(--desk-muted);overflow-wrap:anywhere}}
+@media (max-width:480px){body.brain-live #brain-house{top:41vh;left:4vw;right:4vw;height:23vh;overflow:visible;padding:2vh 4vw}body.brain-live #brain-house .brain-lead{gap:3vw}body.brain-live #brain-house .brain-headline{font-size:5vw!important;line-height:1.08;max-width:none}body.brain-live #brain-house .brain-summary{font-size:2.8vw;line-height:1.35;max-width:none}body.brain-live #brain-house .brain-openings{margin-top:1.2vh;max-height:none;overflow:visible}body.brain-live #brain-house #brain-device-health{margin-top:1vh;max-width:none;line-height:1.35}body.brain-live #brain-house.fit-compact{padding-block:1vh}body.brain-live #brain-house.fit-compact .brain-eyebrow{margin-bottom:.8vh}body.brain-live #brain-house.fit-compact .brain-headline{font-size:4.2vw!important;line-height:1;margin-bottom:.6vh}body.brain-live #brain-house.fit-compact .brain-summary{font-size:clamp(12px,2.35vw,16px);line-height:1.2}body.brain-live #brain-house.fit-compact .brain-openings{gap:.35vw;margin-top:.7vh}body.brain-live #brain-house.fit-compact .brain-tag{padding:.25em .45em;font-size:clamp(12px,2vw,15px);line-height:1.1}body.brain-live #brain-house.fit-compact .brain-ack{margin-top:.5vh;font-size:clamp(12px,1.9vw,15px);padding:.3em .55em}body.brain-live #brain-activity{top:65vh;left:4vw;width:92vw;height:12vh}body.brain-live #brain-agenda{display:none}body.brain-live #brain-activity .brain-event{padding:.9vh 0}body.brain-live #brain-activity .brain-eyebrow{margin-bottom:1vh}}
+body.brain-live.live-editing .brain-panel{overflow:visible}
+/* The browser rail is part of the live safe area at every landscape width. */
+/* The desktop grid already reserves space above the feed and rail. A second
+   rail subtraction made the activity panel shorter than its grid cell. */
+@media(min-width:701px) and (max-height:700px) and (min-aspect-ratio:3/2){
+  body.brain-live #brain-activity .brain-event{padding:.6vh 0}
+}
+/* Phone continuation stays above the fixed feed and navigation. */
+@media(max-width:480px){
+ body.brain-live #brain-agenda{display:grid;top:62vh;left:4vw;right:4vw;height:18vh;bottom:auto;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3vw;padding:1vh 3vw;overflow:hidden}
+ body.brain-live #brain-agenda[data-agenda-state=empty]{display:none}
+ body.brain-live #brain-agenda .brain-birthday{min-width:0;padding-right:3vw;border-right:1px solid var(--desk-line)}
+ body.brain-live #brain-agenda .brain-upnext{display:block;min-width:0}
+ body.brain-live #brain-agenda .brain-eyebrow{font-size:clamp(12px,2.3vw,13px);letter-spacing:.1em;margin-bottom:.5vh;white-space:nowrap}
+ body.brain-live #brain-agenda .brain-birthday h2{font-size:clamp(14px,4vw,20px);line-height:1.05;margin:0 0 .3vh;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ body.brain-live #brain-agenda .birthday-when,body.brain-live #brain-agenda .brain-birthday ul{font-size:clamp(12px,3.1vw,15px);line-height:1.1;margin:.2vh 0 0;overflow:hidden}
+ body.brain-live #brain-agenda .brain-birthday li,body.brain-live #brain-agenda .brain-agenda-item{margin-top:.25vh;padding:0;border:0;font-size:clamp(12px,3.1vw,15px);line-height:1.1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ body.brain-live #brain-agenda .brain-agenda-item strong,body.brain-live #brain-agenda .brain-agenda-item span{display:inline;font-size:inherit}
+ body.brain-live #brain-agenda .brain-agenda-item strong:after{content:' · ';color:var(--desk-muted)}
+ body.brain-live #brain-agenda .brain-agenda-more{width:100%;font-size:clamp(12px,2.7vw,13px);line-height:1.1;color:var(--desk-muted);overflow:hidden;text-overflow:ellipsis;white-space:normal;text-align:center}
+ body.brain-live #brain-agenda .brain-empty{font-size:clamp(12px,3vw,15px);line-height:1.1;margin:0;overflow-wrap:anywhere}
+}
+@media(max-width:480px){body.brain-live .brain-dock{gap:2vw;padding-inline:3vw}body.brain-live .brain-dock-copy{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}body.brain-live .brain-dock-people{display:none!important}}
+@media (max-width:480px) and (max-height:760px){body.brain-live #brain-agenda{top:62vh}}
+
+.brain-weather-link{position:fixed;bottom:9.5vh;right:4vw;font:600 .8vw system-ui,sans-serif;letter-spacing:.08em;text-decoration:none;color:#9cadb2;z-index:20}.brain-weather-link:hover{color:#fff}.brain-live.live-editing .brain-weather-link{display:none}
+@media(max-aspect-ratio:1/1){body.brain-live .idle-weather{max-width:92vw}body.brain-live .idle-weather-primary strong{font-size:clamp(32px,8vw,78px)}body.brain-live .idle-weather-primary span{font-size:clamp(14px,3.3vw,32px)}body.brain-live .idle-weather-secondary{font-size:clamp(11px,2.5vw,24px);gap:.35vw 2vw}body.brain-live .idle-weather-status{font-size:clamp(10px,1.9vw,18px)}}
+/* Receiver context cards use the OpenCastKits palette while clock and Plex media
+   presentations retain their existing compositions. */
+@media (min-width:481px) and (max-width:700px){body.brain-live .idle-weather-primary strong{font-size:clamp(40px,6vw,56px)}body.brain-live .idle-weather-primary span{font-size:clamp(15px,2.3vw,21px)}body.brain-live .idle-weather-secondary{font-size:clamp(12px,1.8vw,16px);line-height:1.1;margin-top:.4vh}body.brain-live .idle-weather-status{font-size:clamp(10px,1.4vw,13px);margin-top:.3vh}}
+@media (min-width:481px) and (max-width:700px){body.brain-live #brain-agenda .birthday-when{line-height:1.1}body.brain-live #brain-agenda .brain-birthday li{margin-top:.3vh}body.brain-live #brain-agenda .brain-agenda-item span,body.brain-live #brain-agenda .brain-agenda-more{font-size:clamp(12px,1.45vw,14px);line-height:1.15}body.brain-live #brain-agenda .brain-agenda-more{color:var(--desk-muted)}}
+@media (min-width:481px) and (max-width:700px){body.brain-live #brain-agenda{top:64vh;height:20vh}}
+@media (min-width:481px) and (max-width:700px){body.brain-live #brain-activity .brain-empty{font-size:clamp(12px,1.55vw,16px);line-height:1.2}body.brain-live #brain-activity:has(.brain-empty){padding-block:.4vh}}
+@media (max-width:480px){body.brain-live #brain-activity:has(.brain-empty){padding-block:.5vh}body.brain-live #brain-activity .brain-empty{font-size:clamp(12px,3.05vw,16px);line-height:1.1}}
+.brain-activity-view[hidden]{display:none!important}@media(max-width:600px){.brain-activity-view{padding:2vh 3vw}.brain-activity-dialog{width:94vw;max-height:90vh;padding:20px 4vw}.brain-activity-record{display:grid;grid-template-columns:minmax(0,1fr);gap:.4vh}.brain-activity-record time,.brain-activity-record strong,.brain-activity-record span{grid-column:1;grid-row:auto}.brain-activity-record span{font-size:.8em}#brain-activity-list{max-height:70vh}}
+/* Raise the shell while its dialog is open; the feed and browser rail are
+   separate fixed layers that otherwise cover the last activity records. */
+body.brain-live .brain-shell.activity-open{z-index:10019!important;overflow:visible!important}
+body.brain-live .brain-activity-view{z-index:10020;background:#080513e8}
+body.brain-live .brain-activity-dialog{display:flex;flex-direction:column;font-family:var(--desk-font)}
+body.brain-live #brain-activity-list{flex:1 1 auto;min-height:0}
+
+@media(min-aspect-ratio:1/1) and (max-height:700px){body.brain-live .idle-house{top:10vh;bottom:52vh}body.brain-live .idle-clock{font-size:clamp(64px,7vw,92px)}}
+/* Let the Home preview use its space when the house has no recent activity. */
+#brain-agenda{display:flex;flex-direction:column;gap:clamp(6px,1vh,12px);overflow:hidden}
+#brain-agenda .brain-eyebrow{flex:0 0 auto;margin:0}
+.brain-agenda-list{display:grid;grid-auto-rows:max-content;align-content:start;gap:.4vh;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--desk-line) transparent}
+#brain-agenda .brain-agenda-item{min-width:0;padding:.55vh 0;border-bottom:1px solid var(--desk-line);font-size:clamp(14px,1vw,17px);line-height:1.25;overflow:hidden}
+#brain-agenda .brain-agenda-item strong,#brain-agenda .brain-agenda-item span{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis}
+#brain-agenda .brain-agenda-item strong{font-weight:600;white-space:nowrap}
+#brain-agenda .brain-agenda-item span{margin-top:.2vh;color:var(--desk-muted);font-size:clamp(12px,.82vw,14px);white-space:nowrap}
+#brain-agenda .brain-agenda-more{align-self:flex-start;flex:0 0 auto;margin-top:auto}
+@media(min-aspect-ratio:1/1){body.brain-live.idle:not(.kiosk-destination-active) #brain-agenda{min-height:180px}}
+@media(max-aspect-ratio:1/1){body.brain-live.idle:not(.kiosk-destination-active) #brain-agenda{display:flex;grid-template-columns:none;gap:6px}body.brain-live.idle:not(.kiosk-destination-active) #brain-agenda .brain-agenda-item{padding:0;font-size:clamp(12px,3.1vw,15px);line-height:1.1}body.brain-live.idle:not(.kiosk-destination-active) #brain-agenda .brain-agenda-item strong,body.brain-live.idle:not(.kiosk-destination-active) #brain-agenda .brain-agenda-item span{display:inline;font-size:inherit;white-space:nowrap}body.brain-live.idle:not(.kiosk-destination-active) #brain-agenda .brain-agenda-item strong:after{content:' · ';color:var(--desk-muted)}body.brain-live.idle:not(.kiosk-destination-active) #brain-agenda .brain-agenda-more{width:100%;font-size:clamp(12px,2.7vw,13px);color:var(--desk-muted);text-align:center}}
+
+@media(max-width:480px){body.brain-live.idle:not(.kiosk-destination-active) #brain-agenda[data-agenda-state=empty]{display:none}}
+@media(max-width:700px){body.brain-live.idle:not(.kiosk-destination-active) #brain-agenda .brain-agenda-more{display:inline-flex;width:auto;align-self:flex-start;margin-top:4px}}
+@media(min-width:701px) and (min-aspect-ratio:1/1){
+ body.brain-live.idle:not(.kiosk-destination-active) .brain-shell.brain-no-activity{grid-template-rows:auto minmax(0,.7fr) minmax(0,1.3fr);grid-template-areas:'mast mast' '. house' '. agenda'}
+ body.brain-live.idle:not(.kiosk-destination-active) .brain-shell.brain-no-activity #brain-activity{display:none}
+ body.brain-live.idle:not(.kiosk-destination-active) .brain-shell.brain-quiet{grid-template-rows:auto clamp(104px,14vh,130px) minmax(0,1fr)}
+ body.brain-live.idle:not(.kiosk-destination-active) .brain-shell.brain-quiet #brain-house{padding:1.25vh 1.8vw;overflow:hidden}
+ body.brain-live.idle:not(.kiosk-destination-active) .brain-shell.brain-quiet #brain-house .brain-eyebrow{margin-bottom:.5vh}
+ body.brain-live.idle:not(.kiosk-destination-active) .brain-shell.brain-quiet #brain-house .brain-headline{font-size:clamp(22px,2vw,30px);line-height:1.1;margin-bottom:.4vh}
+ body.brain-live.idle:not(.kiosk-destination-active) .brain-shell.brain-quiet #brain-house .brain-summary{font-size:clamp(13px,1vw,15px);line-height:1.3}
+ body.brain-live.idle:not(.kiosk-destination-active) .brain-shell.brain-quiet #brain-house .brain-orbit{width:3.5vw;height:3.5vw;font-size:2vw}
+}
+/* Quiet Home gives real upcoming dates the tall right lane below status.
+   The left clock and weather keep their established visual priority. */
+@media(min-width:701px) and (min-height:750px) and (min-aspect-ratio:1/1){
+ body.brain-live.idle:not(.kiosk-destination-active) .brain-shell.brain-quiet{grid-template-rows:auto clamp(104px,14vh,130px) minmax(0,1fr);grid-template-areas:'mast mast' '. house' '. agenda'}
+ body.brain-live.idle:not(.kiosk-destination-active) .brain-shell.brain-quiet #brain-house{align-self:start;height:clamp(104px,14vh,130px)}
+ body.brain-live.idle:not(.kiosk-destination-active) .brain-shell.brain-quiet #brain-agenda{grid-column:2;grid-row:3;padding:1.2vh 2vw;position:relative;gap:.5vh}
+ body.brain-live.idle:not(.kiosk-destination-active) .brain-shell.brain-quiet #brain-agenda .brain-eyebrow{min-height:44px}
+ body.brain-live.idle:not(.kiosk-destination-active) .brain-shell.brain-quiet #brain-agenda .brain-agenda-more{position:absolute;top:1.2vh;right:2vw;margin:0}
+ body.brain-live.idle:not(.kiosk-destination-active) .brain-shell.brain-quiet .brain-agenda-list{flex:1 1 auto;grid-template-columns:minmax(0,1fr);column-gap:2vw;row-gap:0;align-content:space-between;overflow:hidden}
+ body.brain-live.idle:not(.kiosk-destination-active) .brain-shell.brain-quiet #brain-agenda .brain-agenda-item{padding:.30vh 0;font-size:clamp(18px,1.4vw,22px);line-height:1.18}
+ body.brain-live.idle:not(.kiosk-destination-active) .brain-shell.brain-quiet #brain-agenda .brain-agenda-item strong{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+ body.brain-live.idle:not(.kiosk-destination-active) .brain-shell.brain-quiet #brain-agenda .brain-agenda-item span{margin-top:.15vh;font-size:clamp(14px,1.04vw,17px)}
+ body.brain-live.idle:not(.kiosk-destination-active) .brain-shell.brain-quiet #brain-house .brain-headline{font-size:clamp(25px,2.2vw,34px)}
+ body.brain-live.idle:not(.kiosk-destination-active) .brain-shell.brain-quiet #brain-house .brain-summary{font-size:clamp(14px,1.05vw,17px)}
+}
+@media(min-width:701px) and (min-height:750px) and (max-height:899px) and (min-aspect-ratio:1/1){
+ body.brain-live.idle:not(.kiosk-destination-active) .brain-shell.brain-quiet .brain-agenda-list{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1.8vw}
+ body.brain-live.idle:not(.kiosk-destination-active) .brain-shell.brain-quiet #brain-agenda .brain-agenda-item{padding:.55vh 0;font-size:clamp(17px,1.4vw,20px)}
+ body.brain-live.idle:not(.kiosk-destination-active) .brain-shell.brain-quiet #brain-agenda .brain-agenda-item strong{-webkit-line-clamp:3}
+}
+@media(min-width:701px) and (max-width:1300px) and (min-aspect-ratio:1/1){
+ body.brain-live.idle:not(.kiosk-destination-active) #brain-house.device-alert .brain-headline{font-size:clamp(28px,2.8vw,36px);max-width:none}
+}
+/* Stable household facts replace the status rotation as the glanceable source
+   of current people and modes. Keep them subordinate to an active alert. */
+.brain-household-state{display:flex;flex-wrap:wrap;gap:.35em 1.25em;margin:1.2vh 0 0;padding:0;list-style:none;color:var(--desk-ink);font-size:clamp(15px,1.2vw,19px);line-height:1.25}
+.brain-household-state[hidden]{display:none}
+.brain-household-state li{min-width:0;overflow-wrap:anywhere}
+.brain-household-state li:before{content:'·';margin-right:.45em;color:var(--desk-cyan);font-weight:700}
+@media(min-width:701px) and (min-aspect-ratio:1/1){
+ body.brain-live.idle:not(.kiosk-destination-active) .brain-household-state{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45em 1em;margin-top:1.4vh;padding-top:1.2vh;border-top:1px solid var(--desk-line);font-size:clamp(16px,1.15vw,21px)}
+ body.brain-live.idle:not(.kiosk-destination-active) #brain-house.fit-compact .brain-household-state{row-gap:.18em;margin-top:.6vh;padding-top:.5vh;font-size:clamp(14px,1.1vw,18px)}
+ body.brain-live.idle:not(.kiosk-destination-active) .brain-shell.brain-quiet #brain-house{overflow:auto}
+}
+@media(min-width:701px) and (min-aspect-ratio:1/1){
+ body.brain-live.idle:not(.kiosk-destination-active) .brain-shell:not(.brain-quiet){grid-template-rows:auto 160px minmax(0,1fr)}
+ body.brain-live.idle:not(.kiosk-destination-active) .brain-shell.brain-multiple-openings{grid-template-rows:auto 205px minmax(0,1fr)}
+ body.brain-live.idle:not(.kiosk-destination-active) .brain-shell.brain-quiet{grid-template-rows:auto clamp(145px,15vh,155px) minmax(0,1fr)}
+ body.brain-live.idle:not(.kiosk-destination-active) .brain-shell.brain-quiet #brain-house{height:auto;align-self:stretch;overflow:auto}
+ /* The left activity lane must stay below the clock and weather even when
+    the right status lane becomes short. */
+ body.brain-live.idle:not(.kiosk-destination-active) .brain-shell:not(.brain-no-activity) #brain-activity{align-self:end;height:min(30vh,290px)}
+ body.brain-live.idle:not(.kiosk-destination-active) .brain-shell:not(.brain-no-activity) #brain-activity .brain-event{padding:.75vh 0}
+ body.brain-live.idle:not(.kiosk-destination-active) #brain-house{padding:1.25vh 1.8vw}
+ body.brain-live.idle:not(.kiosk-destination-active) #brain-house .brain-eyebrow{margin-bottom:.65vh}
+ body.brain-live.idle:not(.kiosk-destination-active) #brain-house .brain-headline{font-size:clamp(25px,2.55vw,39px);line-height:1.08;margin-bottom:.5vh}
+ body.brain-live.idle:not(.kiosk-destination-active) #brain-house .brain-summary{font-size:clamp(14px,1.05vw,17px);line-height:1.3}
+ body.brain-live.idle:not(.kiosk-destination-active) #brain-house .brain-openings{margin-top:.8vh}
+}
+@media(min-width:701px) and (max-height:700px) and (min-aspect-ratio:1/1){
+ body.brain-live.idle:not(.kiosk-destination-active) .brain-shell:not(.brain-quiet){grid-template-rows:auto 140px minmax(0,1fr)}
+ body.brain-live.idle:not(.kiosk-destination-active) .brain-shell.brain-multiple-openings{grid-template-rows:auto 185px minmax(0,1fr)}
+ body.brain-live.idle:not(.kiosk-destination-active) .brain-shell.brain-multiple-openings #brain-house .brain-tag{font-size:clamp(14px,1.4vw,16px);line-height:1.2;padding:.32em .55em}
+ body.brain-live.idle:not(.kiosk-destination-active) #brain-house .brain-orbit{width:4vw;height:4vw;font-size:2vw}
+ body.brain-live.idle:not(.kiosk-destination-active) .brain-household-state{font-size:clamp(14px,1.5vw,16px);margin-top:.7vh}
+}
+/* Sparse agenda states have only one line of context. Let the card end with
+   that context; keep the full-height layout when real upcoming dates exist. */
+.brain-agenda-more[hidden]{display:none}
+.brain-retry{font-size:clamp(14px,1vw,16px)}
+#brain-agenda:is([data-agenda-state=stale],[data-agenda-state=loading]) .brain-eyebrow b{display:none}
+@media(min-width:701px) and (min-aspect-ratio:1/1){
+ /* A disconnected feed adds a real retry control below two lines of warning.
+    Reserve its full 44px target without changing the active alert layout. */
+ body.brain-live.idle:not(.kiosk-destination-active) .brain-shell:has(#brain-house[data-state=disconnected]){
+  grid-template-rows:auto clamp(170px,20vh,195px) minmax(0,1fr)
+ }
+ body.brain-live.idle:not(.kiosk-destination-active) .brain-shell:has(#brain-house[data-state=disconnected]) #brain-activity{
+  height:auto;min-height:0;padding-block:1.2vh;overflow:visible
+ }
+ body.brain-live.idle:not(.kiosk-destination-active) .brain-shell:has(#brain-house[data-state=disconnected]) #brain-activity .brain-eyebrow{margin-bottom:.8vh}
+ body.brain-live.idle:not(.kiosk-destination-active) .brain-shell #brain-agenda:is([data-agenda-state=empty],[data-agenda-state=stale],[data-agenda-state=loading]){
+  align-self:start;height:auto;min-height:0;max-height:none;padding:clamp(12px,1.2vh,18px) 2vw;gap:8px;overflow:visible
+ }
+ body.brain-live.idle:not(.kiosk-destination-active) .brain-shell #brain-agenda:is([data-agenda-state=empty],[data-agenda-state=stale],[data-agenda-state=loading]) .brain-eyebrow{min-height:0}
+ body.brain-live.idle:not(.kiosk-destination-active) .brain-shell #brain-agenda:is([data-agenda-state=empty],[data-agenda-state=stale],[data-agenda-state=loading]) .brain-agenda-list{
+  flex:0 0 auto;display:block;min-height:0;overflow:visible
+ }
+ body.brain-live.idle:not(.kiosk-destination-active) .brain-shell #brain-agenda:is([data-agenda-state=empty],[data-agenda-state=stale],[data-agenda-state=loading]) .brain-agenda-more{
+  position:static;align-self:flex-start;margin:0
+ }
+}
+/* On the 800×480 wired panel the 180px agenda minimum can exceed its grid
+   track when activity and dates are both present. Keep the action in the desk
+   and let only the date list use the remaining space. */
+@media(min-width:701px) and (max-width:999px) and (max-height:520px) and (min-aspect-ratio:3/2){
+ body.brain-live.idle:not(.kiosk-destination-active) #brain-agenda{min-height:0;max-height:100%;padding-block:1vh}
+ body.brain-live.idle:not(.kiosk-destination-active) #brain-agenda .brain-agenda-list{flex:1 1 auto;min-height:0}
+}
+/* Fill quiet Home's open left lane with live forecast data. */
+body.brain-live .idle-weather-primary{align-items:center;gap:clamp(10px,1vw,18px)}
+body.brain-live .idle-weather-primary strong{font-size:clamp(40px,3.6vw,58px);letter-spacing:-.035em;font-variant-numeric:tabular-nums;line-height:1}
+body.brain-live .idle-weather-unit{font-size:.46em;letter-spacing:0;vertical-align:super;margin-left:.08em;color:var(--desk-muted)}
+body.brain-live .idle-weather-primary #idle-weather-condition{font-size:clamp(17px,1.3vw,22px);line-height:1.15}
+body.brain-live .idle-weather-secondary{gap:.45em 1.3em;font-size:clamp(14px,1vw,17px);line-height:1.35}
+body.brain-live .idle-weather-secondary span:not(:empty){display:inline-flex;align-items:center;min-height:28px;box-sizing:border-box;padding:.25em .65em;border:1px solid var(--desk-line);border-radius:4px;background:#ffffff08}
+body.brain-live .idle-weather-secondary span:not(:empty)+span:not(:empty):before{content:none}
+.home-outlook[hidden]{display:none!important}
+body.brain-live .home-outlook{position:absolute;left:4vw;top:52vh;bottom:calc(10vh + var(--control-rail,0px) + 2vh);width:39.1vw;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:clamp(14px,2vh,24px);padding:clamp(22px,2.2vw,34px);border:1px solid var(--desk-line);border-top:4px solid var(--desk-accent);border-radius:var(--desk-radius);background:linear-gradient(145deg,#28183fdd,#1b1233ee);color:var(--desk-ink);font-family:var(--desk-font);z-index:2}
+.home-outlook-head{display:flex;justify-content:space-between;gap:16px;align-items:baseline;color:var(--desk-accent);font-size:clamp(13px,.9vw,16px);font-weight:700;letter-spacing:.15em}
+.home-outlook-head span:last-child{color:var(--desk-muted);text-align:right;letter-spacing:0;font-size:clamp(13px,.9vw,16px);font-weight:500}
+.home-outlook-hours{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.home-outlook-days{display:none}
+.home-outlook-hour{display:flex;flex-direction:column;gap:clamp(5px,.9vh,10px);min-width:0;padding:clamp(10px,1.3vw,20px) clamp(8px,1vw,16px);border-left:1px solid var(--desk-line)}
+.home-outlook-hour:first-child{border-left:0;padding-left:0}
+.home-outlook-hour time{font-size:clamp(13px,.9vw,16px);color:var(--desk-muted);white-space:nowrap}
+.home-outlook-hour strong{font-size:clamp(26px,2.4vw,38px);line-height:1;font-variant-numeric:tabular-nums}
+.home-outlook-hour span{color:var(--desk-muted);font-size:clamp(12px,.85vw,15px);line-height:1.2;overflow-wrap:anywhere}
+.home-outlook-next{padding-top:clamp(12px,1.6vh,20px);border-top:1px solid var(--desk-line);font-size:clamp(14px,1vw,17px);line-height:1.3}
+@media(min-width:1400px) and (min-height:900px){
+ body.brain-live:has(.brain-shell.brain-no-activity) .home-outlook{bottom:calc(8vh + var(--control-rail,0px) + 2vh);gap:clamp(8px,1vh,14px);padding-block:clamp(18px,1.6vw,26px);justify-content:space-between}
+ body.brain-live:has(.brain-shell.brain-no-activity) .home-outlook-hours{row-gap:clamp(6px,1vh,12px)}
+ body.brain-live:has(.brain-shell.brain-no-activity) .home-outlook-hour{padding-block:clamp(5px,.6vh,8px)}
+ body.brain-live:has(.brain-shell.brain-no-activity) .home-outlook-hour:nth-child(4n + 1){border-left:0;padding-left:0}
+ body.brain-live:has(.brain-shell:not(.brain-no-activity)) .home-outlook-hour:nth-child(n + 5){display:none}
+}
+@media(min-width:701px) and (min-aspect-ratio:1/1){
+ body.brain-live.idle:not(.kiosk-destination-active):has(.brain-shell:not(.brain-no-activity)) .home-outlook{top:51vh;bottom:auto;height:17vh;gap:8px;justify-content:flex-start;padding-block:16px}
+ body.brain-live.idle:not(.kiosk-destination-active):has(.brain-shell:not(.brain-no-activity)) .home-outlook-hour{padding-block:6px;gap:4px}
+ body.brain-live.idle:not(.kiosk-destination-active):has(.brain-shell:not(.brain-no-activity)) .home-outlook-next{display:none}
+ body.brain-live.idle:not(.kiosk-destination-active):has(.brain-shell:not(.brain-no-activity)) #brain-activity{height:min(15vh,150px)}
+ body.brain-live.idle:not(.kiosk-destination-active) #brain-house{padding-inline:clamp(26px,2.2vw,36px)}
+ body.brain-live.idle:not(.kiosk-destination-active) #brain-agenda{padding-inline:clamp(26px,2.2vw,36px)}
+}
+@media(max-width:700px), (max-aspect-ratio:1/1), (max-height:700px){body.brain-live .home-outlook{display:none}}
+@media(max-width:480px){
+ body.brain-live.idle:not(.kiosk-destination-active) .brain-shell{inset:31vh 4vw calc(8vh + var(--control-rail,0px));gap:6px}
+ body.brain-live.idle:not(.kiosk-destination-active) .idle-house{top:4vh;height:auto;gap:.45vh}
+ body.brain-live.idle:not(.kiosk-destination-active) .idle-clock{font-size:16vw!important}
+ body.brain-live.idle:not(.kiosk-destination-active) .idle-weather{margin-top:.4vh}
+ body.brain-live.idle:not(.kiosk-destination-active) .idle-weather-primary strong{font-size:clamp(34px,9vw,42px)}
+ body.brain-live.idle:not(.kiosk-destination-active) .idle-weather-primary #idle-weather-condition{font-size:clamp(14px,3.8vw,17px)}
+ body.brain-live.idle:not(.kiosk-destination-active) .idle-weather-secondary{gap:5px;font-size:12px;margin-top:4px}
+ body.brain-live.idle:not(.kiosk-destination-active) .idle-weather-secondary span:not(:empty){min-height:22px;padding:1px 5px}
+ body.brain-live.idle:not(.kiosk-destination-active) #brain-house{min-height:135px;padding:12px 14px}
+ body.brain-live.idle:not(.kiosk-destination-active) #brain-activity{min-height:80px;padding:10px 14px}
+ body.brain-live.idle:not(.kiosk-destination-active) #brain-agenda{min-height:120px;padding:10px 14px}
+}
+/* Give live household status more room, without stretching an empty card. */
+@media(min-width:701px) and (min-height:750px) and (min-aspect-ratio:1/1){
+ body.brain-live.idle:not(.kiosk-destination-active) .brain-shell.brain-recent{grid-template-rows:auto clamp(220px,25vh,260px) minmax(0,1fr)}
+ body.brain-live.idle:not(.kiosk-destination-active) .brain-shell.brain-recent #brain-house{overflow:auto;padding:1.25vh 1.8vw}
+ body.brain-live.idle:not(.kiosk-destination-active) .brain-shell.brain-recent #brain-house .brain-eyebrow{margin-bottom:.5vh}
+ body.brain-live.idle:not(.kiosk-destination-active) .brain-shell.brain-recent #brain-house .brain-headline{font-size:clamp(25px,2.2vw,34px);line-height:1.1;margin-bottom:.4vh}
+ body.brain-live.idle:not(.kiosk-destination-active) .brain-shell.brain-recent #brain-house .brain-summary{font-size:clamp(14px,1.05vw,17px);line-height:1.3}
+ body.brain-live.idle:not(.kiosk-destination-active) .brain-shell.brain-recent #brain-house .brain-orbit{width:3.5vw;height:3.5vw;font-size:2vw}
+ body.brain-live.idle:not(.kiosk-destination-active) .brain-shell.brain-quiet:not(.brain-no-agenda){
+  grid-template-rows:auto clamp(220px,25vh,270px) minmax(0,1fr)
+ }
+ body.brain-live.idle:not(.kiosk-destination-active) .brain-shell.brain-quiet:not(.brain-no-agenda) #brain-house{
+  height:auto
+ }
+}
+@media(min-width:701px) and (min-aspect-ratio:1/1){
+ body.brain-live.idle:not(.kiosk-destination-active) .brain-shell.brain-no-agenda #brain-house{
+  grid-row:2 / 4;align-self:start;height:auto;min-height:clamp(180px,27vh,270px);max-height:100%
+ }
+ body.brain-live.idle:not(.kiosk-destination-active) .brain-shell.brain-no-agenda #brain-house .brain-headline{
+  max-width:38vw;font-size:clamp(30px,3vw,48px)
+ }
+ body.brain-live.idle:not(.kiosk-destination-active) .brain-shell.brain-no-agenda #brain-house .brain-summary{
+  max-width:38vw;font-size:clamp(16px,1.2vw,20px)
+ }
+}
+/* A single live alert can keep current household and climate facts in view
+   when the desk has room, without reducing the alert to a crowded strip. */
+@media(min-width:1100px) and (min-height:850px) and (min-aspect-ratio:1/1){
+ body.brain-live.idle:not(.kiosk-destination-active) .brain-shell.brain-alert-with-context{
+  grid-template-rows:auto clamp(225px,24vh,270px) minmax(0,1fr)
+ }
+ body.brain-live.idle:not(.kiosk-destination-active) .brain-shell.brain-alert-with-context #brain-house{
+  overflow:auto
+ }
+ body.brain-live.idle:not(.kiosk-destination-active) .brain-shell.brain-alert-with-context .brain-household-state{
+  gap:.3em 1em;margin-top:1vh;padding-top:.8vh;font-size:clamp(15px,1.05vw,18px)
+ }
+}
+@media(max-width:360px) and (max-height:760px){
+ body.brain-live.idle:not(.kiosk-destination-active) .brain-shell.brain-no-activity{
+  grid-template-rows:auto auto minmax(0,1fr);grid-template-areas:'mast' 'house' 'agenda'
+ }
+ body.brain-live.idle:not(.kiosk-destination-active) .brain-shell.brain-no-activity #brain-activity{display:none}
+ body.brain-live.idle:not(.kiosk-destination-active) .brain-shell.brain-no-activity #brain-agenda{min-height:0;overflow:hidden}
+}

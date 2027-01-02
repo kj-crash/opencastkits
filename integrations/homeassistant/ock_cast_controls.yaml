@@ -1,0 +1,86 @@
+input_button:
+  ock_cast_main_display:
+    name: Cast OpenCastKits to Main Display
+    icon: mdi:cast-connected
+  ock_cast_secondary_display:
+    name: Cast OpenCastKits to Secondary Display
+    icon: mdi:monitor-dashboard
+  ock_cast_additional_display:
+    name: Cast OpenCastKits to Additional Display
+    icon: mdi:monitor-multiple
+
+rest:
+  - resource: !secret ock_health_url
+    scan_interval: 60
+    timeout: 10
+    sensor:
+      - name: OpenCastKits Health
+        unique_id: ock_health
+        value_template: "{{ 'online' if value_json.ok else 'offline' }}"
+        icon: mdi:heart-pulse
+        json_attributes:
+          - version
+          - cardAlive
+          - cardPollAgo
+          - cardGrace
+          - secondaryOccupied
+          - secondaryConfigured
+  - resource: !secret ock_providers_url
+    scan_interval: 60
+    timeout: 10
+    sensor:
+      - name: OpenCastKits Kiosk Context
+        unique_id: ock_kiosk_context
+        value_template: >-
+          {{ value_json.active.kiosk.provider
+             if value_json.active.kiosk else 'idle' }}
+        icon: mdi:monitor-dashboard
+        json_attributes_path: "$.active"
+        json_attributes:
+          - kiosk
+          - hubs
+
+rest_command:
+  ock_cast_main_display:
+    url: !secret ock_cast_url
+    method: POST
+    content_type: application/json
+    payload: !secret ock_cast_main_payload
+  ock_cast_secondary_display:
+    url: !secret ock_cast_url
+    method: POST
+    content_type: application/json
+    payload: !secret ock_cast_secondary_payload
+  ock_cast_additional_display:
+    url: !secret ock_cast_url
+    method: POST
+    content_type: application/json
+    payload: !secret ock_cast_additional_payload
+
+automation:
+  - id: ock_cast_main_display_button
+    alias: OpenCastKits - Cast to Main Display
+    triggers:
+      - trigger: state
+        entity_id: input_button.ock_cast_main_display
+    actions:
+      - action: rest_command.ock_cast_main_display
+    mode: single
+
+  - id: ock_cast_secondary_display_button
+    alias: OpenCastKits - Cast to Secondary Display
+    triggers:
+      - trigger: state
+        entity_id: input_button.ock_cast_secondary_display
+    actions:
+      - action: rest_command.ock_cast_secondary_display
+    mode: single
+
+  - id: ock_cast_additional_display_button
+    alias: OpenCastKits - Cast to Additional Display
+    triggers:
+      - trigger: state
+        entity_id: input_button.ock_cast_additional_display
+    actions:
+      - action: rest_command.ock_cast_additional_display
+    mode: single

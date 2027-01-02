@@ -1,0 +1,1021 @@
+/* Rich scenes reserve space for their clock; no floating receiver clock. */
+body .cast-clock-overlay{display:none!important}
+body .stage.sports .sports-card{padding:3vh 4vw;grid-template-rows:auto minmax(0,1fr) auto auto;gap:1.5vh;overflow:hidden;background:radial-gradient(ellipse at 18% 38%,#63332633,transparent 45%),radial-gradient(ellipse at 80% 40%,#263e6333,transparent 45%),#0d1016}
+body .stage.sports .sport-timebox{display:grid;transform:none;justify-self:center;padding:0;gap:.3vh;min-width:0;max-width:90vw}
+body .sport-clock{font-size:var(--sport-clock-size,6.8vw);line-height:.95;white-space:nowrap;font-variant-numeric:tabular-nums}
+body .sport-date{font-size:1.05vw;line-height:1.1;margin-top:.5vh;letter-spacing:.1em}
+body .sport-weather{font-size:clamp(15px,var(--sport-weather-size,1.4vw),28px);line-height:1.15;white-space:normal;overflow-wrap:anywhere}
+body .sport-head{grid-template-columns:minmax(0,1fr) minmax(0,5fr) minmax(0,1fr);gap:2vw;border-bottom:1px solid #ffffff24;padding-bottom:1.5vh}
+body .sport-title{max-width:100%;font-family:'Oswald',sans-serif;text-wrap:balance;font-size:var(--sport-title-size,3.2vw);line-height:1.04}
+body .sport-matchup{height:100%;min-height:0;gap:3vw;grid-template-columns:minmax(0,1fr) minmax(0,.8fr) minmax(0,1fr)}
+body .sport-side{min-width:0;min-height:0;height:100%;grid-template-rows:minmax(0,1fr) auto auto auto;gap:.8vh;overflow:hidden}
+body .sport-side img{height:100%;max-height:var(--sport-art-height,25vh);width:var(--sport-art-width,17vw);max-width:100%;align-self:center}
+body .sport-name{font-family:'Oswald',sans-serif;font-size:var(--sport-name-size,2.5vw);text-wrap:balance;max-width:100%}
+body .sport-score:empty,body .sport-record:empty{display:none}
+body .sport-score{font-size:5.5vw}
+body .sport-center{min-width:0}.sport-center .sport-subtitle{max-width:100%;font-size:1.3vw}.sport-center .sport-league-logo{height:8vh;width:8vw}
+body .sport-footer{min-height:0;padding-top:1vh;align-items:center;overflow:hidden}.sport-footer .sport-rows{font-size:1.1vw;overflow-wrap:anywhere;word-break:normal}
+body .context-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,45%);gap:2vw;align-items:start}
+body .context-time{min-width:0}.context-time .context-clock{display:block;white-space:nowrap;font-size:var(--context-clock-size,5.2vw);line-height:1}
+body .context-time .context-weather{font-size:clamp(14px,1.4vw,28px);white-space:normal;overflow-wrap:anywhere}
+body .context-card{overflow:hidden;grid-template-rows:auto minmax(0,1fr) auto!important}
+body .context-copy{max-height:100%;overflow:auto}.context-card .context-title{font-size:min(var(--context-title-size,5vw),7vh)}
+body .context-art{max-height:100%}.context-rows{flex-wrap:wrap}
+/* Broadcast weather: observations + hourly desk + extended forecast, radar only when relevant. */
+body .stage.weather-context .weather-card{inset:0;bottom:0;padding:0;display:block;background:linear-gradient(130deg,#075798,#0b315e 65%,#061b38);color:#fff;overflow:hidden;font-family:'Space Grotesk',system-ui,sans-serif}
+body.brain-live .stage.weather-context .weather-card{bottom:8vh}
+body .weather-card .weather-head{position:absolute;inset:0 0 auto;height:11%;padding:0 3vw;box-sizing:border-box;background:#051e3d;border-bottom:3px solid #ff4fc8;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,32%);gap:3vw;align-items:center}
+body .weather-source{font:700 2.1vw/.95 'Oswald',sans-serif;letter-spacing:.025em;color:#fff;max-width:100%}
+body .weather-card .weather-clock{font:700 var(--weather-clock-size,3.5vw)/1 'Space Grotesk',sans-serif;text-align:right;white-space:nowrap;min-width:0}
+.weather-card .channel-current{position:absolute;left:3vw;top:15%;width:54vw;height:50%;box-sizing:border-box;overflow:hidden}
+.channel-location{font-size:1.1vw;letter-spacing:.2em;font-weight:700;color:#bfddf6}.channel-now{display:flex;gap:2vw;align-items:center;margin-top:1.8vh;height:22vh}.channel-icon{width:12vw;height:12vw;max-height:22vh;filter:drop-shadow(0 0 3vw #ff4fc844)}.channel-icon svg{width:100%;height:100%}.channel-temp{font:700 13vw/.9 'Oswald',sans-serif;letter-spacing:-.03em;color:white}
+.channel-condition{font:500 3vw/1.1 'Oswald',sans-serif;margin-top:1vh}.channel-metrics{display:flex;gap:2.5vw;margin-top:2vh}.channel-metrics>div{display:grid;gap:.4vh}.channel-metrics span{font-size:.85vw;color:#b3d5ef;text-transform:uppercase;letter-spacing:.1em}.channel-metrics strong{font-size:1.6vw;font-weight:600}.channel-outlook{font-size:1.05vw;color:#c7def4;line-height:1.4;margin-top:1.6vh;max-height:5.5vh;overflow:auto}
+.channel-hours{position:absolute;left:61vw;right:3vw;top:15%;height:49%;box-sizing:border-box;border-left:1px solid #a9d9ff40;padding-left:2.3vw}
+.channel-hours h2{font:600 1.4vw 'Oswald',sans-serif;margin:0 0 1.1vh;letter-spacing:.04em}.channel-hours h2 span{float:right;font:500 .65vw system-ui;color:#a8c9df;padding-top:.7vh}
+.channel-hour{display:grid;grid-template-columns:1fr 3vw 1fr 1.1fr;gap:1vw;align-items:center;border-top:1px solid #a9d9ff25;height:5.5vh;font-size:1.1vw}.channel-hour time{color:#d5e9fa}.channel-hour svg{width:2.8vw;height:4.8vh}.channel-hour strong{text-align:center;font-size:1.65vw}.channel-hour>span{color:#a4d9f4;text-align:right;font-size:1vw}.channel-hour small{font-size:.7vw;color:#d3e2ef}
+.channel-days{position:absolute;left:0;right:0;bottom:0;height:31%;background:#092447;border-top:1px solid #698bb140}
+.channel-strap{display:flex;justify-content:space-between;align-items:center;height:3.8vh;padding:0 3vw;background:#06192f;font-size:.75vw;letter-spacing:.04em;color:#a9bed2}.channel-strap b{color:#081e37;background:#ff4fc8;font-size:1vw;padding:.3em .6em}.channel-strap span{text-align:right}
+#channel-days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:0 3vw;height:calc(100% - 3.8vh)}
+.channel-day{position:relative;padding:1vh 1.5vw;display:grid;grid-template-columns:4vw 1fr;grid-template-rows:auto 1fr auto;align-items:center;border-right:1px solid #ffffff22;gap:.5vh .9vw}.channel-day:first-child{background:#164274}.channel-day:last-child{border:0}.channel-day h3{grid-column:1/-1;font:600 1.5vw/1 'Oswald',sans-serif;letter-spacing:.06em;margin:0}.channel-day svg{width:4vw;height:6vh}.channel-highlow{display:flex;gap:.7vw;align-items:baseline}.channel-highlow b{font:500 3.1vw/1 'Oswald',sans-serif}.channel-highlow span{font-size:1.6vw;color:#a8bad1}.channel-chance{grid-column:1/-1;font-size:.85vw;color:#b9d7ee}.channel-missing{font-size:1.3vw;line-height:1.5;color:#b9d7ee;padding:2vh 0}
+body .weather-card .weather-radar{display:none;position:absolute;left:3vw;top:16%;height:45%;width:54vw;box-sizing:border-box;padding:0;background:#082643;object-fit:contain;border-radius:0;box-shadow:none}
+body .weather-card .weather-copy{display:none}
+body .weather-card[data-radar=true] .weather-radar{display:block}
+body .weather-card[data-radar=true] .channel-current{display:none}
+body .weather-card[data-radar=true] .channel-hours{top:36%;height:28%;overflow:hidden}
+body .weather-card[data-radar=true] .channel-hours h2{display:none}
+body .weather-card[data-radar=true] .channel-hour{height:5vh}
+body .weather-card[data-radar=true] .weather-copy{display:block;position:absolute;left:63.3vw;right:3vw;top:15%;height:19%;padding:0;background:none;overflow:auto}
+body .weather-card .weather-title{font:600 min(var(--weather-title-size,3vw),5vh)/1.03 'Oswald',sans-serif;text-transform:uppercase}
+body .weather-card .weather-subtitle{font-size:1.2vw;color:#ff8cdd;margin-top:.7vh}.weather-card .weather-body{font-size:1vw;color:#c7def4;margin-top:1vh}.weather-card .weather-stats{display:none}
+.channel-radar-label{display:none;position:absolute;left:3vw;top:62%;font:700 1vw system-ui;color:#ff4fc8;letter-spacing:.1em}.weather-card[data-radar=true] .channel-radar-label{display:block}
+body .brain-weather-now,body .brain-weather-strap{display:none!important}
+.weather-card[data-sky=night]{background:radial-gradient(ellipse at 20% 10%,#343867,#081b35 70%)!important}.weather-card[data-sky=sun]:before{content:'';position:absolute;left:-8vw;top:8%;width:70vw;height:65%;background:radial-gradient(ellipse,#41abdc36,transparent 65%);pointer-events:none}
+body .weather-card [hidden]{display:none!important}
+body.cast-display .stage.sports .sport-timebox{display:grid}
+body .weather-card{text-align:left}.weather-card .channel-metrics span{font-size:1vw}.weather-card .channel-metrics strong{font-size:1.7vw}.weather-card .channel-hour time{font-size:1.35vw}.weather-card .channel-day h3{font-size:1.7vw}.weather-card .channel-chance{font-size:1.05vw}.weather-card .channel-outlook{font-size:1.2vw;max-height:6vh}.weather-card .channel-strap{font-size:.8vw}
+body .sport-side img{align-self:end}
+body.cast-display[data-template=fanart] .clock{font-size:3.5vw;text-shadow:0 2px 8px #000}
+.channel-warning{display:none;position:absolute;top:11%;left:0;right:0;height:16%;box-sizing:border-box;padding:1.2vh 3vw;background:#a33724;border-bottom:2px solid #ff70d2;z-index:4}.weather-card[data-alert=true] .channel-warning{display:block}.channel-warning strong{font:600 2.4vw/1 'Oswald',sans-serif;text-transform:uppercase}.channel-warning>div{font-size:1.1vw;line-height:1.3;margin-top:.6vh;max-height:6vh;overflow:auto}
+.weather-card[data-alert=true] .channel-current,.weather-card[data-alert=true] .channel-hours{top:30%;height:35%;overflow:hidden}.weather-card[data-alert=true] .channel-current .channel-location,.weather-card[data-alert=true] .channel-outlook{display:none}.weather-card[data-alert=true] .channel-now{height:12vh;margin-top:0}.weather-card[data-alert=true] .channel-temp{font-size:8vw}.weather-card[data-alert=true] .channel-icon{height:12vh;width:8vw}.weather-card[data-alert=true] .weather-radar{top:30%;height:30%}.weather-card[data-alert=true] .weather-copy{display:none!important}
+
+/* Live and kiosk controls have their own rail, outside scene and house feed. */
+body.browser-controls{--control-rail:calc(62px + env(safe-area-inset-bottom,0px));--kiosk-lower-safe-area:calc(8vh + var(--control-rail))}
+body.browser-controls .idle-weather-primary,body.browser-controls .idle-weather-secondary{display:flex;flex-wrap:wrap;align-items:baseline;gap:.35em .7em}
+body.browser-controls .idle-weather-primary>.weather-fact-separator,body.browser-controls .idle-weather-secondary>.weather-fact-separator{border-inline-start:.12em solid var(--accent);padding-inline-start:.7em}
+body.cast-display .idle-weather-primary,body.cast-display .idle-weather-secondary{display:flex;flex-wrap:wrap;align-items:baseline;gap:.35em .7em}
+body.cast-display .idle-weather-primary>*,body.cast-display .idle-weather-secondary>*{white-space:nowrap}
+/* Cast ambient weather is a quiet companion to the centered clock. Keep the
+   whole weather group on one readable rail at Hub scale, with the icon and
+   condition forming one secondary focal group. */
+body.cast-display .idle-house{width:min(92vw,900px);gap:1.9vh}
+body.cast-display .idle-clock{font-size:clamp(5rem,19vw,12rem);line-height:.84;letter-spacing:-.065em;text-align:center;text-shadow:0 1px 3px rgba(0,0,0,.55)}
+/* Cast clocks stay white and undimmed while ambient dimming applies elsewhere. */
+body.cast-display .weather-clock,body.cast-display .idle-clock{filter:none;color:#fff}
+body.cast-display .idle-weather{display:grid;justify-items:center;gap:1.15vh;width:100%;margin-top:1vh;color:var(--text-soft);font-size:clamp(1.3rem,2.65vw,2.4rem);font-weight:650}
+body.cast-display .idle-weather-primary{display:flex;align-items:center;justify-content:center;gap:clamp(.55rem,1.2vw,1rem);line-height:1}
+body.cast-display .idle-weather-primary strong{font-size:clamp(2.8rem,7.2vw,6rem);font-weight:750;letter-spacing:-.06em;color:var(--text)}
+body.cast-display .idle-weather-primary>span:not(.idle-weather-icon){font-size:clamp(1.55rem,3.3vw,3rem);font-weight:600;color:var(--text-soft)}
+body.cast-display .idle-weather-icon{display:grid;place-items:center;width:clamp(5.5rem,12vw,8rem);height:clamp(5.5rem,12vw,8rem);color:var(--accent);filter:drop-shadow(0 0 1.2rem var(--accent-glow))}
+body.cast-display .idle-wx-svg{width:100%;height:100%;overflow:visible}
+body.cast-display .idle-wx-svg .wx-sun{fill:#ff70d2;stroke:#ff70d2;stroke-width:3;stroke-linecap:round}
+body.cast-display .idle-wx-svg .wx-cloud{fill:#dcecff;stroke:#b9d5ed;stroke-width:1.5}
+body.cast-display .idle-wx-svg .wx-moon{fill:#dfe8ff}
+body.cast-display .idle-wx-svg .wx-rain{fill:none;stroke:#7bd7ff;stroke-width:3;stroke-linecap:round}
+body.cast-display .idle-wx-svg .wx-snow{fill:#eff8ff}
+body.cast-display .idle-wx-svg .wx-bolt{fill:#ffe26e}
+body.cast-display .idle-wx-svg .wx-fog{fill:none;stroke:#b9c9da;stroke-width:3;stroke-linecap:round}
+body.cast-display .idle-weather-secondary{justify-content:center;gap:.25em .9em;max-width:100%;margin-top:1.4vh;font-size:clamp(1.35rem,3.1vw,2.45rem);line-height:1.15;color:var(--muted);letter-spacing:.01em;white-space:nowrap}
+body.cast-display .idle-weather-secondary>*{white-space:nowrap}
+body.cast-display .idle-weather-secondary>span:not(:empty)+span:not(:empty)::before{content:'·';margin-inline-end:.8em;color:var(--accent)}
+body.cast-display .idle-weather-status{font-size:clamp(.8rem,1.25vw,1.15rem);min-height:1em;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+body.cast-display.sky-day .idle-weather,
+body.cast-display.sky-day .idle-weather-primary strong,
+body.cast-display.sky-day .idle-weather-primary>span:not(.idle-weather-icon),
+body.cast-display.sky-day .idle-weather-secondary,
+body.cast-display.sky-day .idle-weather-status { color:#28343d; }
+body.browser-controls .screen-controls{inset:auto 0 0;transform:none;max-width:none;height:var(--control-rail);padding:6px 88px calc(6px + env(safe-area-inset-bottom,0px)) 12px;border-radius:0;border-width:1px 0 0;justify-content:center;opacity:1;z-index:10001;background:#10141d}
+body.browser-controls .screen-controls [role=status]{white-space:nowrap;flex-shrink:0}
+body.browser-controls nav.display-menu{position:fixed;inset:auto 12px env(safe-area-inset-bottom,0px) auto!important;height:62px;display:flex;align-items:center;opacity:1;z-index:10002;font:14px system-ui;color:#eef2ff}
+.display-menu summary{cursor:pointer;list-style:none;padding:13px 12px;border:1px solid #ffffff30;border-radius:10px;background:#252b38}
+.display-menu summary::-webkit-details-marker{display:none}
+.display-menu details>div{position:absolute;bottom:62px;right:0;min-width:190px;padding:8px;background:#161d2c;border:1px solid #6c7890;border-radius:12px;box-shadow:0 8px 30px #0008;display:grid}
+body.browser-controls nav.display-menu a{color:#edf2ff;text-decoration:none;padding:12px;border-radius:6px}
+.display-menu a:hover,.display-menu a:focus-visible{background:#37415a}
+body.browser-controls .sports-card,body.browser-controls .context-card,body.browser-controls .stage.weather-context .weather-card{bottom:var(--control-rail)}
+body.brain-live.browser-controls .sports-card,body.brain-live.browser-controls .context-card,body.brain-live.browser-controls .stage.weather-context .weather-card{bottom:calc(8vh + var(--control-rail))}
+body.brain-live.browser-controls .brain-dock{bottom:var(--control-rail)}
+/* Keep each competitor's artwork, name and record together at every ratio. */
+body .sport-side{height:auto;align-self:center;grid-template-rows:auto auto auto auto;align-content:center;gap:1vh}
+body .sport-side img{height:min(var(--sport-art-height,29vh),34vh);width:min(calc(24vw * var(--sport-art-scale,1)),30vw);max-height:34vh;align-self:center}
+body .sport-matchup{align-items:center}
+body .sport-footer{grid-template-columns:minmax(0,1fr);gap:.7vh}
+body .sport-detail{text-align:left;font-size:clamp(11px,1.1vw,18px)}
+body .sport-footer .sport-rows{font-size:clamp(11px,1.15vw,18px);flex-wrap:wrap;gap:.4em 1.3em}
+body .sport-rows span{white-space:normal;overflow-wrap:anywhere;word-break:normal}
+
+/* Fixed-stage contracts: contain intrinsic content without a hidden tail. */
+body.brain-live .context-card{grid-template-rows:auto minmax(0,1fr) auto}
+body.brain-live .context-head{min-height:0}
+body.brain-live .context-copy{overflow:hidden}
+body.brain-live .context-rows{min-height:0;align-content:start}
+/* Long provider metadata is secondary to the title and artwork. The details
+   region is keyboard-focusable; focus restores full text for browsing. */
+body.brain-live .context-card[data-kind=gaming] .context-rows span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;max-width:min(100%,58ch);overflow-wrap:anywhere}
+body.brain-live .context-card[data-kind=gaming] .context-rows:focus-within span{display:inline-block;-webkit-line-clamp:unset;overflow:visible;max-width:100%}
+body.brain-live .stage.sports .sport-timebox{min-height:0;overflow:hidden}
+body.brain-live .stage.sports .sport-footer{min-height:0}
+
+/* Gaming phone hierarchy: keep the complete hero copy, one useful queue item,
+   and an explicit count for remaining items instead of stage scrolling. */
+@media(max-width:480px){
+ body.brain-live .context-card[data-kind=gaming]{padding:2.5vh 5vw 1.5vh;gap:1.5vh}
+ body.brain-live .context-card[data-kind=gaming] .context-art{display:none}
+ body.brain-live .context-card[data-kind=gaming] .context-copy{padding:0;align-self:start}
+ body.brain-live .context-card[data-kind=gaming] .context-title{font-size:clamp(2rem,9vw,2.8rem);line-height:1.02;margin:.5vh 0 1vh}
+ body.brain-live .context-card[data-kind=gaming] .context-subtitle{font-size:clamp(1rem,4.8vw,1.35rem);line-height:1.15}
+ body.brain-live .context-card[data-kind=gaming] .context-detail{font-size:clamp(.9rem,3.8vw,1.1rem);line-height:1.25;margin-top:1.2vh}
+ body.brain-live .context-card[data-kind=gaming] .context-rows{padding-top:1vh;font-size:clamp(.78rem,3.3vw,1rem);gap:1vw;flex-wrap:wrap;overflow-x:hidden;overflow-y:auto;max-height:min(30vh,240px);align-content:start}
+ body.brain-live .context-card[data-kind=gaming] .context-rows span{max-width:100%;line-height:1.3}
+ body.brain-live .context-card[data-kind=gaming] .context-rows-more:not([hidden]){display:inline-flex;align-items:center;justify-content:center}
+ body.cast-display .context-card[data-kind=gaming] .context-rows-more{display:none!important}
+}
+@media(max-aspect-ratio:1/1){
+ body .stage.sports .sports-card{padding:2vh 5vw;gap:2vh;grid-template-rows:auto minmax(0,1fr) auto auto}
+ body .sport-head{grid-template-columns:1fr 1fr;font-size:11px;letter-spacing:.12em;gap:8px}
+ body .sport-title{grid-column:1/-1;grid-row:2;font-size:clamp(20px,calc(5vw * var(--sport-text-scale,1)),36px);line-height:1.1}
+ body .sport-matchup{grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr) auto;gap:12px 5vw}
+ body .sport-side{align-self:center;gap:8px}
+ body .sport-side img{width:min(calc(36vw * var(--sport-art-scale,1)),42vw);height:24vh;max-height:26vh}
+ body .sport-side:first-child{grid-column:1;grid-row:1}
+ body .sport-side:last-child{grid-column:2;grid-row:1}
+ body .sport-center{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:5px 12px;text-align:left}
+ body .sport-center .sport-league-logo{grid-row:1/4;width:14vw;height:8vh;margin:0}
+ body .sport-vs{display:none}
+ body .sport-status{font-size:clamp(15px,4vw,24px);margin:0}
+ body .sport-center .sport-subtitle{font-size:12px;max-width:100%;margin:0}
+ body .sport-name{font-size:clamp(17px,calc(4.5vw * var(--sport-text-scale,1)),30px)}
+ body .sport-record{font-size:12px}
+ body .sport-score{font-size:7vw}
+ body .sport-clock{font-size:calc(12vw * var(--sport-clock-scale,1))}
+ body .sport-date{font-size:11px;margin-top:6px}
+ body .sport-weather{font-size:15px}
+ body .sport-footer .sport-rows,body .sport-detail{font-size:11px;line-height:1.35}
+ body .sport-footer{max-height:13vh;overflow:auto}
+}
+@media(min-width:701px) and (max-aspect-ratio:1/1){
+ body.brain-live.browser-controls #brain-activity,body.brain-live.browser-controls #brain-agenda{height:calc(25vh - var(--control-rail))}
+}
+/* Bound the artwork row when a large clock leaves less vertical room. */
+body .sport-side{height:100%;max-height:42vh;grid-template-rows:minmax(0,1fr) auto auto auto}
+body .sport-side img{height:100%;min-height:0;object-position:center bottom}
+@media(max-aspect-ratio:1/1){body .sport-side{max-height:34vh}}
+
+body.browser-controls .brain-weather-link{display:none}
+
+/* Shared section menu stays available throughout kiosk browsing. */
+body.browser-controls .kiosk-rail{justify-content:flex-start;padding:6px max(16px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-right,0px));gap:10px;white-space:nowrap;overflow:hidden}
+.kiosk-header-clock{position:fixed;z-index:10002;top:clamp(10px,2.2vh,26px);left:max(16px,env(safe-area-inset-left,0px));padding:.35em .65em;border:1px solid #ffffff38;border-radius:999px;background:#10141dcc;color:#fff0fb;font-size:clamp(14px,1.35vw,22px);font-weight:800;letter-spacing:.02em;line-height:1;backdrop-filter:blur(8px);pointer-events:none}.kiosk-header-clock[hidden]{display:none}
+.kiosk-brand{flex:0 0 auto;font-weight:800;letter-spacing:.04em}.kiosk-primary{display:flex;align-items:center;gap:4px;min-width:0;overflow:hidden}.kiosk-primary a,.kiosk-more{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:0 0 auto;min-width:44px;min-height:44px;padding:8px 10px;border:1px solid transparent;border-radius:10px;background:transparent;color:#eef2ff;text-decoration:none;font:inherit;cursor:pointer}.kiosk-primary a:hover,.kiosk-primary a:focus-visible,.kiosk-more:hover,.kiosk-more:focus-visible{background:#ffffff18;border-color:#ffffff40}.kiosk-primary a[aria-current=page]{background:#31442c;border-color:#ff4fc8;color:#f4ffd8}.kiosk-primary a .kiosk-label{white-space:nowrap}.kiosk-primary a[hidden]{display:none}.kiosk-icon{display:inline-flex;align-items:center;justify-content:center;width:1.2em;height:1.2em;line-height:1;flex:0 0 auto}.kiosk-icon svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.kiosk-more{background:#252b38;border-color:#66758b}.kiosk-more[hidden]{display:none}.kiosk-rail :focus-visible{outline:3px solid #ff70d2;outline-offset:2px}.kiosk-menu [hidden]{display:none}
+/* TV rail tiers: the brand and More control anchor the edges while the
+   destination group occupies the middle as one coherent navigation unit. */
+@media(min-width:701px){
+  body.browser-controls .kiosk-rail{gap:16px;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+  .kiosk-brand{min-width:88px}
+  .kiosk-primary{flex:1 1 auto;justify-content:center;gap:6px}
+  .kiosk-primary a,.kiosk-more{font-size:16px}
+  .kiosk-icon{width:18px;height:18px}
+}
+@media(min-width:1200px){
+  body.browser-controls .kiosk-rail{gap:24px}
+  .kiosk-brand{min-width:112px;font-size:17px}
+  .kiosk-primary{gap:10px}
+  .kiosk-primary a,.kiosk-more{font-size:17px;padding-inline:12px}
+  .kiosk-icon{width:22px;height:22px}
+}
+.kiosk-rail button{min-width:44px;min-height:44px}
+
+/* Kiosk destinations follow the synthwave Weather identity. Plex Now Playing
+   retains its own established artwork-led presentation. */
+body.brain-live .kiosk-section:not(.now-playing-surface){--kiosk-bg:#100b22;--kiosk-panel:#1b1233;--kiosk-panel-strong:#29194a;--kiosk-ink:#fff0fb;--kiosk-muted:#c3a9d4;--kiosk-accent:#ff4fc8;--kiosk-cyan:#ff4fc8;--kiosk-line:#53316e;color:var(--kiosk-ink);font-family:'Space Grotesk',system-ui,sans-serif;background-color:var(--kiosk-bg);background-image:radial-gradient(ellipse at 92% 6%,#a52cff15,transparent 34%),radial-gradient(ellipse at 8% 92%,#9b42e20c,transparent 38%),linear-gradient(135deg,#100b22,#1b1035 64%,#100b22)}
+body.brain-live .kiosk-section:not(.now-playing-surface) header p,body.brain-live .kiosk-section:not(.now-playing-surface) .kiosk-kicker{color:var(--kiosk-accent)}
+body.brain-live .kiosk-section:not(.now-playing-surface) .kiosk-section-head{text-shadow:0 0 28px #ff4fc822}
+body.brain-live .kiosk-section:not(.now-playing-surface) h1{color:var(--kiosk-ink);font-family:'Oswald','Space Grotesk',system-ui,sans-serif}
+body.brain-live .kiosk-section:not(.now-playing-surface) .kiosk-lede{color:var(--kiosk-ink)}
+body.brain-live .kiosk-section:not(.now-playing-surface) :is(.kiosk-meta,.kiosk-empty,.kiosk-agenda-row time,.kiosk-agenda-row small,.kiosk-queue-row span){color:var(--kiosk-muted)}
+body.brain-live .kiosk-section:not(.now-playing-surface) :is(.kiosk-matchup b,.kiosk-sport-rows,.kiosk-ambient-rows,.kiosk-agenda-groups h3){color:var(--kiosk-accent)}
+body.brain-live .kiosk-section:not(.now-playing-surface) :is(.kiosk-support,.kiosk-queue-row,.kiosk-agenda-row){border-color:var(--kiosk-line)}
+body.brain-live .kiosk-section:not(.now-playing-surface) .kiosk-items button{background:linear-gradient(145deg,var(--kiosk-panel-strong),var(--kiosk-panel));color:var(--kiosk-ink);border-color:var(--kiosk-line);border-left-color:var(--kiosk-accent);border-radius:4px;box-shadow:0 12px 35px #07031144}
+body.brain-live .kiosk-section:not(.now-playing-surface) .kiosk-items button:hover{background:color-mix(in srgb,var(--kiosk-panel) 88%,var(--kiosk-accent))}
+body.brain-live .kiosk-section:not(.now-playing-surface) .kiosk-items small{color:var(--kiosk-accent)}
+body.brain-live .kiosk-section:not(.now-playing-surface) .kiosk-agenda-feature{border:1px solid var(--kiosk-line);border-top:3px solid var(--kiosk-accent);border-radius:4px;background:radial-gradient(ellipse at 84% 16%,#ff4fc81c,transparent 50%),linear-gradient(135deg,var(--kiosk-panel-strong),var(--kiosk-panel) 72%);box-shadow:0 0 40px #b32cff12}
+body.brain-live .kiosk-section:not(.now-playing-surface) .kiosk-agenda-groups h3{border-color:var(--kiosk-line)}
+body.brain-live .kiosk-section:not(.now-playing-surface) :is(.kiosk-agenda-more,.kiosk-calendar-controls button,.kiosk-calendar-controls a){border-color:var(--kiosk-accent);border-radius:3px;background:transparent;color:var(--kiosk-accent)}
+body.brain-live .kiosk-section:not(.now-playing-surface) :is(.kiosk-agenda-more,.kiosk-calendar-controls button,.kiosk-calendar-controls a):hover{background:var(--kiosk-accent);color:var(--kiosk-bg)}
+body.brain-live:not(.kiosk-now-playing).browser-controls .kiosk-primary a[aria-current=page]{background:#3d1648;border-color:var(--desk-accent);color:#fff0fb}
+body.brain-live:not(.kiosk-now-playing).browser-controls .kiosk-rail :focus-visible{outline-color:var(--desk-cyan)}
+body.brain-live:not(.kiosk-now-playing) .kiosk-menu a[aria-current=page]{border-color:#ff4fc8;background:#3d1648;color:#fff0fb}
+body.brain-live:not(.kiosk-now-playing) .kiosk-menu :focus-visible,
+body.brain-live:not(.kiosk-now-playing) .kiosk-section:not(.now-playing-surface) :is(.kiosk-section-head h1:focus-visible,.kiosk-items button:focus-visible,.kiosk-sports-controls :focus-visible,.kiosk-sports-disclosure :focus-visible,.kiosk-sports-content:focus-visible,.kiosk-sport-score-details summary:focus-visible){outline-color:#ff4fc8;text-decoration-color:#ff4fc8}
+body.brain-live:not(.kiosk-now-playing) .kiosk-section:not(.now-playing-surface) .kiosk-sport-eyebrow,
+body.brain-live:not(.kiosk-now-playing) .kiosk-section:not(.now-playing-surface) .kiosk-broadcast-center span{color:#ff4fc8}
+body.brain-live:not(.kiosk-now-playing) .kiosk-section:not(.now-playing-surface) .kiosk-sports-controls :is(button:hover,button:focus-visible,a:hover,a:focus-visible),
+body.brain-live:not(.kiosk-now-playing) .kiosk-section:not(.now-playing-surface) .kiosk-sports-disclosure button:hover{background:#ff4fc8;color:#100b22}
+body.brain-live:not(.kiosk-now-playing) .kiosk-section:not(.now-playing-surface) .kiosk-sports-controls :is(button,a),
+body.brain-live:not(.kiosk-now-playing) .kiosk-section:not(.now-playing-surface) .kiosk-sports-disclosure button{border-color:#53316e}
+
+.kiosk-menu{color:#eef2ff;background:#151c29;border:1px solid #66758b;border-radius:20px;padding:24px;width:min(680px,calc(100vw - 24px));max-height:calc(100dvh - 32px);box-sizing:border-box;overflow:auto;font:16px system-ui;box-shadow:0 24px 80px #0009}
+.kiosk-menu::backdrop{background:#03070dbb;backdrop-filter:blur(8px)}
+.kiosk-menu header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.kiosk-menu h2{margin:0;font-size:28px}
+.kiosk-menu button{min-width:44px;min-height:44px;background:#29374a;color:inherit;border:1px solid #718099;border-radius:12px;cursor:pointer}
+.kiosk-menu nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kiosk-menu a{display:flex;flex-direction:column;gap:6px;min-height:64px;justify-content:center;padding:14px;color:inherit;text-decoration:none;background:#202d40;border:1px solid #43516a;border-radius:12px;overflow-wrap:anywhere}
+.kiosk-menu a[aria-current=page]{border-color:#ff4fc8;background:#31442c}.kiosk-menu small{font-size:13px;color:#c1cbdb}
+.kiosk-menu details{margin-top:20px}.kiosk-menu summary{cursor:pointer;padding:14px 0}.kiosk-menu :focus-visible,.kiosk-items button:focus-visible{outline:3px solid #ff70d2;outline-offset:3px}
+.kiosk-section{position:fixed;inset:0 0 calc(8vh + var(--control-rail));z-index:9000;box-sizing:border-box;overflow:auto;background:linear-gradient(145deg,#192936,#0b101b);color:#eef2ff;padding:clamp(22px,4vw,64px);font:18px system-ui}
+.kiosk-section[hidden]{display:none}.kiosk-section header p{font-size:13px;letter-spacing:.18em;color:#ff4fc8}.kiosk-section h1{font-size:clamp(30px,4vw,56px);margin:0 0 28px}
+.kiosk-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:16px}.kiosk-items button{text-align:left;display:flex;flex-direction:column;gap:12px;padding:24px;background:#243447;color:inherit;border:1px solid #55667d;border-radius:16px;cursor:pointer;font:inherit;overflow-wrap:anywhere}.kiosk-items strong{font-size:24px}.kiosk-items small{font-size:13px;color:#ff4fc8}.kiosk-items span{color:#ccd5e3;font-size:16px;line-height:1.5}.kiosk-empty{max-width:600px;line-height:1.6;color:#cbd5e4}
+.kiosk-section-head{max-width:1000px}.kiosk-section-head h1{margin-bottom:clamp(24px,5vh,64px)}.kiosk-kicker{margin:0 0 12px;color:#ff4fc8;font-size:12px;font-weight:800;letter-spacing:.18em}.kiosk-lede{max-width:720px;margin:12px 0;color:#d9e4f0;font-size:clamp(19px,2vw,30px);line-height:1.25}.kiosk-meta{color:#9fb0c2;font-size:16px}.kiosk-state{display:flex;align-items:center;gap:clamp(24px,5vw,72px);max-width:760px;margin-top:clamp(28px,7vh,72px)}.kiosk-state h2{font-size:clamp(28px,4vw,52px);margin:0;line-height:1}.kiosk-state .kiosk-empty{margin:16px 0}.kiosk-sports-layout,.kiosk-editorial,.kiosk-agenda{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,.75fr);gap:clamp(28px,6vw,100px);max-width:1200px}.kiosk-sport-feature,.kiosk-editorial-feature,.kiosk-agenda-feature{min-height:clamp(330px,48vh,520px);display:flex;flex-direction:column;justify-content:center}.kiosk-sport-feature h2,.kiosk-editorial-feature h2,.kiosk-agenda-feature h2,.kiosk-ambient-surface h2{font-size:clamp(40px,6vw,88px);line-height:.98;letter-spacing:-.04em;margin:0;max-width:900px}.kiosk-matchup{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;margin:clamp(32px,6vh,70px) 0;font-size:clamp(20px,2.4vw,34px)}.kiosk-matchup div{display:flex;flex-direction:column;gap:8px}.kiosk-matchup div:last-child{text-align:right}.kiosk-matchup b{font-size:clamp(34px,4vw,64px);color:#ff4fc8}.kiosk-matchup>span{color:#8193a6;font-size:14px;text-transform:uppercase;letter-spacing:.15em}.kiosk-sport-rows,.kiosk-ambient-rows{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:20px;color:#ff4fc8}.kiosk-support{align-self:center;border-left:1px solid #71809966;padding-left:clamp(20px,3vw,44px)}.kiosk-queue-row{display:flex;flex-direction:column;gap:5px;padding:15px 0;border-bottom:1px solid #71809944}.kiosk-queue-row strong{font-size:20px}.kiosk-queue-row span{color:#aebdcd;font-size:15px}.kiosk-agenda{grid-template-columns:minmax(0,1fr) minmax(300px,1fr)}.kiosk-agenda-feature{min-height:260px}.kiosk-agenda-groups section{margin-bottom:24px}.kiosk-agenda-groups h3{margin:0 0 8px;color:#ff4fc8;font-size:14px;letter-spacing:.14em;text-transform:uppercase}.kiosk-agenda-row{display:grid;grid-template-columns:minmax(110px,.7fr) minmax(0,1.5fr) minmax(90px,.65fr);gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid #71809944}.kiosk-agenda-row time,.kiosk-agenda-row small{color:#aebdcd;font-size:14px}.kiosk-agenda-row strong{font-size:17px}.kiosk-agenda-row.is-birthday strong{color:#f7b2d9}.kiosk-editorial-feature{position:relative;isolation:isolate;padding:clamp(24px,5vw,72px);justify-content:flex-end;overflow:hidden;background:linear-gradient(90deg,#101b29ee 15%,#101b2988),var(--kiosk-art) center/cover no-repeat,#172437}.kiosk-editorial-feature.has-art:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 10%,#0a111dcc 100%)}.kiosk-editorial-feature>div{position:relative;z-index:1}.kiosk-ambient-surface{max-width:880px;min-height:54vh;display:flex;flex-direction:column;justify-content:center;padding:clamp(12px,5vw,70px);border-left:2px solid #5ee6a8aa;background:radial-gradient(circle at 80% 30%,#5ee6a81f,transparent 36%)}.kiosk-ambient-surface h2{font-size:clamp(44px,7vw,100px)}.kiosk-ambient-surface .kiosk-empty{font-size:clamp(18px,2vw,26px)}
+.kiosk-state.is-resolved{display:block}.kiosk-state-mark.is-loading{color:#ff4fc8;border-color:#ff4fc899}.kiosk-state-mark.is-stale,.kiosk-state-mark.is-partial{color:#ff70d2;border-color:#ff70d299}.kiosk-state-mark.is-error,.kiosk-state-mark.is-unavailable,.kiosk-state-mark.is-disconnected{color:#ffb36b;border-color:#ffb36b99}.kiosk-state[data-lifecycle=empty] .kiosk-empty{color:#d9e4f0}
+body.browser-controls{overflow-x:hidden}.kiosk-section.now-playing-surface{display:flex;flex-direction:column;justify-content:center;isolation:isolate;overflow-x:hidden;overflow-y:auto;background:radial-gradient(circle,transparent 0 49%,#ff4fc825 49.2% 49.5%,transparent 49.8% 62.5%,#ff4fc808 62.7% 63%,transparent 63.3%) right 8% top 17%/min(38vw,520px) min(38vw,520px) no-repeat,radial-gradient(circle at 74% 42%,#29465e 0 1px,transparent 2px) 0 0/34px 34px,radial-gradient(ellipse at 78% 46%,#28465caa 0,transparent 42%),linear-gradient(135deg,#101d2a,#080d16 72%);padding:clamp(28px,7vw,110px) clamp(24px,8vw,140px)}
+.now-playing-surface .kiosk-now-playing-head{width:min(100%,900px);margin:0}.now-playing-surface .kiosk-now-playing-head>p:first-child{margin:0 0 18px;color:#ff4fc8;font-size:clamp(12px,1vw,16px);font-weight:750;letter-spacing:.2em}.now-playing-surface .kiosk-now-playing-head h1{display:inline-block;width:fit-content;max-width:100%;margin:0;font-family:'Oswald',system-ui,sans-serif;font-size:clamp(48px,7vw,108px);font-weight:500;letter-spacing:-.04em;line-height:.94;text-wrap:balance}.now-playing-surface .kiosk-now-playing-head h1:focus-visible{outline:3px solid #fff;outline-offset:7px;border-radius:4px}.now-playing-surface .kiosk-now-playing-detail{max-width:590px;margin:22px 0 0;color:#cbd5e4;font-size:clamp(17px,1.7vw,25px);line-height:1.45}
+.kiosk-now-playing-body{display:flex;align-items:center;gap:clamp(22px,4vw,64px);margin-top:clamp(30px,5vh,58px);max-width:900px}.kiosk-state-mark{display:grid;place-items:center;flex:none;width:clamp(76px,9vw,132px);height:clamp(76px,9vw,132px);border:1px solid #ffb36b99;border-radius:50%;color:#ffb36b;font-size:clamp(58px,7vw,104px);line-height:0;box-shadow:0 0 50px #ffb36b18}.kiosk-state-mark span{transform:translateY(-.08em)}.kiosk-state-mark.is-unavailable{border-color:#ffb36b99;color:#ffb36b}.kiosk-now-playing-copy{min-width:0}.kiosk-weather-context{display:flex;align-items:baseline;flex-wrap:wrap;gap:.35em .7em;color:#eef2ff;font-size:clamp(18px,1.8vw,27px);font-weight:650}.kiosk-weather-fact{white-space:nowrap}.kiosk-weather-separator{color:#ff4fc8;user-select:none}.kiosk-now-playing-note{margin:8px 0 0;color:#aebdcd;font-size:clamp(14px,1.25vw,19px)}.kiosk-now-playing-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:24px}.kiosk-home-action,.kiosk-retry{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 18px;border-radius:10px;font:inherit;font-weight:750;text-decoration:none;cursor:pointer}.kiosk-home-action{background:#ff4fc8;color:#0a1118;border:1px solid #d8ffb2}.kiosk-retry{background:#202d40;color:#eef2ff;border:1px solid #718099}.kiosk-home-action:focus-visible,.kiosk-retry:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.kiosk-xbox-floating-toggle{position:fixed;z-index:10003;right:clamp(18px,4vw,64px);top:clamp(18px,4vh,40px);display:inline-flex;align-items:center;justify-content:center;min-height:54px;max-width:min(48vw,560px);padding:12px 20px;border:1px solid #ff4fc8;border-radius:4px;background:#291542f2;color:#ff8cdd;font:inherit;font-weight:800;text-align:left;box-shadow:0 10px 36px #0008;cursor:pointer}.kiosk-xbox-floating-toggle:hover,.kiosk-xbox-floating-toggle:focus-visible{background:#ff4fc8;color:#100b22}.kiosk-xbox-floating-toggle:focus-visible{outline:3px solid #fff;outline-offset:3px}.kiosk-xbox-floating-toggle[hidden]{display:none}
+.kiosk-xbox-toggle{display:inline-flex;align-items:center;justify-content:center;min-height:48px;max-width:min(100%,560px);padding:10px 18px;border:1px solid #ff4fc8;border-radius:4px;background:#291542;color:#ff8cdd;font:inherit;font-weight:750;text-align:left;cursor:pointer}.kiosk-xbox-toggle:hover,.kiosk-xbox-toggle:focus-visible{background:#ff4fc8;color:#100b22}.kiosk-xbox-toggle:focus-visible{outline:3px solid #fff;outline-offset:3px}.kiosk-xbox-body{display:grid;grid-template-columns:minmax(150px,min(24vw,300px)) minmax(0,680px);align-items:center;gap:clamp(24px,5vw,72px);margin-top:clamp(28px,5vh,58px);max-width:1100px}.kiosk-xbox-poster{display:block;width:100%;max-height:min(50vh,440px);object-fit:contain;object-position:center;border:1px solid #ff4fc855;box-shadow:0 18px 70px #0008}.kiosk-xbox-placeholder{display:grid;place-items:center;aspect-ratio:2/3;border:1px solid #ff4fc855;background:radial-gradient(ellipse at 50% 38%,#ff4fc833,transparent 55%),#17102b;color:#ff8cdd;font-size:clamp(28px,4vw,54px);font-weight:900;letter-spacing:.12em}.kiosk-xbox-copy{min-width:0}.kiosk-xbox-game-time{margin:0 0 20px;color:#c3a9d4;font-size:clamp(17px,1.6vw,24px);font-weight:650}body.kiosk-xbox-now-playing .kiosk-section.now-playing-surface{background-image:radial-gradient(circle,transparent 0 49%,#ff4fc820 49.2% 49.5%,transparent 49.8% 62.5%,#9b42e220 62.7% 63%,transparent 63.3%) right 8% top 17%/min(38vw,520px) min(38vw,520px) no-repeat,radial-gradient(circle at 74% 42%,#692354 0 1px,transparent 2px) 0 0/34px 34px,radial-gradient(ellipse at 78% 46%,#a52cff33 0,transparent 42%),linear-gradient(135deg,#100b22,#1b1035 72%)}body.kiosk-xbox-now-playing .kiosk-now-playing-head>p:first-child{color:#ff4fc8}body.kiosk-xbox-now-playing .kiosk-weather-separator{color:#ff4fc8}body.kiosk-xbox-now-playing .kiosk-home-action{background:#291542;color:#ff8cdd;border-color:#ff4fc8}
+@media(max-width:700px){.kiosk-xbox-body{grid-template-columns:minmax(110px,32vw) minmax(0,1fr);gap:clamp(16px,4vw,30px)}.kiosk-xbox-poster{max-height:34vh}}
+@media(max-width:480px){.kiosk-xbox-body{grid-template-columns:minmax(0,1fr);margin-top:24px}.kiosk-xbox-poster,.kiosk-xbox-placeholder{width:min(48vw,210px);max-height:28vh;justify-self:center}.kiosk-xbox-placeholder{aspect-ratio:2/3}.kiosk-xbox-copy{width:100%}}.kiosk-xbox-facts{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}.kiosk-xbox-facts span{padding:8px 12px;border:1px solid #53316e;background:#1b1233;color:#fff0fb;font-size:clamp(13px,1.1vw,17px);font-weight:650}.kiosk-xbox-description{max-width:760px;margin:0;color:#e7d8ee;font-size:clamp(16px,1.55vw,23px);line-height:1.55;overflow-wrap:anywhere}@media(max-width:700px){.kiosk-section.now-playing-surface{padding:clamp(28px,9vw,72px) clamp(20px,7vw,48px)}.kiosk-section.now-playing-surface{background-size:72vw 72vw,auto,auto,auto;background-position:right -18% top 13%,0 0,0 0,0 0}.now-playing-surface .kiosk-now-playing-head h1{font-size:clamp(45px,11vw,78px)}.kiosk-now-playing-body{align-items:flex-start;margin-top:clamp(34px,7vh,64px)}.kiosk-state-mark{width:76px;height:76px;font-size:58px}.kiosk-now-playing-detail{max-width:520px}}
+@media(max-width:900px){.kiosk-section{padding:clamp(22px,5vw,44px)}.kiosk-sports-layout,.kiosk-editorial,.kiosk-agenda{grid-template-columns:1fr;gap:22px}.kiosk-sport-feature,.kiosk-editorial-feature,.kiosk-agenda-feature{min-height:300px}.kiosk-support{border-left:0;border-top:1px solid #71809966;padding:20px 0 0}.kiosk-agenda-groups{max-width:720px}}
+/* Calendar full-agenda presentation stays inside the stage and never becomes a scroll region. */
+.kiosk-calendar-detail{display:flex;flex-direction:column;min-height:0;height:calc(100% - 110px);overflow:hidden;max-width:1200px}.kiosk-section-head-detail{margin-bottom:12px}.kiosk-calendar-detail-head{display:flex;align-items:end;justify-content:space-between;gap:24px}.kiosk-calendar-detail-head h2{font-size:clamp(26px,4vw,52px);margin:0 0 12px}.kiosk-calendar-count{color:#cbd5e4;white-space:nowrap}.kiosk-calendar-page{min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-gutter:stable;flex:1 1 auto;padding-right:8px}.kiosk-calendar-page section{margin-bottom:14px}.kiosk-calendar-page .kiosk-agenda-row{min-height:44px;padding:8px 0}.kiosk-calendar-controls{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:18px}.kiosk-calendar-controls button,.kiosk-calendar-controls a{min-width:44px;min-height:44px;box-sizing:border-box;padding:10px 16px;border:1px solid #718099;border-radius:10px;background:#29374a;color:inherit;font:inherit;text-decoration:none;cursor:pointer}.kiosk-calendar-controls button[data-calendar-summary]{margin-left:auto}
+.kiosk-section.calendar-detail-surface{overflow:hidden}
+.kiosk-calendar-controls :focus-visible{outline:3px solid #ff70d2;outline-offset:3px}
+@media(min-width:481px) and (max-width:700px){
+  /* Tablet Calendar is a stacked, first-view summary rather than a desktop
+     feature column. Keep all three agenda rows readable without reserving
+     unused feature height. */
+  .kiosk-section[data-section=calendar] .kiosk-section-head h1{margin-bottom:22px}
+  .kiosk-section[data-section=calendar] .kiosk-agenda{gap:14px}
+  .kiosk-section[data-section=calendar] .kiosk-agenda-feature{min-height:0;justify-content:flex-start}
+  .kiosk-section[data-section=calendar] .kiosk-agenda-feature h2{font-size:clamp(40px,6vw,52px)}
+  .kiosk-section[data-section=calendar] .kiosk-lede{margin:8px 0;font-size:19px}
+  .kiosk-section[data-section=calendar] .kiosk-meta{margin:8px 0;font-size:15px}
+  .kiosk-section[data-section=calendar] .kiosk-agenda-groups section{margin-bottom:14px}
+  .kiosk-section[data-section=calendar] .kiosk-agenda-groups h3{margin-bottom:4px}
+  .kiosk-section[data-section=calendar] .kiosk-agenda-row{padding:10px 0;gap:10px}
+  .kiosk-section[data-section=calendar] .kiosk-agenda-row time,.kiosk-section[data-section=calendar] .kiosk-agenda-row small{font-size:14px}
+  .kiosk-section[data-section=calendar] .kiosk-agenda-row strong{font-size:16px}
+  .kiosk-section[data-section=calendar] .kiosk-agenda-more{margin:10px 0 0;font-size:14px}
+}
+@media(max-width:480px){.kiosk-section.now-playing-surface{justify-content:flex-start;padding:clamp(34px,9vh,72px) 20px 40px}.kiosk-section.now-playing-surface{background-size:92vw 92vw,auto,auto,auto;background-position:right -31% top 9%,0 0,0 0,0 0}.now-playing-surface .kiosk-now-playing-head>p:first-child{margin-bottom:14px}.now-playing-surface .kiosk-now-playing-head h1{font-size:clamp(43px,13vw,62px)}.now-playing-surface .kiosk-now-playing-detail{margin-top:18px;font-size:17px}.kiosk-now-playing-body{display:block;margin-top:clamp(28px,5vh,42px)}.kiosk-state-mark{margin-bottom:24px}.kiosk-now-playing-actions{margin-top:22px}.kiosk-home-action,.kiosk-retry{width:100%;min-height:48px}}
+@media(max-width:700px){body.browser-controls .kiosk-rail{gap:4px;padding-left:max(8px,env(safe-area-inset-left,0px));padding-right:max(8px,env(safe-area-inset-right,0px))}.kiosk-brand{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important}.kiosk-primary a,.kiosk-more{padding-left:9px;padding-right:9px}.kiosk-primary .kiosk-label,.kiosk-more .kiosk-label{display:none}.kiosk-primary a{width:44px}.kiosk-primary a[aria-current=page]{width:auto}.kiosk-primary a[aria-current=page] .kiosk-label{display:inline}.kiosk-more{width:52px}}
+/* Media queues use the full authoritative remainder. The older compact rules
+   remain for unrelated event summaries, but never hide a current media item. */
+.kiosk-support{align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+.kiosk-rail{isolation:isolate;pointer-events:auto;touch-action:manipulation}
+body.kiosk-now-playing .stage,body.kiosk-playback-active .stage{grid-template-columns:minmax(0,1fr) minmax(180px,22vw)!important;grid-template-rows:auto auto auto auto auto;grid-template-areas:"category poster" "identity poster" "meta poster" "plot poster" "progress poster";align-content:start;column-gap:clamp(28px,4vw,72px);overflow-x:hidden;overflow-y:auto;padding:5vh 6vw 9vh;}
+body.kiosk-now-playing .b-streetframe,body.kiosk-now-playing .b-nowplaying,body.kiosk-playback-active .b-streetframe,body.kiosk-playback-active .b-nowplaying{display:none!important;}
+body.kiosk-now-playing .b-poster,body.kiosk-playback-active .b-poster{width:min(18vw,260px);height:auto;max-height:min(44vh,390px);aspect-ratio:2/3;align-self:center;justify-self:center;}
+body.kiosk-now-playing .poster,body.kiosk-playback-active .poster{border-radius:14px;box-shadow:0 1.5vh 4vh #0009;}
+body.kiosk-now-playing .b-ratings,body.kiosk-now-playing .b-stream,body.kiosk-playback-active .b-ratings,body.kiosk-playback-active .b-stream{display:none!important;}
+body.kiosk-now-playing .b-identity,body.kiosk-playback-active .b-identity{--logo-box-height:16vh;--logo-box-width:54vw;}
+body.kiosk-now-playing .title,body.kiosk-playback-active .title{display:block;-webkit-line-clamp:unset;-webkit-box-orient:initial;max-height:none;overflow:visible;text-overflow:clip;font-size:clamp(44px,5.8vw,88px);overflow-wrap:anywhere;}
+body.kiosk-now-playing .plot,body.kiosk-playback-active .plot{display:block;-webkit-line-clamp:unset;-webkit-box-orient:initial;max-height:none;overflow:visible;text-overflow:clip;max-width:none;font-size:clamp(18px,1.7vw,26px);}
+body.kiosk-now-playing .b-progress,body.kiosk-playback-active .b-progress{width:min(54vw,760px);}
+body.kiosk-now-playing .b-device,body.kiosk-now-playing .b-viewer,body.kiosk-now-playing .b-tracks,body.kiosk-now-playing .b-activity,body.kiosk-playback-active .b-device,body.kiosk-playback-active .b-viewer,body.kiosk-playback-active .b-tracks,body.kiosk-playback-active .b-activity{position:absolute;left:6vw;bottom:calc(9vh + 72px);width:min(28vw,420px);height:8vh;min-width:0;overflow:hidden;}
+body.kiosk-now-playing .b-device *,body.kiosk-playback-active .b-device *{max-width:100%;overflow-wrap:anywhere;}
+@media(max-width:700px){body.kiosk-now-playing .stage,body.kiosk-playback-active .stage{grid-template-columns:minmax(0,1fr) minmax(92px,24vw)!important;column-gap:18px;padding:5vh 22px 9vh;}body.kiosk-now-playing .b-poster,body.kiosk-playback-active .b-poster{height:auto;width:min(24vw,160px);max-height:34vh;}body.kiosk-now-playing .title,body.kiosk-playback-active .title{font-size:clamp(36px,10vw,62px);}body.kiosk-now-playing .plot,body.kiosk-playback-active .plot{font-size:16px;line-height:1.3;}body.kiosk-now-playing .b-device,body.kiosk-now-playing .b-viewer,body.kiosk-now-playing .b-tracks,body.kiosk-now-playing .b-activity,body.kiosk-playback-active .b-device,body.kiosk-playback-active .b-viewer,body.kiosk-playback-active .b-tracks,body.kiosk-playback-active .b-activity{left:22px;bottom:calc(9vh + 58px);width:calc(100vw - 44px);height:52px;}}
+/* Phone playback is a compact in-flow summary. The explicit position reset is
+   required because template-specific desktop rules position these blocks. */
+@media(max-width:480px){
+ body.kiosk-now-playing .stage,
+ body.kiosk-playback-active .stage{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(92px,30vw)!important;grid-template-rows:auto auto auto auto auto auto;grid-template-areas:"category poster" "identity poster" "meta poster" "plot poster" "progress poster" "device device";align-items:start;align-content:start;column-gap:16px;row-gap:0;overflow-x:hidden;overflow-y:auto;padding:clamp(88px,12vh,108px) 20px 88px;}
+ body.kiosk-now-playing .stage > .b-category,
+ body.kiosk-now-playing .stage > .b-identity,
+ body.kiosk-now-playing .stage > .b-meta,
+ body.kiosk-now-playing .stage > .b-plot,
+ body.kiosk-now-playing .stage > .b-poster,
+ body.kiosk-now-playing .stage > .b-progress,
+ body.kiosk-now-playing .stage > .b-device,
+ body.kiosk-playback-active .stage > .b-category,
+ body.kiosk-playback-active .stage > .b-identity,
+ body.kiosk-playback-active .stage > .b-meta,
+ body.kiosk-playback-active .stage > .b-plot,
+ body.kiosk-playback-active .stage > .b-poster,
+ body.kiosk-playback-active .stage > .b-progress,
+ body.kiosk-playback-active .stage > .b-device{position:static!important;inset:auto!important;grid-area:auto!important;float:none!important;transform:none!important;min-width:0;max-width:100%;}
+ body.kiosk-now-playing .stage > .b-category,body.kiosk-playback-active .stage > .b-category{grid-area:category;}
+ body.kiosk-now-playing .stage > .b-identity,body.kiosk-playback-active .stage > .b-identity{grid-area:identity;}
+ body.kiosk-now-playing .stage > .b-meta,body.kiosk-playback-active .stage > .b-meta{grid-area:meta;}
+ body.kiosk-now-playing .stage > .b-plot,body.kiosk-playback-active .stage > .b-plot{grid-area:plot;width:100%;min-width:0;margin-top:10px;}
+ body.kiosk-now-playing .stage > .b-poster,body.kiosk-playback-active .stage > .b-poster{grid-area:poster;}
+ body.kiosk-now-playing .stage > .b-progress,body.kiosk-playback-active .stage > .b-progress{grid-area:progress;}
+ body.kiosk-now-playing .stage > .b-device,body.kiosk-playback-active .stage > .b-device{grid-area:device;}
+ body.kiosk-now-playing .b-category,
+ body.kiosk-playback-active .b-category{order:0;}
+ body.kiosk-now-playing .b-identity,
+ body.kiosk-playback-active .b-identity{order:1;width:100%;}
+ body.kiosk-now-playing .b-meta,
+ body.kiosk-playback-active .b-meta{order:2;width:100%;}
+ body.kiosk-now-playing .b-poster,
+ body.kiosk-playback-active .b-poster{width:min(30vw,132px);height:auto;max-height:198px;aspect-ratio:2/3;margin:0 0 12px;align-self:start;justify-self:end;}
+ body.kiosk-now-playing .b-plot,body.kiosk-playback-active .b-plot{order:4;width:100%;}
+ body.kiosk-now-playing .b-progress,
+ body.kiosk-playback-active .b-progress{width:100%;margin-top:10px;}
+ body.kiosk-now-playing .b-device,
+ body.kiosk-playback-active .b-device{width:100%;height:52px;margin-top:12px;}
+ body.kiosk-now-playing .b-streetframe,body.kiosk-now-playing .b-nowplaying,
+ body.kiosk-now-playing .b-viewer,body.kiosk-now-playing .b-tracks,body.kiosk-now-playing .b-activity,
+ body.kiosk-playback-active .b-streetframe,body.kiosk-playback-active .b-nowplaying,
+ body.kiosk-playback-active .b-ratings,
+ body.kiosk-playback-active .b-stream,body.kiosk-playback-active .b-viewer,
+ body.kiosk-playback-active .b-tracks,body.kiosk-playback-active .b-activity{display:none!important;}
+ body.kiosk-now-playing .title,body.kiosk-playback-active .title{display:block;-webkit-line-clamp:unset;-webkit-box-orient:initial;max-height:none;overflow:visible;text-overflow:clip;font-size:clamp(30px,9vw,48px);overflow-wrap:anywhere;}
+ body.kiosk-now-playing .plot,body.kiosk-playback-active .plot{display:block;-webkit-line-clamp:unset;-webkit-box-orient:initial;max-height:none;overflow:visible;text-overflow:clip;max-width:none;}
+ body.kiosk-now-playing .meta,body.kiosk-playback-active .meta{overflow-wrap:anywhere;}
+ body.kiosk-now-playing .b-weather,body.kiosk-playback-active .b-weather{position:absolute!important;top:max(16px,env(safe-area-inset-top));right:20px;left:auto!important;width:min(62vw,250px)!important;z-index:4;}
+ body.kiosk-now-playing .wx,body.kiosk-playback-active .wx{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.15em .45em;min-width:0;font-size:clamp(13px,3.2vw,16px);line-height:1.25;white-space:normal;text-align:right;}
+ body.kiosk-now-playing .wx-main,body.kiosk-playback-active .wx-main{font-size:inherit;}
+ body.kiosk-now-playing .wx-detail,body.kiosk-playback-active .wx-detail{font-size:inherit;line-height:inherit;}
+}
+/* Playback progress is a legacy viewport-positioned block. Anchor it directly
+   above the shared lower safe area on every non-phone kiosk surface; changing
+   the stage inset cannot affect its containing block. */
+@media(min-width:481px){body.kiosk-now-playing .b-progress,body.kiosk-playback-active .b-progress{position:fixed!important;inset:auto auto calc(var(--kiosk-lower-safe-area) + 8px) 6vw!important;grid-area:auto!important;transform:none!important;z-index:9001;width:min(54vw,760px)!important;margin:0!important;}}
+@media(min-width:481px){body.kiosk-now-playing .kiosk-section.now-playing-surface{bottom:var(--kiosk-lower-safe-area);}}
+.kiosk-queue-label{margin:0;color:#ff4fc8;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.kiosk-queue-row strong,.kiosk-queue-row span{overflow-wrap:anywhere}
+@media(max-width:480px){.kiosk-menu{padding:16px}.kiosk-menu nav{grid-template-columns:1fr}.kiosk-items button{padding:20px}}
+@media(max-width:480px){.kiosk-section{padding:28px 20px 40px}.kiosk-section-head h1{font-size:42px;margin-bottom:38px}.kiosk-state{display:block;margin-top:30px}.kiosk-state .kiosk-state-mark{margin-bottom:24px}.kiosk-sport-feature h2,.kiosk-editorial-feature h2,.kiosk-agenda-feature h2,.kiosk-ambient-surface h2{font-size:clamp(42px,14vw,64px)}.kiosk-matchup{gap:8px;margin:30px 0}.kiosk-matchup strong{font-size:17px}.kiosk-matchup b{font-size:38px}.kiosk-agenda-row{grid-template-columns:1fr 1fr;gap:6px}.kiosk-agenda-row small{grid-column:2}.kiosk-editorial-feature{min-height:360px;padding:24px}.kiosk-ambient-surface{min-height:52vh;padding:0 0 0 20px}}
+@media(max-width:700px){.sky-destination{grid-template-columns:1fr;grid-template-rows:auto auto auto;min-height:0;gap:16px;padding:20px;border-radius:20px}.sky-destination-main h2{font-size:clamp(38px,11vw,58px)}.sky-destination-main .kiosk-lede{font-size:16px}.sky-moon-card{min-height:118px;padding:14px}.sky-moon-glyph{width:76px;font-size:54px}.sky-aircraft-panel,.sky-aircraft-empty,.sky-sensor-ribbon{grid-column:1}.sky-aircraft-summary{flex-wrap:wrap;gap:9px}.sky-aircraft-summary small{font-size:11px}.sky-aircraft-toggle{font-size:12px}.sky-aircraft-list{grid-template-columns:1fr;max-height:160px}.sky-quick-facts{margin-top:16px}.sky-sensor-ribbon{gap:7px 12px}.sky-sensor-ribbon span+span{padding-left:12px}}
+/* Narrow forced destinations keep the feature and support state in the first viewport. */
+.kiosk-more.is-active{background:#31442c;border-color:#ff4fc8;color:#f4ffd8}
+.kiosk-agenda-more{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;min-height:44px;margin:16px 0 0;padding:10px 16px;box-sizing:border-box;color:#eaffcf;background:#263b2b;border:1px solid #ff4fc8;border-radius:10px;font:inherit;font-size:14px;line-height:1.2;cursor:pointer}.kiosk-agenda-more:hover{background:#31442c}.kiosk-agenda-more:focus-visible{outline:3px solid #ff70d2;outline-offset:3px}
+@media(max-width:480px){.kiosk-sport-feature,.kiosk-editorial-feature{min-height:0;justify-content:flex-start}.kiosk-sport-feature h2{font-size:clamp(40px,12vw,58px)}.kiosk-editorial-feature{padding:24px}.kiosk-support{margin-top:18px}}
+@media(max-width:480px){
+  .kiosk-section[data-section=ufc] .kiosk-section-head h1,.kiosk-section[data-section=calendar] .kiosk-section-head h1{margin-bottom:16px}
+  .kiosk-section[data-section=ufc] .kiosk-sports-layout{gap:12px}
+  .kiosk-section[data-section=ufc] .kiosk-sport-feature{min-height:0}
+  .kiosk-section[data-section=ufc] .kiosk-sport-feature h2{font-size:clamp(36px,10vw,48px)}
+  .kiosk-section[data-section=ufc] .kiosk-lede{margin:8px 0;font-size:16px}
+  .kiosk-section[data-section=ufc] .kiosk-matchup{margin:18px 0}
+  .kiosk-section[data-section=ufc] .kiosk-meta{margin:8px 0;font-size:14px}
+  .kiosk-section[data-section=ufc] .kiosk-sport-rows{gap:6px 16px;margin-top:10px}
+  .kiosk-section[data-section=ufc] .kiosk-support{margin-top:12px;padding-top:12px}
+  .kiosk-section[data-section=ufc] .kiosk-queue-row{gap:3px;padding:8px 0}
+  .kiosk-section[data-section=ufc] .kiosk-queue-row strong{font-size:17px}
+  .kiosk-section[data-section=calendar] .kiosk-agenda{gap:12px}
+  .kiosk-section[data-section=calendar] .kiosk-agenda-feature{min-height:0;justify-content:flex-start}
+  .kiosk-section[data-section=calendar] .kiosk-agenda-feature h2{font-size:clamp(36px,11vw,52px)}
+  .kiosk-section[data-section=calendar] .kiosk-lede{margin:8px 0;font-size:16px}
+  .kiosk-section[data-section=calendar] .kiosk-meta{margin:8px 0;font-size:14px}
+  .kiosk-section[data-section=calendar] .kiosk-agenda-groups section{margin-bottom:12px}
+  .kiosk-section[data-section=calendar] .kiosk-agenda-groups h3{margin-bottom:4px}
+  .kiosk-section[data-section=calendar] .kiosk-agenda-row{padding:8px 0;font-size:15px}
+  .kiosk-section[data-section=calendar] .kiosk-agenda-row time,.kiosk-section[data-section=calendar] .kiosk-agenda-row small{font-size:12px}
+  .kiosk-section[data-section=calendar] .kiosk-agenda-row strong{font-size:15px}
+  .kiosk-section[data-section=calendar] .kiosk-agenda-more{margin:10px 0 0;font-size:13px}
+}
+
+/* Calendar full-agenda presentation stays inside the stage. An irreducibly
+   tall single entry gets a deliberate touch/keyboard-scrollable reveal. */
+.kiosk-calendar-page:focus-visible{outline:3px solid #ff70d2;outline-offset:-3px}
+.kiosk-calendar-page .kiosk-agenda-row strong{overflow-wrap:anywhere;word-break:normal}
+
+/* Sky is an ambient destination first: celestial imagery, large moon, then
+   real, on-demand aircraft observations in a contained scrollable panel. */
+.sky-destination{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.82fr);grid-template-rows:minmax(0,1fr) auto;align-items:center;gap:clamp(16px,3vw,36px);max-width:1080px;min-height:min(66vh,620px);padding:clamp(20px,4vw,52px);overflow:hidden;border:1px solid #94b9d82c;border-radius:28px;background:linear-gradient(128deg,#101b2bdd 0%,#182b42c9 54%,#111a2bd9 100%);box-shadow:0 24px 80px #0005}.sky-celestial-backdrop{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 82% 10%,#a9d8ff25,transparent 36%),radial-gradient(ellipse at 12% 86%,#9a7bff20,transparent 38%)}.sky-orbit{position:absolute;display:block;width:min(54vw,520px);aspect-ratio:1;border:1px solid #c4dfff12;border-radius:50%;right:-8%;top:-42%;transform:rotate(-22deg)}.sky-orbit-two{width:min(72vw,700px);right:-20%;top:-64%;border-color:#c4dfff0b}.sky-horizon-glow{position:absolute;left:0;right:0;bottom:0;height:38%;background:linear-gradient(0deg,#6797bd18,transparent)}.sky-destination-main{position:relative;z-index:1;align-self:center}.sky-destination-main h2{font-size:clamp(40px,6vw,78px);line-height:.98;max-width:680px}.sky-destination-main .kiosk-lede{color:#d4e5f3}.sky-condition-dot{color:#ff4fc8}.sky-quick-facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.sky-quick-facts span{padding:9px 13px;border:1px solid #c5ddf02c;border-radius:999px;background:#0c162577;color:#dbe8f2;font-size:14px}.sky-quick-facts b{padding-right:5px;color:#ff4fc8}.sky-moon-card{position:relative;display:flex;align-items:center;gap:clamp(14px,2vw,24px);min-height:170px;padding:clamp(18px,2.6vw,30px);border:1px solid #ecf5ff27;border-radius:24px;background:linear-gradient(145deg,#e3f2ff16,#839bbd0b);box-shadow:inset 0 1px #fff1,0 12px 34px #0002;backdrop-filter:blur(14px)}.sky-moon-glyph{display:grid;place-items:center;flex:0 0 auto;width:clamp(82px,10vw,124px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 36% 32%,#fff4cc2b,transparent 68%);font-size:clamp(58px,8vw,92px);filter:drop-shadow(0 0 24px #ffe8a04d)}.sky-moon-copy{min-width:0}.sky-card-label{margin:0 0 8px;color:#ff4fc8;font-size:11px;font-weight:800;letter-spacing:.18em}.sky-moon-copy h3{margin:0;color:#f0f5ff;font-size:clamp(19px,2vw,26px);line-height:1.12}.sky-moon-copy>p:not(.sky-card-label){margin:8px 0 0;color:#c5d3e3;font-size:14px}.sky-phase-track{height:4px;margin-top:16px;overflow:hidden;border-radius:5px;background:#d6e9fa21}.sky-phase-track span{display:block;width:var(--phase-progress);height:100%;border-radius:inherit;background:linear-gradient(90deg,#ff4fc8,#e7e2aa);box-shadow:0 0 10px #ff4fc888}.sky-aircraft-panel{grid-column:1/-1;position:relative;z-index:2;border:1px solid #cce3f01f;border-radius:18px;background:#0913218c;overflow:hidden;backdrop-filter:blur(12px)}.sky-aircraft-summary{display:flex;align-items:center;gap:13px;min-height:76px;padding:12px 16px}.sky-plane-count{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#ff4fc81c;color:#c7fa8f;font-size:23px}.sky-aircraft-summary>span:nth-child(2){display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}.sky-aircraft-summary strong{color:#eef5ff;font-size:16px}.sky-aircraft-summary small{color:#9eafc2;font-size:12px}.sky-aircraft-toggle{display:flex;align-items:center;gap:10px;min-height:44px;padding:9px 13px;border:1px solid #ff4fc870;border-radius:11px;background:#ff4fc818;color:#edffd9;font:inherit;font-size:14px;font-weight:700;cursor:pointer}.sky-aircraft-toggle span{font-size:20px;line-height:1}.sky-aircraft-toggle:focus-visible{outline:3px solid #d2ff9b;outline-offset:3px}.sky-aircraft-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 18px;max-height:190px;margin:0;padding:0 18px 12px;overflow:auto;list-style:none}.sky-aircraft-row{display:flex;align-items:center;gap:12px;min-width:0;padding:12px 0;border-top:1px solid #cce3f018}.sky-aircraft-icon{color:#d7e7ff;font-size:20px}.sky-aircraft-row>span:last-child{display:flex;min-width:0;flex-direction:column;gap:4px}.sky-aircraft-row strong{overflow:hidden;color:#edf4ff;font-size:14px;text-overflow:ellipsis}.sky-aircraft-row small{color:#a8b8ca;font-size:12px}.sky-aircraft-empty{grid-column:1/-1;margin:0;padding:12px 0;color:#9eafc2;font-size:14px}.sky-sensor-ribbon{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 18px;color:#aebed0;font-size:12px}.sky-sensor-ribbon span+span{padding-left:18px;border-left:1px solid #b4cce52c}
+
+.sky-temperature{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 13px;margin-top:20px}.sky-temperature strong{color:#f5f8ff;font-size:clamp(38px,5vw,62px);font-weight:750;letter-spacing:-.055em;line-height:1}.sky-temperature>span{color:#c1d0e0;font-size:clamp(15px,1.7vw,20px)}.sky-temperature small{flex-basis:100%;margin-top:5px;color:#aebed0;font-size:14px}.sky-temperature small b{color:#e9f1fb;font-size:16px}
+
+/* The Sky destination is a little planetarium: show the live panorama and moon
+   as imagery, then keep real aircraft observations immediately discoverable. */
+.sky-destination{box-sizing:border-box;width:min(100%,1440px);max-width:1440px;grid-template-columns:minmax(0,1.05fr) minmax(340px,.95fr);grid-template-rows:minmax(260px,1fr) minmax(124px,auto);gap:clamp(14px,1.5vw,24px);min-height:min(76vh,760px);padding:clamp(20px,2.4vw,36px);background:radial-gradient(ellipse at 78% 4%,#7399d52e,transparent 38%),linear-gradient(145deg,#0a1022f5,#18213ae8 55%,#101b2beF)}
+.sky-destination-main{grid-column:1;grid-row:1;align-self:end}.sky-destination-main>.kiosk-kicker,.sky-sensor-ribbon{display:none}.sky-weather-facts .sky-fact-cloud{display:none}.sky-destination-main h2{margin-bottom:10px}.sky-destination-main .kiosk-lede{margin:0;color:#cad8eb;font-size:clamp(16px,1.7vw,21px)}.sky-weather-hero{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:12px 20px}.sky-weather-hero .sky-temperature{margin-top:18px}.sky-weather-facts{display:flex;flex-wrap:wrap;gap:8px 16px;margin-bottom:5px}.sky-weather-facts>span{display:flex;flex-direction:column;gap:3px;padding-left:12px;border-left:1px solid #cde3ff35}.sky-weather-facts b{color:#edf6ff;font-size:15px}.sky-weather-facts small{color:#aebed0;font-size:11px}
+.sky-vista{position:relative;grid-column:2;grid-row:1;align-self:stretch;display:grid;align-items:center;min-height:260px;overflow:hidden;border:1px solid #bad6ff35;border-radius:28px;background:linear-gradient(155deg,#7c9bcc1f,#0b142b55);box-shadow:inset 0 1px #fff2,0 18px 44px #0004}.sky-vista svg{width:100%;height:100%;min-height:260px;display:block}.sky-vista-stars{fill:#f3f6ff;opacity:.8}.sky-vista-clouds{fill:#d9e7f4;filter:drop-shadow(0 4px 12px #c2dbff55)}.sky-vista-clouds[style="opacity:0.10"]{opacity:0!important}.sky-map-plane{fill:#d8ff95;filter:drop-shadow(0 0 4px #d8ff95aa)}.sky-map-plane circle{stroke:#111d33;stroke-width:.7}.sky-map-plane text{fill:#f1f6ff;stroke:#182239;stroke-width:.7px;paint-order:stroke;font:700 2.4px system-ui,sans-serif;text-anchor:middle}.sky-vista-horizon{fill:#101a28;opacity:.72}.sky-vista-caption{position:absolute;right:14px;bottom:12px;left:14px;display:flex;justify-content:space-between;color:#d4e4f6;font-size:10px;font-weight:800;letter-spacing:.14em;text-shadow:0 1px 4px #000}
+.sky-moon-card{grid-column:1;grid-row:2;min-height:124px;padding:16px 22px;border-color:#d3e8ff31;background:linear-gradient(120deg,#e6f1ff19,#b2c9ed08)}.sky-moon-glyph{width:clamp(76px,8vw,104px);height:auto;aspect-ratio:1;border-radius:50%;background:transparent;filter:drop-shadow(0 0 24px #ffedb25e)}.sky-moon-disc{fill:url(#sky-moon-light)}.sky-moon-shadow{fill:#182239}.sky-moon-crater{fill:#9c967f;opacity:.18}.sky-moon-copy h3{font-size:clamp(22px,2.5vw,30px)}.sky-phase-track{max-width:220px}
+.sky-aircraft-panel{grid-column:2;grid-row:2;align-self:stretch}.sky-aircraft-summary{min-height:58px;padding:8px 12px}.sky-aircraft-summary strong{font-size:18px}.sky-aircraft-summary small{display:none}.sky-aircraft-list{display:none}.sky-aircraft-list.is-expanded{display:grid}.sky-aircraft-row{padding:10px 0}.sky-aircraft-row strong{font-size:15px}.sky-aircraft-toggle{white-space:nowrap}.sky-aircraft-empty{grid-column:2;grid-row:2}.sky-sensor-ribbon{grid-row:4;color:#c0cee0;font-size:13px}.sky-sensor-ribbon span{padding:5px 0}
+@media(max-width:700px){.sky-destination{grid-template-columns:1fr;grid-template-rows:auto;min-height:0;gap:13px;padding:18px}.sky-destination-main{grid-column:1;grid-row:1;align-self:auto}.sky-destination-main h2{font-size:clamp(36px,10vw,52px)}.sky-weather-hero .sky-temperature strong{font-size:50px}.sky-moon-card{grid-column:1;grid-row:2;min-height:100px;padding:10px 14px}.sky-moon-glyph{width:70px}.sky-vista{grid-column:1;grid-row:3;min-height:160px}.sky-vista svg{min-height:160px}.sky-aircraft-panel,.sky-aircraft-empty{grid-column:1;grid-row:auto}.sky-aircraft-summary{flex-wrap:nowrap;gap:9px}.sky-aircraft-summary>span:nth-child(2){flex-basis:0}.sky-aircraft-toggle{font-size:12px;padding:8px 10px}.sky-aircraft-list{grid-template-columns:1fr;max-height:150px}.sky-sensor-ribbon{grid-column:1;grid-row:auto}.sky-weather-facts{margin-bottom:0}.sky-quick-facts{margin-top:12px}}
+
+@media(min-width:1000px) and (max-height:700px) and (min-aspect-ratio:3/2){
+  .kiosk-section[data-section=calendar]:not(.calendar-detail-surface){overflow-y:auto;overscroll-behavior:contain}
+  body.brain-live .kiosk-section[data-section=calendar]:not(.calendar-detail-surface) .kiosk-agenda-feature{padding:24px}
+  .kiosk-section[data-section=calendar] .kiosk-agenda-feature h2{font-size:clamp(30px,3vw,40px);line-height:1.08;overflow-wrap:anywhere}
+}
+
+/* Short-wide kiosk displays have a shallow destination stage. Keep the
+   primary summary and actions in one remote-visible view, and summarize the
+   secondary queue with a truthful remainder count. This deliberately excludes
+   ordinary phones, tablets, and 16:9 displays. */
+@media(min-width:1000px) and (max-height:700px) and (min-aspect-ratio:3/2){
+  .kiosk-section{overflow:hidden;padding:24px 44px}
+  .kiosk-section-head h1{margin-bottom:12px}
+  .kiosk-state{margin-top:18px;gap:20px}
+  .kiosk-sports-layout,.kiosk-editorial,.kiosk-agenda{gap:28px}
+  .kiosk-sport-feature,.kiosk-editorial-feature,.kiosk-agenda-feature{min-height:0;justify-content:flex-start}
+  .kiosk-sport-feature h2,.kiosk-editorial-feature h2,.kiosk-agenda-feature h2{font-size:clamp(42px,4vw,64px);line-height:1}
+  .kiosk-lede{margin:8px 0;font-size:20px;line-height:1.2}
+  .kiosk-meta{font-size:15px}
+  .kiosk-matchup{margin:14px 0;gap:12px}
+  .kiosk-sport-rows{margin-top:10px;gap:8px 18px}
+  .kiosk-editorial-feature{padding:24px}
+  .kiosk-support{align-self:start;padding-left:24px}
+  .kiosk-queue-row{padding:8px 0;gap:3px}
+  .kiosk-queue-row:nth-of-type(n+2){display:none}
+  .kiosk-queue-more{display:block;margin:8px 0 0}
+  .kiosk-agenda{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+  .kiosk-agenda-feature h2{font-size:clamp(38px,3.5vw,56px)}
+  .kiosk-agenda-groups section{margin-bottom:10px}
+  .kiosk-agenda-row{padding:8px 0;gap:8px}
+  .kiosk-agenda-row time,.kiosk-agenda-row small{font-size:13px}
+  .kiosk-agenda-row strong{font-size:16px}
+  .kiosk-agenda-more{margin:8px 0 0;font-size:13px}
+  .kiosk-section.now-playing-surface{justify-content:flex-start;overflow:hidden;padding:24px 44px}
+  .now-playing-surface .kiosk-now-playing-head>p:first-child{margin-bottom:8px}
+  .now-playing-surface .kiosk-now-playing-head h1{font-size:clamp(44px,5vw,82px)}
+  .now-playing-surface .kiosk-now-playing-detail{margin-top:10px;font-size:19px;line-height:1.25}
+  .kiosk-now-playing-body{gap:24px;margin-top:20px}
+  .kiosk-state-mark{width:72px;height:72px;font-size:54px}
+  .kiosk-now-playing-actions{margin-top:12px}
+}
+
+/* The exposed kiosk destinations render their own editorial/sports markup;
+   keep those fixed stages independent from the base context-card renderer. */
+.kiosk-editorial-feature h2,.kiosk-sport-feature h2{min-width:0;overflow-wrap:anywhere;word-break:normal;text-wrap:pretty;padding-bottom:.15em}
+.kiosk-queue-more{display:none;color:#aebdcd;font-size:15px;margin:10px 0 0}
+.kiosk-sports-disclosure,.kiosk-sports-controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px auto 0;max-width:1480px}
+.kiosk-sports-disclosure button,.kiosk-sports-controls button,.kiosk-sports-controls a{box-sizing:border-box;min-height:48px;padding:10px 16px;border:1px solid #ff4fc8;border-radius:6px;background:transparent;color:#ff4fc8;font:inherit;font-weight:750;text-decoration:none;cursor:pointer}
+.kiosk-sports-disclosure button:hover,.kiosk-sports-disclosure button:focus-visible,.kiosk-sports-controls button:hover,.kiosk-sports-controls button:focus-visible,.kiosk-sports-controls a:hover,.kiosk-sports-controls a:focus-visible{background:#ff4fc8;color:#10151d}
+.kiosk-sports-disclosure button:focus-visible,.kiosk-sports-controls button:focus-visible,.kiosk-sports-controls a:focus-visible{outline:3px solid #ff70d2;outline-offset:3px}
+.kiosk-sports-controls button:disabled{opacity:.4;cursor:default}
+.kiosk-sports-detail-head{display:flex;justify-content:space-between;align-items:baseline;gap:18px;max-width:1480px;margin:0 auto}
+.kiosk-sports-count{margin:0;color:#aebdcd;font-size:15px;font-variant-numeric:tabular-nums}
+.kiosk-sports-detail .kiosk-broadcast-layout{margin-top:0}
+.kiosk-sports-detail{display:flex;flex-direction:column;box-sizing:border-box;min-width:0;min-height:0;height:100%;max-height:100%;max-width:1480px;margin:0 auto;overflow:hidden}
+.kiosk-section.sports-detail-surface{display:flex;flex-direction:column;overflow:hidden}
+.kiosk-section.sports-detail-surface>.kiosk-section-head{flex:0 0 auto}
+.kiosk-section.sports-detail-surface>.kiosk-sports-detail{flex:1 1 auto;height:auto;max-height:none}
+.kiosk-sports-content{min-width:0;min-height:0;flex:1 1 auto;overflow:auto;overscroll-behavior:contain;padding:0 3px 12px;outline:none}
+.kiosk-sports-content:focus-visible{outline:3px solid #ff70d2;outline-offset:-3px}
+.kiosk-sports-content *{min-width:0;overflow-wrap:anywhere}
+.kiosk-sports-detail .kiosk-broadcast-layout{min-height:0}
+.kiosk-sports-controls{flex:0 0 auto;min-width:0;background:#192936;padding-top:10px;position:relative;z-index:1}
+.kiosk-sports-controls button,.kiosk-sports-controls a{overflow-wrap:anywhere}
+@media(min-width:701px){
+  .kiosk-section:is([data-section=gaming],[data-section=tv],[data-section=ufc]) .kiosk-editorial-feature,
+  .kiosk-section[data-section=ufc] .kiosk-sport-feature{min-height:0}
+  .kiosk-section:is([data-section=gaming],[data-section=tv]) .kiosk-editorial,
+  .kiosk-section[data-section=ufc] .kiosk-sports-layout{min-height:0}
+}
+@media(min-width:901px){
+  .kiosk-section:is([data-section=gaming],[data-section=tv],[data-section=ufc]){padding:36px 44px}
+  .kiosk-section:is([data-section=gaming],[data-section=tv]) .kiosk-editorial-feature{padding:40px}
+  .kiosk-section:is([data-section=gaming],[data-section=tv],[data-section=ufc]) :is(.kiosk-editorial-feature h2,.kiosk-sport-feature h2){font-size:clamp(56px,4.3vw,64px);line-height:1}
+  .kiosk-section:is([data-section=gaming],[data-section=tv],[data-section=ufc]) .kiosk-lede{font-size:24px;line-height:1.2}
+  .kiosk-section[data-section=ufc] .kiosk-matchup{margin:24px 0;font-size:28px}
+  .kiosk-section[data-section=ufc] .kiosk-matchup b{font-size:52px}
+  .kiosk-section[data-section=ufc] .kiosk-meta{margin:10px 0}
+}
+@media(min-width:481px) and (max-width:900px){
+  .kiosk-section:is([data-section=gaming],[data-section=tv]){padding:28px}
+  .kiosk-section:is([data-section=gaming],[data-section=tv]) .kiosk-editorial-feature{padding:20px}
+  .kiosk-section:is([data-section=gaming],[data-section=tv]) .kiosk-editorial-feature h2{font-size:52px;line-height:1}
+  .kiosk-section:is([data-section=gaming],[data-section=tv]) .kiosk-lede{font-size:20px;line-height:1.2}
+}
+@media(max-width:480px){
+  .kiosk-section:is([data-section=gaming],[data-section=tv]){overflow:hidden;padding:20px 20px 24px}
+  .kiosk-section:is([data-section=gaming],[data-section=tv]) .kiosk-section-head h1{font-size:36px;margin-bottom:16px}
+  .kiosk-section:is([data-section=gaming],[data-section=tv]) .kiosk-editorial{gap:14px}
+  .kiosk-section:is([data-section=gaming],[data-section=tv]) .kiosk-editorial-feature{min-height:0;padding:18px;justify-content:flex-start}
+  .kiosk-section:is([data-section=gaming],[data-section=tv]) .kiosk-editorial-feature h2{font-size:clamp(34px,10.5vw,50px);line-height:1.04}
+  .kiosk-section:is([data-section=gaming],[data-section=tv]) .kiosk-lede{margin:8px 0;font-size:16px;line-height:1.25}
+  .kiosk-section:is([data-section=gaming],[data-section=tv]) .kiosk-meta{margin:8px 0;font-size:14px;line-height:1.3}
+  .kiosk-section:is([data-section=gaming],[data-section=tv]) .kiosk-support{margin-top:0;padding-top:12px}
+  .kiosk-section:is([data-section=gaming],[data-section=tv]) .kiosk-queue-row{gap:3px;padding:8px 0}
+  .kiosk-section:is([data-section=gaming],[data-section=tv]) .kiosk-queue-row:nth-of-type(n+2){display:none}
+  .kiosk-section:is([data-section=gaming],[data-section=tv]) .kiosk-queue-more{display:block;margin:8px 0 0}
+  .kiosk-sports-disclosure,.kiosk-sports-controls{margin-top:12px;gap:8px}
+  .kiosk-sports-disclosure button,.kiosk-sports-controls button,.kiosk-sports-controls a{flex:1 1 130px;min-width:0;padding:10px 12px;font-size:14px;text-align:center}
+  .kiosk-sports-detail-head{align-items:flex-start;flex-direction:column;gap:4px}
+}
+
+/* Keep the short-wide contract last so destination-specific desktop rules
+   cannot reintroduce feature dead space or a hidden secondary queue. */
+@media(min-width:1000px) and (max-height:700px) and (min-aspect-ratio:3/2){
+  .kiosk-section:is([data-section=gaming],[data-section=tv],[data-section=ufc]){padding:24px 44px}
+  .kiosk-section:is([data-section=gaming],[data-section=tv]) .kiosk-editorial-feature{padding:24px}
+  .kiosk-section:is([data-section=gaming],[data-section=tv],[data-section=ufc]) :is(.kiosk-editorial-feature h2,.kiosk-sport-feature h2){font-size:clamp(42px,4vw,64px);line-height:1}
+  .kiosk-section:is([data-section=gaming],[data-section=tv],[data-section=ufc]) .kiosk-lede{font-size:20px;line-height:1.2}
+.kiosk-section[data-section=ufc] .kiosk-matchup{margin:14px 0;font-size:inherit}
+  .kiosk-section:is([data-section=gaming],[data-section=tv]){display:flex;flex-direction:column;overflow:visible}
+  .kiosk-section:is([data-section=gaming],[data-section=tv]) .kiosk-editorial{flex:1 1 auto;min-height:0;grid-template-rows:minmax(0,1fr)}
+  .kiosk-section:is([data-section=gaming],[data-section=tv]) .kiosk-editorial-feature{height:100%;box-sizing:border-box;padding:16px}
+  /* Sports empty states use the same compact, remote-readable rhythm as the
+     other short-wide summaries. Keep the 48px action target while giving the
+     heading, truthful copy, and Return Home action a bounded vertical stack. */
+  .kiosk-section:is([data-section=ufc],[data-section=pfl]) .kiosk-state{align-items:flex-start;gap:20px;margin-top:18px}
+  .kiosk-section:is([data-section=ufc],[data-section=pfl]) .kiosk-state-mark{width:64px;height:64px;font-size:48px}
+  .kiosk-section:is([data-section=ufc],[data-section=pfl]) .kiosk-state h2{font-size:clamp(32px,3.2vw,42px);line-height:1.05}
+  /* UFC's two-line empty heading otherwise gets a fractional 1.05 line box;
+     integer line-height removes its 1px scroll rounding overflow. */
+  .kiosk-section[data-section=ufc] .kiosk-state h2{line-height:1}
+  .kiosk-section:is([data-section=ufc],[data-section=pfl]) .kiosk-state .kiosk-empty{margin:8px 0;font-size:20px;line-height:1.25}
+  .kiosk-section:is([data-section=ufc],[data-section=pfl]) .kiosk-state .kiosk-now-playing-actions{margin-top:12px}
+  .kiosk-section:is([data-section=ufc],[data-section=pfl]) .kiosk-home-action,
+  .kiosk-section:is([data-section=ufc],[data-section=pfl]) .kiosk-retry{box-sizing:border-box}
+}
+
+/* 2.10.73 broadcast sports stage: one event owns the safe area, with its
+   identity, center state, and source facts kept in one visual unit. */
+.kiosk-broadcast-layout{display:block;max-width:1240px;margin:0 auto;min-height:clamp(430px,58vh,650px)}
+.kiosk-broadcast-layout .kiosk-sport-feature{min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:stretch}
+.kiosk-sport-eyebrow{display:flex;justify-content:space-between;gap:24px;color:#ff4fc8;font-size:clamp(12px,1.1vw,17px);font-weight:850;letter-spacing:.18em;text-transform:uppercase;border-bottom:1px solid #71809955;padding-bottom:16px}
+.kiosk-broadcast-layout h2{align-self:center;text-align:center;font-size:clamp(30px,3.3vw,58px);line-height:1;max-width:1100px;margin:clamp(20px,4vh,46px) auto 0}
+.kiosk-broadcast-matchup{display:grid;grid-template-columns:minmax(0,1fr) minmax(170px,.45fr) minmax(0,1fr);align-items:center;gap:clamp(24px,4vw,84px);margin:clamp(26px,5vh,64px) 0 clamp(22px,4vh,48px)}
+.kiosk-sport-side{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-width:0;text-align:center}
+.kiosk-sport-side.away{order:3}.kiosk-sport-side strong{max-width:100%;font-size:clamp(25px,3.2vw,56px);line-height:1.03;overflow-wrap:anywhere;text-wrap:balance}.kiosk-sport-side small{color:#9fb0c2;font-size:clamp(12px,1.1vw,17px);font-weight:750;letter-spacing:.12em;text-transform:uppercase}
+.kiosk-team-logo,.kiosk-team-mark{width:clamp(110px,13vw,220px);height:clamp(110px,20vh,220px);object-fit:contain;filter:drop-shadow(0 1.3vh 2.5vh #0009)}
+.kiosk-team-mark{display:grid;place-items:center;border:2px solid #ffffff3b;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffffff22,#ffffff08 55%,#0005);color:#eef2ff;font-size:clamp(28px,4vw,68px);font-weight:900;letter-spacing:-.04em}
+.kiosk-broadcast-center{text-align:center;min-width:0}.kiosk-broadcast-state{display:block;color:#eef2ff;font-size:clamp(27px,4.2vw,72px);font-weight:950;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}.kiosk-broadcast-state:not(.is-live):not(.is-final){color:#ff4fc8;font-size:clamp(24px,2vw,34px);letter-spacing:.18em}.kiosk-broadcast-state.is-live{color:#ff70d2}.kiosk-broadcast-state.is-final{color:#eef2ff}.kiosk-broadcast-center span{display:block;margin-top:12px;color:#ff4fc8;font-size:clamp(14px,1.35vw,22px);font-weight:850;letter-spacing:.1em;text-transform:uppercase}
+.kiosk-broadcast-state span{display:inline!important;margin:0!important;color:inherit!important;font-size:inherit!important;letter-spacing:normal!important}
+/* Release feeds often carry no usable image. Let the existing title own the
+   feature card instead of leaving a poster-sized void above it. */
+body.brain-live .kiosk-editorial-feature:not(.has-art){justify-content:center;align-items:flex-start;background:radial-gradient(ellipse at 82% 24%,#ff4fc825,transparent 47%),linear-gradient(135deg,#291542,#17102b 72%)}
+body.brain-live .kiosk-editorial-feature:not(.has-art)>div{max-width:90%}
+body.brain-live .kiosk-editorial-feature:not(.has-art) h2{font-size:clamp(48px,6vw,100px)}
+.kiosk-sport-context{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 24px;border-top:1px solid #71809955;padding-top:18px;color:#c2cfdd;font-size:clamp(13px,1.15vw,18px);text-align:center}.kiosk-sport-context span{overflow-wrap:anywhere}
+.kiosk-sport-score-details{flex:1 0 100%;text-align:center}.kiosk-sport-score-details summary{display:inline-block;min-height:36px;padding:7px 14px;border:1px solid #71809999;border-radius:20px;color:#e6edf5;font-size:.92em;font-weight:700;cursor:pointer;list-style:none}.kiosk-sport-score-details summary::-webkit-details-marker{display:none}.kiosk-sport-score-details summary::after{content:' +'}.kiosk-sport-score-details[open] summary::after{content:' −'}.kiosk-sport-score-details summary:focus-visible{outline:3px solid #ff4fc8;outline-offset:3px}.kiosk-sport-score-details ul{display:grid;gap:7px;margin:10px auto 0;padding:0;list-style:none;max-width:900px}.kiosk-sport-score-details li{padding:7px 10px;border-radius:5px;background:#71809922;color:#e6edf5}
+@media(min-width:1000px) and (max-height:700px) and (min-aspect-ratio: 3/2){.kiosk-broadcast-layout{min-height:0}.kiosk-broadcast-layout h2{margin-top:16px}.kiosk-broadcast-matchup{margin:22px 0}.kiosk-team-logo,.kiosk-team-mark{width:clamp(82px,10vw,150px);height:clamp(82px,17vh,150px)}}
+@media(max-width:900px){.kiosk-broadcast-layout{min-height:0}.kiosk-broadcast-matchup{grid-template-columns:minmax(0,1fr) minmax(100px,.42fr) minmax(0,1fr);gap:14px}.kiosk-team-logo,.kiosk-team-mark{width:min(26vw,150px);height:min(20vh,150px)}.kiosk-broadcast-layout h2{font-size:clamp(28px,5.8vw,48px)}}
+@media(max-width:480px){.kiosk-broadcast-layout{min-height:0}.kiosk-sport-eyebrow{font-size:11px;padding-bottom:11px}.kiosk-broadcast-layout h2{font-size:clamp(25px,8vw,38px);margin-top:17px}.kiosk-broadcast-matchup{grid-template-columns:minmax(0,1fr) minmax(64px,.48fr) minmax(0,1fr);gap:6px;margin:24px 0 22px}.kiosk-sport-side{gap:8px}.kiosk-team-logo,.kiosk-team-mark{width:min(27vw,112px);height:min(16vh,112px)}.kiosk-sport-side strong{font-size:clamp(19px,5.5vw,28px)}.kiosk-sport-side small{font-size:10px}.kiosk-broadcast-state{font-size:clamp(22px,7vw,32px)}.kiosk-broadcast-state:not(.is-live):not(.is-final){font-size:18px;letter-spacing:.12em}.kiosk-broadcast-center span{font-size:12px;margin-top:8px}.kiosk-sport-context{justify-content:flex-start;text-align:left;gap:6px 14px;font-size:13px;line-height:1.25}}
+
+/* Every current media item remains visible; these destination-scoped rules
+   override compact event-summary hiding without changing event queues. */
+.kiosk-section:is([data-section=gaming],[data-section=tv]) .kiosk-queue-row{display:flex}
+.kiosk-section:is([data-section=gaming],[data-section=tv]) .kiosk-queue-row:nth-of-type(n+2){display:flex}
+.kiosk-section:is([data-section=gaming],[data-section=tv]) .kiosk-support{align-self:stretch;justify-content:flex-start}
+@media(min-width:481px) and (max-width:900px){
+  .kiosk-section:is([data-section=gaming],[data-section=tv]) .kiosk-editorial-feature{box-sizing:border-box}
+}
+@media(max-width:480px){
+  .kiosk-section:is([data-section=gaming],[data-section=tv]) .kiosk-editorial-feature{padding:18px}
+  .kiosk-section:is([data-section=gaming],[data-section=tv]) .kiosk-queue-row{padding:6px 0}
+  .kiosk-section:is([data-section=gaming],[data-section=tv]){padding-bottom:8px}
+}
+/* NHL browse keeps the existing sports hierarchy while giving the next game
+   enough room for matchup, local time, and authoritative source details. */
+.kiosk-nhl-layout{grid-template-columns:minmax(0,1fr);max-width:1000px}.kiosk-nhl-layout .kiosk-sport-feature{min-height:0;justify-content:flex-start}.kiosk-nhl-layout .kiosk-matchup{margin-top:clamp(28px,5vh,58px)}.kiosk-nhl-layout .kiosk-matchup div{align-items:flex-start}.kiosk-nhl-layout .kiosk-matchup div:last-child{align-items:flex-end}.kiosk-nhl-layout .kiosk-matchup small{color:#9fb0c2;font-size:14px;letter-spacing:.08em;text-transform:uppercase}.kiosk-nhl-layout .kiosk-meta{max-width:760px}.kiosk-team-logo{width:clamp(52px,7vw,96px);height:clamp(52px,7vw,96px);object-fit:contain;margin-bottom:12px}.kiosk-section-head h1{display:inline-block;width:fit-content;max-width:100%}.kiosk-section-head h1:focus-visible{outline:3px solid #ff70d2;outline-offset:5px;border-radius:4px}
+
+/* Keep the broadcast stage overrides after legacy NHL/editorial rules. */
+.kiosk-broadcast-layout .kiosk-sport-feature{min-height:0;justify-content:center}
+.kiosk-broadcast-layout h2{font-size:clamp(30px,3.3vw,58px);margin:clamp(20px,4vh,46px) auto 0}
+.kiosk-broadcast-layout .kiosk-team-logo,.kiosk-broadcast-layout .kiosk-team-mark{width:clamp(110px,13vw,220px);height:clamp(110px,20vh,220px);margin:0}
+@media(min-width:1000px) and (max-height:700px) and (min-aspect-ratio: 3/2){.kiosk-broadcast-layout{transform:scale(.78);transform-origin:center top}.kiosk-broadcast-layout h2{margin-top:6px}.kiosk-broadcast-matchup{margin:8px 0 12px}.kiosk-broadcast-layout .kiosk-team-logo,.kiosk-broadcast-layout .kiosk-team-mark{width:70px!important;height:70px!important;max-height:70px!important}.kiosk-broadcast-layout .kiosk-sport-side{gap:4px}.kiosk-broadcast-layout .kiosk-sport-side strong{font-size:30px}.kiosk-broadcast-layout .kiosk-sport-side small{font-size:12px}.kiosk-broadcast-layout .kiosk-broadcast-center{height:fit-content!important;min-height:0!important;max-height:130px;overflow:hidden}}
+@media(max-width:900px){.kiosk-broadcast-layout h2{font-size:clamp(28px,5.8vw,48px)}.kiosk-broadcast-layout .kiosk-team-logo,.kiosk-broadcast-layout .kiosk-team-mark{width:min(26vw,150px);height:min(20vh,150px)}}
+@media(max-width:480px){.kiosk-broadcast-layout h2{font-size:clamp(25px,8vw,38px);margin-top:17px}.kiosk-broadcast-layout .kiosk-team-logo,.kiosk-broadcast-layout .kiosk-team-mark{width:min(27vw,112px);height:min(16vh,112px)}}
+
+/* Programmatic destination focus keeps the heading in the accessibility tree
+   without making a non-interactive stage title look like a control. */
+.kiosk-section-head h1:focus-visible,.now-playing-surface .kiosk-now-playing-head h1:focus-visible{outline:0;text-decoration-line:underline;text-decoration-style:dashed;text-decoration-thickness:3px;text-decoration-color:#ff70d2;text-underline-offset:.18em}
+
+/* Birthday rollup rows remain grouped under the featured provider entry. */
+.kiosk-birthday-rows{grid-column:2/-1;margin:0;padding:6px 0 0 18px;color:#d9e4f0;font-size:15px;line-height:1.3}.kiosk-birthday-rows li{margin:3px 0}
+@media(max-width:480px){.kiosk-birthday-rows{grid-column:1/-1;padding-left:18px;font-size:14px}}
+
+/* Give a large empty PFL destination a deliberate canvas while leaving the
+   established compact phone state unchanged. */
+@media(min-width:901px){.kiosk-section[data-section=pfl] .kiosk-state[data-lifecycle=empty]{width:min(100%,1200px);max-width:none;min-height:54vh;box-sizing:border-box;margin:0 auto;display:flex;align-items:center;gap:clamp(28px,5vw,72px);padding:clamp(36px,5vw,88px);border:1px solid #71809966;border-radius:20px;background:radial-gradient(circle at 80% 20%,#ff4fc818,transparent 42%),linear-gradient(135deg,#243447,#172437)}.kiosk-section[data-section=pfl] .kiosk-state[data-lifecycle=empty]>div{max-width:760px}.kiosk-section[data-section=pfl] .kiosk-state[data-lifecycle=empty] h2{font-size:clamp(42px,5vw,76px);line-height:.98}.kiosk-section[data-section=pfl] .kiosk-state[data-lifecycle=empty] .kiosk-empty{font-size:clamp(20px,1.8vw,28px)}}
+
+/* Keep Plex's no-session canvas in the same restrained navy/slate palette as
+   the rest of the kiosk; reserve warm gold for small section-label accents. */
+.kiosk-section.now-playing-surface{background-image:radial-gradient(circle,transparent 0 49%,#ff4fc820 49.2% 49.5%,transparent 49.8% 62.5%,#ff4fc808 62.7% 63%,transparent 63.3%) right 8% top 17%/min(38vw,520px) min(38vw,520px) no-repeat,radial-gradient(circle at 74% 42%,#29465e 0 1px,transparent 2px) 0 0/34px 34px,radial-gradient(ellipse at 78% 46%,#28465caa 0,transparent 42%),linear-gradient(135deg,#101d2a,#080d16 72%)}
+.now-playing-surface .kiosk-now-playing-head>p:first-child{color:#ff4fc8}
+.kiosk-now-playing-body .kiosk-weather-separator{color:#8193a6}
+.kiosk-now-playing-body .kiosk-home-action{background:#243447;color:#eef2ff;border-color:#55667d}
+.sky-sun-bearing{grid-column:1;grid-row:3;align-self:center;margin:0;padding:10px 14px;border:1px solid #cde3ff22;border-radius:14px;background:#0c162577;color:#dbe8f2;font-size:13px;font-weight:750;letter-spacing:.1em}.sky-detail-grid{grid-column:2;grid-row:3;display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px}.sky-detail-card{display:grid;grid-template-columns:28px 1fr;grid-template-rows:auto auto;align-content:center;gap:4px 10px;min-height:70px;padding:10px 14px;border:1px solid #cde3ff20;border-radius:15px;background:#0c162577}.sky-detail-card>span{grid-row:1/3;align-self:center;color:#c7fa8f;font-size:20px}.sky-detail-card small{color:#9eafc2;font-size:11px}.sky-detail-card b{color:#edf6ff;font-size:15px}.sky-moon-position{margin:4px 0 0;color:#d7e6f5;font-size:12px}.sky-moon-cycle{display:block;margin-top:5px;color:#9eafc2;font-size:11px}.sky-moon-copy .sky-phase-track{margin-top:10px}.sky-next-phase{display:block;margin-top:4px;color:#c5d3e3;font-size:11px}@media(max-width:700px){.sky-destination{grid-template-rows:auto auto auto auto auto}.sky-sun-bearing,.sky-detail-grid{grid-column:1;grid-row:auto}.sky-detail-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sky-sun-bearing{padding:8px 11px}.sky-vista,.sky-vista svg{min-height:190px}}
+
+/* Kiosk destinations share the OpenCastKits synthwave palette. Keep scene-specific
+   hierarchy and semantic status colors, while unifying the canvas and actions.
+   Cast receiver scenes and the established Plex surface are intentionally out. */
+html[data-kiosk-theme=synthwave] body .kiosk-section:not(.now-playing-surface){--kiosk-bg:#100b22;--kiosk-panel:#1b1233;--kiosk-panel-strong:#29194a;--kiosk-ink:#fff0fb;--kiosk-muted:#c3a9d4;--kiosk-accent:#ff4fc8;--kiosk-cyan:#ff4fc8;--kiosk-line:#53316e;color:#fff0fb;border-color:#53316e;background-color:#100b22;background-image:radial-gradient(ellipse at 88% 8%,#ff4fc81c,transparent 38%),radial-gradient(ellipse at 8% 92%,#9b42e21a,transparent 42%),linear-gradient(135deg,#100b22,#1b1035 62%,#100b22)}
+html[data-kiosk-theme=synthwave] body .kiosk-section:not(.now-playing-surface) :is(.kiosk-kicker,.kiosk-eyebrow,.kiosk-section-head>p,.sky-card-label){color:#ff4fc8}
+html[data-kiosk-theme=synthwave] body .kiosk-section:not(.now-playing-surface) :is(a,button){border-color:#ff4fc8;color:#ff8cdd}
+html[data-kiosk-theme=synthwave] body .kiosk-section:not(.now-playing-surface) :is(a,button):is(:hover,:focus-visible){background:#ff4fc8;color:#100b22}
+html[data-kiosk-theme=synthwave] body .kiosk-section:not(.now-playing-surface) :is(:focus-visible,.kiosk-calendar-page:focus-visible,.kiosk-sports-content:focus-visible){outline-color:#ff4fc8}
+html[data-kiosk-theme=synthwave] body .kiosk-section:not(.now-playing-surface) :is(.kiosk-editorial-feature,.kiosk-sport-feature,.kiosk-agenda-feature,.kiosk-calendar-detail,.kiosk-state){border-color:#53316e;background-color:#1b1233;background-image:linear-gradient(135deg,#291542,#17102b 72%)}
+/* The theme rule above must preserve provider imagery on media cards. */
+html[data-kiosk-theme=synthwave] body .kiosk-section:not(.now-playing-surface) .kiosk-editorial-feature.has-art{background-image:linear-gradient(90deg,#100b22dd 4%,#100b2255 80%),var(--kiosk-art);background-position:center;background-size:cover}
+html[data-kiosk-theme=synthwave] body .kiosk-section[data-section=gaming] .kiosk-editorial-feature.has-art{background-image:linear-gradient(90deg,#100b22ee 0%,#100b22bb 40%,#100b2200 100%),var(--kiosk-art)}
+html[data-kiosk-theme=synthwave] body .kiosk-section:not(.now-playing-surface) .kiosk-editorial-feature:not(.has-art){background-image:radial-gradient(ellipse at 82% 24%,#ff4fc825,transparent 47%),linear-gradient(135deg,#291542,#17102b 72%)}
+html[data-kiosk-theme=synthwave] body .kiosk-section:not(.now-playing-surface) :is(.kiosk-queue-row,.kiosk-agenda-row,.kiosk-support){border-color:#53316e}
+html[data-kiosk-theme=synthwave] body .kiosk-section:not(.now-playing-surface) .kiosk-section-head h1:focus-visible{text-decoration-color:#ff4fc8}
+html[data-kiosk-theme=plex] body .now-playing-surface .kiosk-now-playing-head h1:focus-visible{text-decoration-color:#ff4fc8}
+html[data-kiosk-theme=synthwave] body .kiosk-section[data-section=astronomy] .sky-destination{border-color:#53316e;background:radial-gradient(ellipse at 80% 4%,#ff4fc825,transparent 38%),linear-gradient(145deg,#100b22f5,#21123de8 55%,#100b22)}
+html[data-kiosk-theme=synthwave] body .kiosk-section[data-section=astronomy] .sky-celestial-backdrop{background:radial-gradient(ellipse at 82% 10%,#ff4fc82b,transparent 36%),radial-gradient(ellipse at 12% 86%,#9b42e229,transparent 38%)}
+html[data-kiosk-theme=synthwave] body .kiosk-section[data-section=astronomy] :is(.sky-moon-card,.sky-aircraft-panel,.sky-detail-card,.sky-sun-bearing,.sky-weather-facts>span){border-color:#53316e;background-color:#1b1233}
+html[data-kiosk-theme=synthwave] body .kiosk-section[data-section=astronomy] :is(.sky-condition-dot,.sky-quick-facts b,.sky-moon-card .sky-card-label,.sky-phase-track span,.sky-plane-count,.sky-aircraft-toggle,.sky-detail-card>span){color:#ff70d2}
+html[data-kiosk-theme=synthwave] body .kiosk-section[data-section=astronomy] :is(.sky-destination-main .kiosk-lede,.sky-weather-facts small,.sky-temperature>span,.sky-temperature small,.sky-temperature small b,.sky-moon-copy>p:not(.sky-card-label),.sky-aircraft-summary small,.sky-aircraft-row small,.sky-aircraft-empty,.sky-vista-caption,.sky-sensor-ribbon){color:#c3a9d4}
+html[data-kiosk-theme=synthwave] body .kiosk-section[data-section=astronomy] :is(.sky-phase-track span,.sky-aircraft-toggle){border-color:#ff4fc8;background-color:#ff4fc81a}
+html[data-kiosk-theme=synthwave] body .kiosk-section[data-section=astronomy] .sky-phase-track span{background:linear-gradient(90deg,#ff4fc8,#ff4fc8)!important;box-shadow:0 0 10px #ff4fc888}
+html[data-kiosk-theme=synthwave] body .kiosk-section[data-section=astronomy] .sky-plane-count{background:#ff4fc81a!important;color:#ff70d2!important}
+html[data-kiosk-theme=synthwave] body .stage.weather-context .weather-card{background:radial-gradient(ellipse at 85% 18%,#ff4fc82b,transparent 42%),linear-gradient(135deg,#100b22,#21123d 64%,#100b22);color:#fff0fb}
+html[data-kiosk-theme=synthwave] body .stage.weather-context .weather-head{background:#1b1233;border-bottom-color:#ff4fc8}
+html[data-kiosk-theme=synthwave] body .stage.weather-context :is(.weather-source,.channel-condition,.channel-temp,.weather-card h1,.weather-card h2){color:#fff0fb}
+html[data-kiosk-theme=synthwave] body .stage.weather-context :is(.channel-location,.channel-outlook,.channel-hours,.channel-metrics span){color:#c3a9d4}
+html[data-kiosk-theme=synthwave] body .stage.weather-context :is(.weather-clock,.channel-metrics strong,.weather-card a){color:#ff8cdd}
+html[data-kiosk-theme=synthwave] body .stage.weather-context .channel-hours{border-color:#53316e}
+html[data-kiosk-theme=synthwave] body .kiosk-rail{border-color:#53316e;background:linear-gradient(90deg,#100b22,#1b1233 52%,#100b22)}
+html[data-kiosk-theme=synthwave] body .kiosk-primary a[aria-current=page]{background:#ff4fc825;border-color:#ff4fc8;color:#fff0fb}
+html[data-kiosk-theme=synthwave] body.brain-live.browser-controls .kiosk-primary a[aria-current=page]:focus{outline-color:#ff4fc8!important}
+html[data-kiosk-theme=synthwave] body .kiosk-more{border-color:#53316e;background:#1b1233;color:#fff0fb}
+html[data-kiosk-theme=synthwave] body .kiosk-rail :focus-visible{outline-color:#ff4fc8}
+html[data-kiosk-theme=synthwave] body .kiosk-menu{border-color:#53316e;background:#100b22;color:#fff0fb}
+html[data-kiosk-theme=synthwave] body .kiosk-menu a[aria-current=page]{border-color:#ff4fc8;background:#ff4fc825;color:#fff0fb}
+html[data-kiosk-theme=synthwave] body .kiosk-menu :focus-visible{outline-color:#ff4fc8}
+html[data-kiosk-theme=synthwave] body .kiosk-section:not(.now-playing-surface) .kiosk-state-mark.is-loading{color:#ff4fc8!important;border-color:#ff4fc899!important}
+html[data-kiosk-theme=synthwave] body .kiosk-section:not(.now-playing-surface) .kiosk-state-mark:is(.is-stale,.is-partial,.is-error,.is-unavailable,.is-disconnected){color:#ff70d2!important;border-color:#ff4fc899!important;box-shadow:0 0 42px #ff4fc814}
+html[data-kiosk-theme=synthwave] body .kiosk-section:not(.now-playing-surface) .kiosk-retry{border-color:#ff4fc8!important;background:#291542!important;color:#ff8cdd!important}
+html[data-kiosk-theme=synthwave] body .kiosk-section:not(.now-playing-surface) .kiosk-retry:is(:hover,:focus-visible){background:#ff4fc8!important;color:#100b22!important}
+html[data-kiosk-theme=synthwave] body .kiosk-section:not(.now-playing-surface) .kiosk-queue-label{color:#ff4fc8!important}
+html[data-kiosk-theme=synthwave] body .kiosk-section:not(.now-playing-surface) .kiosk-sport-eyebrow{color:#ff4fc8!important}
+html[data-kiosk-theme=synthwave] body .kiosk-section:not(.now-playing-surface) .kiosk-broadcast-state:not(.is-live):not(.is-final){color:#ff70d2!important}
+html[data-kiosk-theme=synthwave] body .kiosk-section:not(.now-playing-surface) .kiosk-broadcast-center span{color:#ff8cdd!important}
+html[data-kiosk-theme=synthwave] body .kiosk-section:not(.now-playing-surface) :is(.kiosk-agenda-more,.kiosk-calendar-controls button,.kiosk-calendar-controls a,.kiosk-sports-disclosure button,.kiosk-sports-controls button,.kiosk-sports-controls a,.kiosk-home-action){border-color:#ff4fc8!important;background:#291542!important;color:#ff8cdd!important}
+html[data-kiosk-theme=synthwave] body .kiosk-section:not(.now-playing-surface) :is(.kiosk-agenda-more,.kiosk-calendar-controls button,.kiosk-calendar-controls a,.kiosk-sports-disclosure button,.kiosk-sports-controls button,.kiosk-sports-controls a,.kiosk-home-action):is(:hover,:focus-visible){background:#ff4fc8!important;color:#100b22!important}
+html[data-kiosk-theme=synthwave] body .kiosk-section:not(.now-playing-surface) :is(.kiosk-agenda-more,.kiosk-calendar-controls :focus-visible,.kiosk-sports-disclosure :focus-visible,.kiosk-sports-controls :focus-visible,.kiosk-home-action:focus-visible){outline-color:#ff4fc8!important}
+html[data-kiosk-theme=synthwave] body .kiosk-more.is-active{background:#ff4fc825!important;border-color:#ff4fc8!important;color:#fff0fb!important}
+html[data-kiosk-theme=synthwave] body .kiosk-menu a[aria-current=page]{border-color:#ff4fc8!important;background:#ff4fc825!important;color:#fff0fb!important}
+body.brain-live.kiosk-destination-active .kiosk-section.now-playing-surface{background-color:#101d2a;background-image:radial-gradient(circle,transparent 0 49%,#ff4fc820 49.2% 49.5%,transparent 49.8% 62.5%,#ff4fc808 62.7% 63.3%) right 8% top 17%/min(38vw,520px) min(38vw,520px) no-repeat,radial-gradient(circle at 74% 42%,#29465e 0 1px,transparent 2px) 0 0/34px 34px,radial-gradient(ellipse at 78% 46%,#28465caa 0,transparent 42%),linear-gradient(135deg,#101d2a,#080d16 72%)}
+body.brain-live.kiosk-destination-active .kiosk-section.now-playing-surface .kiosk-now-playing-head>p:first-child{color:#ff4fc8}
+
+
+/* The automatic Home rotation also renders provider contexts on the Cast stage.
+   Lock that surface to the synthwave palette so provider accents cannot leak lime
+   or amber back into non-Plex OpenCastKits screens. */
+:root[data-kiosk-theme=synthwave]{--bg:#100b22!important;--panel:#1b1233!important;--line:#53316e!important;--text:#fff0fb!important;--text-soft:#e2cbe9!important;--muted:#c3a9d4!important;--faint:#9f86b0!important;--accent:#ff4fc8!important;--accent-glow:rgba(255,79,200,.18)!important;--chip-border:#53316e!important;--track:#291542!important}
+/* Plex Now Playing keeps its complete established shell and accent system. */
+:root[data-kiosk-theme=plex]{--bg:#101d2a!important;--panel:#243447!important;--line:#55667d!important;--text:#eef2ff!important;--text-soft:#d8e2ef!important;--muted:#a8b8cb!important;--faint:#8193a6!important;--accent:#ff4fc8!important;--accent-glow:rgba(255,226,120,.12)!important;--chip-border:#55667d!important;--track:#29465c!important}
+html[data-kiosk-theme=plex] body.browser-controls .kiosk-rail{border-color:#34495d;background:#101820}
+html[data-kiosk-theme=plex] body.brain-live.browser-controls .kiosk-primary a[aria-current=page]{background:#243447!important;border-color:#55667d!important;color:#eef2ff!important}
+html[data-kiosk-theme=plex] body.brain-live.browser-controls .kiosk-primary a[aria-current=page]:focus{outline-color:#ff4fc8!important}
+html[data-kiosk-theme=plex] body.brain-live.browser-controls .kiosk-rail :focus-visible{outline-color:#ff4fc8!important}
+html[data-kiosk-theme=plex] body.brain-live .brain-dock{border-color:#34495d!important;border-top-color:#34495d!important;background:#100d19!important;color:#eef2ff!important}
+html[data-kiosk-theme=plex] body.brain-live .brain-dock-brand{color:#ff4fc8!important}
+html[data-kiosk-theme=plex] body.brain-live .brain-dock-people{color:#a8b8cb!important}
+html[data-kiosk-theme=synthwave] body.brain-live:not([data-kiosk-view=plex]):not(.kiosk-now-playing):not(.cast-display) .context-card{background-image:radial-gradient(ellipse at 82% 12%,#ff4fc82b,transparent 42%),linear-gradient(135deg,#100b22,#21123d 64%,#100b22)!important}
+html[data-kiosk-theme=synthwave] body.brain-live:not([data-kiosk-view=plex]):not(.kiosk-now-playing):not(.cast-display) .stage .context-card :is(.eyebrow,.context-status,.context-source,.context-rows time,.weather-separator){color:#ff70d2!important}
+html[data-kiosk-theme=synthwave] body.brain-live:not([data-kiosk-view=plex]):not(.kiosk-now-playing):not(.cast-display) .stage .context-card .active-stream-count{background:#ff4fc8!important;color:#100b22!important}
+
+/* The Sky panorama belongs to the same synthwave kiosk suite: keep its
+   illustration and live aircraft markers out of the old blue/lime palette. */
+html[data-kiosk-theme=synthwave] body .kiosk-section[data-section=astronomy] .sky-vista{border-color:#ff4fc866;background:radial-gradient(ellipse at 50% 18%,#ff4fc82b,transparent 58%),linear-gradient(155deg,#291542,#100b22 68%,#21123d);box-shadow:inset 0 1px #fff2,0 18px 44px #0005}
+html[data-kiosk-theme=synthwave] body .kiosk-section[data-section=astronomy] .sky-vista #sky-haze stop:first-child{stop-color:#291542}
+html[data-kiosk-theme=synthwave] body .kiosk-section[data-section=astronomy] .sky-vista #sky-haze stop:last-child{stop-color:#53316e}
+html[data-kiosk-theme=synthwave] body .kiosk-section[data-section=astronomy] .sky-vista #sky-glow stop:first-child{stop-color:#ff4fc8;stop-opacity:.28}
+html[data-kiosk-theme=synthwave] body .kiosk-section[data-section=astronomy] .sky-vista #sky-glow stop:last-child{stop-color:#b942e2;stop-opacity:0}
+html[data-kiosk-theme=synthwave] body .kiosk-section[data-section=astronomy] .sky-vista-clouds{fill:#c3a9d4;filter:drop-shadow(0 4px 12px #ff4fc855)}
+html[data-kiosk-theme=synthwave] body .kiosk-section[data-section=astronomy] .sky-map-plane{fill:#ff70d2;filter:drop-shadow(0 0 4px #ff4fc8aa)}
+html[data-kiosk-theme=synthwave] body .kiosk-section[data-section=astronomy] .sky-map-plane circle{stroke:#100b22}
+html[data-kiosk-theme=synthwave] body .kiosk-section[data-section=astronomy] .sky-vista-horizon{fill:#100b22;opacity:.84}
+
+/* Keep the full Sky summary, moon phase and aircraft control in the visible
+   kiosk stage on the common landscape display heights. */
+@media(min-width:701px) and (min-aspect-ratio:4/3) and (max-height:1399px){
+  .kiosk-section[data-section=astronomy]{display:flex;flex-direction:column;overflow:hidden;padding:clamp(18px,2.4vh,28px) clamp(24px,4vw,64px)}
+  .kiosk-section[data-section=astronomy] .kiosk-section-head{flex:0 0 auto}
+  .kiosk-section[data-section=astronomy] .kiosk-section-head h1{margin-bottom:clamp(10px,1.8vh,18px)}
+  .kiosk-section[data-section=astronomy] .sky-destination{box-sizing:border-box;flex:1 1 auto;width:100%;max-width:none;height:auto;min-height:0;grid-template-rows:minmax(0,1fr) minmax(92px,auto) auto;gap:clamp(10px,1.2vw,16px);padding:clamp(14px,2vw,24px)}
+  .kiosk-section[data-section=astronomy] :is(.sky-vista,.sky-vista svg){height:100%;min-height:0}
+  .kiosk-section[data-section=astronomy] .sky-moon-card{box-sizing:border-box;height:100%;min-height:0;gap:12px;padding:10px 16px}
+  .kiosk-section[data-section=astronomy] .sky-moon-glyph{width:clamp(58px,6vw,84px)}
+  .kiosk-section[data-section=astronomy] .sky-moon-copy h3{font-size:clamp(18px,2vw,25px)}
+  .kiosk-section[data-section=astronomy] .sky-phase-track{margin-top:8px}
+  .kiosk-section[data-section=astronomy] .sky-aircraft-panel{box-sizing:border-box;height:100%;min-height:0}
+  .kiosk-section[data-section=astronomy] .sky-aircraft-summary{min-height:64px;padding:8px 12px}
+  .kiosk-section[data-section=astronomy] .sky-sensor-ribbon{grid-row:3;align-self:center;min-height:0}
+}
+
+/* Scale oversized combat cards just enough to expose event details above the
+   fixed house-feed bar on standard landscape kiosk screens. */
+@media(min-width:1000px) and (min-height:701px) and (max-height:1000px) and (min-aspect-ratio:3/2){
+  .kiosk-section:is([data-section=ufc],[data-section=pfl]) .kiosk-broadcast-layout{transform:scale(.88);transform-origin:center top}
+}
+
+/* Keep all primary Sky facts and its two adjacent cards inside a short,
+   landscape display, where the shared kiosk stage cannot scroll. */
+@media(min-width:1000px) and (max-height:700px) and (min-aspect-ratio:3/2){
+  .kiosk-section[data-section=astronomy]{padding:18px 28px 24px;overflow:hidden}
+  .kiosk-section[data-section=astronomy] .kiosk-section-head h1{margin-bottom:8px}
+  .kiosk-section[data-section=astronomy] .sky-destination{box-sizing:border-box;width:100%;height:330px;max-height:330px;min-height:0;grid-template-rows:minmax(0,1fr) 96px;gap:12px;padding:16px}
+  .kiosk-section[data-section=astronomy] .sky-vista,.kiosk-section[data-section=astronomy] .sky-vista svg{min-height:0;height:100%}
+  .kiosk-section[data-section=astronomy] .sky-moon-card{box-sizing:border-box;height:96px;min-height:0;gap:8px;padding:8px 12px}
+  .kiosk-section[data-section=astronomy] .sky-moon-glyph{width:56px}
+  .kiosk-section[data-section=astronomy] :is(.sky-moon-position,.sky-moon-cycle,.sky-next-phase,.sky-phase-track,.sky-sun-bearing,.sky-detail-grid,.sky-sensor-ribbon){display:none}
+  .kiosk-section[data-section=astronomy] .sky-moon-copy>p:not(.sky-card-label){margin:4px 0}
+  .kiosk-section[data-section=astronomy] .sky-moon-copy h3{font-size:20px}
+  .kiosk-section[data-section=astronomy] .sky-moon-copy .sky-card-label{margin:0 0 4px}
+  .kiosk-section[data-section=astronomy] .sky-aircraft-panel{box-sizing:border-box;height:96px;min-height:0;overflow:hidden}
+  .kiosk-section:is([data-section=gaming],[data-section=tv]){display:flex;flex-direction:column;overflow:visible}
+  .kiosk-section:is([data-section=gaming],[data-section=tv]) .kiosk-editorial{flex:1 1 auto;min-height:0;grid-template-rows:minmax(0,1fr)}
+  .kiosk-section:is([data-section=gaming],[data-section=tv]) .kiosk-editorial-feature{height:100%;box-sizing:border-box;padding:16px}
+  .kiosk-section:is([data-section=ufc],[data-section=pfl]) .kiosk-state{align-items:flex-start;gap:20px;margin-top:18px}
+  .kiosk-section:is([data-section=ufc],[data-section=pfl]) .kiosk-state-mark{width:64px;height:64px;font-size:48px}
+  .kiosk-section:is([data-section=ufc],[data-section=pfl]) .kiosk-state h2{font-size:clamp(32px,3.2vw,42px);line-height:1.05}
+  /* UFC's two-line empty heading otherwise gets a fractional 1.05 line box;
+     integer line-height removes its 1px scroll rounding overflow. */
+  .kiosk-section[data-section=ufc] .kiosk-state h2{line-height:1}
+  .kiosk-section:is([data-section=ufc],[data-section=pfl]) .kiosk-state .kiosk-empty{margin:8px 0;font-size:20px;line-height:1.25}
+  .kiosk-section:is([data-section=ufc],[data-section=pfl]) .kiosk-state .kiosk-now-playing-actions{margin-top:12px}
+  .kiosk-section:is([data-section=ufc],[data-section=pfl]) .kiosk-home-action,
+  .kiosk-section:is([data-section=ufc],[data-section=pfl]) .kiosk-retry{box-sizing:border-box}
+}
+
+/* Kiosk spacing and themed idle Plex state. */
+body.brain-live .kiosk-section:not(.now-playing-surface) .kiosk-section-head{border-bottom:0}
+body.brain-live .kiosk-section:not(.now-playing-surface) .kiosk-section-head h1{padding-bottom:clamp(12px,1.8vh,22px);border-bottom:1px solid var(--kiosk-line)}
+body.brain-live .kiosk-section[data-section=calendar] .kiosk-agenda-feature{box-sizing:border-box;padding:clamp(28px,4vw,60px);min-width:0}
+body.brain-live .kiosk-section[data-section=calendar] .kiosk-agenda{column-gap:clamp(28px,5vw,80px)}
+/* Calendar is read from across the room. Give event names the widest column,
+   place their source beneath them, and keep the first event concise. */
+body.brain-live .kiosk-section[data-section=calendar] .kiosk-agenda{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);column-gap:clamp(22px,4vw,56px)}
+html[data-kiosk-theme=synthwave] body.brain-live .kiosk-section[data-section=calendar] .kiosk-agenda-feature{border-top:4px solid var(--kiosk-accent);background:radial-gradient(ellipse at 90% 0%,#ff4fc833,transparent 55%),linear-gradient(135deg,#291542,#17102b 72%)}
+body.brain-live .kiosk-section[data-section=calendar] .kiosk-agenda-feature h2{font-size:clamp(30px,3.3vw,48px);line-height:1.11;letter-spacing:-.025em;overflow-wrap:anywhere}
+body.brain-live .kiosk-section[data-section=calendar] .kiosk-agenda-feature .kiosk-lede{font-size:clamp(18px,2vw,24px);font-weight:700}
+body.brain-live .kiosk-section[data-section=calendar] .kiosk-agenda-feature .kiosk-meta{font-size:clamp(15px,1.55vw,18px)}
+body.brain-live .kiosk-section[data-section=calendar] .kiosk-agenda-row{grid-template-columns:minmax(112px,.42fr) minmax(0,1fr);align-items:start;gap:3px 14px;padding:12px 0}
+body.brain-live .kiosk-section[data-section=calendar] .kiosk-agenda-row time{grid-column:1;grid-row:1/3;color:#e4c7f1;font-size:clamp(14px,1.45vw,17px);line-height:1.25}
+body.brain-live .kiosk-section[data-section=calendar] .kiosk-agenda-row strong{grid-column:2;min-width:0;color:#fff6fd;font-size:clamp(19px,2vw,24px);font-weight:700;line-height:1.22;overflow-wrap:anywhere}
+body.brain-live .kiosk-section[data-section=calendar] .kiosk-agenda-row small{grid-column:2;color:#d8b6e8;font-size:clamp(13px,1.3vw,16px);line-height:1.25}
+body.brain-live .kiosk-section[data-section=calendar] .kiosk-birthday-rows{grid-column:2;color:#f1d5e9;font-size:clamp(14px,1.35vw,17px)}
+body.brain-live .kiosk-section[data-section=calendar] .kiosk-calendar-count{color:#e4c7f1;font-size:16px}
+body.brain-live .kiosk-section[data-section=calendar] .kiosk-calendar-page{border-top:2px solid var(--kiosk-accent)}
+body.brain-live .kiosk-section[data-section=calendar] .kiosk-calendar-page .kiosk-agenda-row{min-height:58px;padding:11px 0}
+/* Small wired landscape panels have less height than the Hub stage. Keep the
+   next event and Sky headline inside the visible area above the house feed. */
+@media (min-width:701px) and (max-width:999px) and (max-height:520px) and (min-aspect-ratio:3/2){
+  .kiosk-section[data-section=calendar]{padding:16px 28px;overflow-y:auto;overscroll-behavior:contain}
+  .kiosk-section[data-section=calendar] .kiosk-section-head h1{margin-bottom:10px;padding-bottom:8px;font-size:30px}
+  .kiosk-section[data-section=calendar] .kiosk-agenda{gap:20px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  body.brain-live .kiosk-section[data-section=calendar] .kiosk-agenda-feature{min-height:0;height:220px;align-self:start;padding:14px 18px;justify-content:flex-start}
+  body.brain-live .kiosk-section[data-section=calendar] .kiosk-agenda-feature h2{font-size:clamp(23px,3.1vw,28px);line-height:1.08}
+  body.brain-live .kiosk-section[data-section=calendar] .kiosk-agenda-feature .kiosk-lede{font-size:17px;margin:6px 0}
+  body.brain-live .kiosk-section[data-section=calendar] .kiosk-agenda-feature .kiosk-meta{font-size:14px;margin:4px 0}
+  body.brain-live .kiosk-section[data-section=calendar] .kiosk-agenda-row{grid-template-columns:minmax(92px,.45fr) minmax(0,1fr);padding:7px 0;gap:2px 8px}
+  body.brain-live .kiosk-section[data-section=calendar] .kiosk-agenda-row strong{font-size:17px}
+  .kiosk-section[data-section=calendar] .kiosk-agenda > .kiosk-agenda-groups{max-height:220px;overflow-y:auto;overscroll-behavior:contain}
+  .kiosk-section[data-section=astronomy] .kiosk-section-head h1{font-size:30px;margin-bottom:8px;padding-bottom:8px}
+  .kiosk-section[data-section=astronomy] .sky-destination{grid-template-rows:minmax(0,1fr) 96px;gap:8px;padding:12px 16px}
+  .kiosk-section[data-section=astronomy] .sky-destination-main{align-self:center}
+  .kiosk-section[data-section=astronomy] .sky-destination-main h2{font-size:clamp(30px,4vw,36px);line-height:1.02;margin:0 0 4px}
+  .kiosk-section[data-section=astronomy] .sky-destination-main .kiosk-lede{font-size:14px;margin:0}
+  .kiosk-section[data-section=astronomy] .sky-moon-card{height:96px;min-height:0;padding:8px 12px;gap:10px}
+  .kiosk-section[data-section=astronomy] .sky-moon-glyph{width:58px}
+  .kiosk-section[data-section=astronomy] .sky-moon-copy h3{font-size:18px}
+  .kiosk-section[data-section=astronomy] .sky-vista,.kiosk-section[data-section=astronomy] .sky-vista svg{min-height:0;height:100%}
+  .kiosk-section[data-section=astronomy] .sky-aircraft-panel{min-height:0;height:96px}
+}
+@media(max-width:700px){body.brain-live .kiosk-section[data-section=calendar] .kiosk-agenda{grid-template-columns:minmax(0,1fr)}body.brain-live .kiosk-section[data-section=calendar] .kiosk-agenda-feature h2{font-size:clamp(30px,6vw,42px)}body.brain-live .kiosk-section[data-section=calendar] .kiosk-agenda-row{grid-template-columns:minmax(105px,.35fr) minmax(0,1fr)}}
+@media(max-width:480px){body.brain-live .kiosk-section[data-section=calendar] .kiosk-agenda-feature{padding:24px}body.brain-live .kiosk-section[data-section=calendar] .kiosk-agenda-feature h2{font-size:clamp(28px,8vw,36px)}body.brain-live .kiosk-section[data-section=calendar] .kiosk-agenda-row{grid-template-columns:minmax(0,1fr)}body.brain-live .kiosk-section[data-section=calendar] .kiosk-agenda-row :is(time,strong,small,.kiosk-birthday-rows){grid-column:1;grid-row:auto}}
+/* Sky uses the available stage height. Only the optional aircraft list
+   scrolls when opened; its summary and the moon remain in view. */
+@media(min-width:701px) and (min-aspect-ratio:4/3) and (max-height:1399px){
+ .kiosk-section[data-section=astronomy]{overflow:hidden}
+ .kiosk-section[data-section=astronomy] .sky-aircraft-list.is-expanded{max-height:min(150px,22vh);overflow-y:auto}
+}
+/* Calendar content must remain reachable on shallow wall displays. The full
+   agenda keeps its header and actions fixed while its event list scrolls. */
+.kiosk-section.calendar-detail-surface{display:flex;flex-direction:column;box-sizing:border-box}
+.kiosk-section.calendar-detail-surface>.kiosk-section-head{flex:0 0 auto}
+.kiosk-section.calendar-detail-surface>.kiosk-calendar-detail{flex:1 1 auto;height:auto}
+/* Give the Calendar summary's tall feature card useful existing context. */
+.kiosk-section[data-section=calendar] .kiosk-agenda-feature-next{display:none}
+@media(min-width:1000px) and (min-height:850px){
+ body.brain-live .kiosk-section[data-section=calendar]:not(.calendar-detail-surface) .kiosk-agenda-feature h2{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+ body.brain-live .kiosk-section[data-section=calendar]:not(.calendar-detail-surface) .kiosk-agenda-row strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+ .kiosk-section[data-section=calendar] .kiosk-agenda-feature-next{display:block;width:100%;margin-top:clamp(22px,4vh,55px);padding-top:clamp(16px,2vh,30px);border-top:1px solid var(--kiosk-line);box-sizing:border-box}
+ .kiosk-section[data-section=calendar] .kiosk-agenda-feature-next p{margin:0 0 12px;color:var(--kiosk-accent);font-size:clamp(11px,.9vw,15px);font-weight:800;letter-spacing:.14em}
+ .kiosk-section[data-section=calendar] .kiosk-agenda-feature-next ul{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+ .kiosk-section[data-section=calendar] .kiosk-agenda-feature-next li{color:var(--kiosk-muted);font-size:clamp(14px,1.1vw,20px);line-height:1.25}
+}
+@media(min-width:1000px) and (min-height:850px) and (max-height:1100px){
+ body.brain-live .kiosk-section[data-section=calendar]:not(.calendar-detail-surface) .kiosk-agenda-row{padding:7px 0}
+ body.brain-live .kiosk-section[data-section=calendar]:not(.calendar-detail-surface) .kiosk-agenda-groups section{margin-bottom:14px}
+}
+body.brain-live:not(.kiosk-xbox-now-playing) .kiosk-section.now-playing-surface{--kiosk-bg:#100b22;--kiosk-panel:#1b1233;--kiosk-accent:#ff4fc8;--kiosk-muted:#c3a9d4;color:#fff0fb;background-color:#100b22;background-image:radial-gradient(circle,transparent 0 49%,#ff4fc820 49.2% 49.5%,transparent 49.8% 62.5%,#9b42e220 62.7% 63%,transparent 63.3%) right 8% top 17%/min(38vw,520px) min(38vw,520px) no-repeat,radial-gradient(circle at 74% 42%,#692354 0 1px,transparent 2px) 0 0/34px 34px,radial-gradient(ellipse at 78% 46%,#a52cff33 0,transparent 42%),linear-gradient(135deg,#100b22,#1b1035 72%)}
+body.brain-live:not(.kiosk-xbox-now-playing) .kiosk-section.now-playing-surface :is(.kiosk-now-playing-head>p:first-child,.kiosk-weather-separator){color:#ff4fc8!important}
+body.brain-live:not(.kiosk-xbox-now-playing) .kiosk-section.now-playing-surface :is(.kiosk-now-playing-head h1,.kiosk-weather-context){color:#fff0fb}
+
+/* Street playback reserves the full clock/weather height before genres.
+   Weather can wrap as its condition and detail change; a fixed genre top
+   otherwise lets those lines paint across the genre row. */
+@media (min-width:481px){
+ body.brain-live:is(.kiosk-now-playing,.kiosk-playback-active)[data-template=street] .stage{
+  --street-lane-width:48vw;
+  display:grid!important;
+  /* A fixed header track cannot grow to the spanning 48vw media lane's
+     max-content width. 30vw fits localized 12-hour time and leaves weather
+     clear of the right-side sign at the wired landscape sizes. */
+  grid-template-columns:minmax(0,30vw) minmax(0,28vw) minmax(0,1fr)!important;
+  grid-template-rows:auto auto auto auto minmax(0,1fr);
+  grid-template-areas:"clock weather ." "category category ." "identity identity ." "meta meta ." "plot plot .";
+  align-content:stretch;
+  gap:clamp(8px,1.4vh,16px) 0;
+  box-sizing:border-box;
+  overflow:hidden;
+  padding:2vh 0 calc(var(--kiosk-lower-safe-area) + 20px) 5.5vw!important;
+ }
+ body.brain-live:is(.kiosk-now-playing,.kiosk-playback-active)[data-template=street] .stage > :is(.b-clock,.b-weather,.b-category){
+  position:relative!important;inset:auto!important;min-width:0;max-width:100%;
+ }
+ body.brain-live:is(.kiosk-now-playing,.kiosk-playback-active)[data-template=street] .b-clock{grid-area:clock;align-self:start}
+ body.brain-live:is(.kiosk-now-playing,.kiosk-playback-active)[data-template=street] .b-clock .clock{white-space:nowrap}
+ body.brain-live:is(.kiosk-now-playing,.kiosk-playback-active)[data-template=street] .b-weather{grid-area:weather;align-self:start;width:100%}
+ body.brain-live:is(.kiosk-now-playing,.kiosk-playback-active)[data-template=street] .b-category{grid-area:category;width:var(--street-lane-width)}
+ body.brain-live:is(.kiosk-now-playing,.kiosk-playback-active)[data-template=street] .stage > :is(.b-identity,.b-meta,.b-plot){
+  position:relative!important;inset:auto!important;transform:none!important;
+  min-width:0;width:var(--street-lane-width);max-width:none;max-height:none;box-sizing:border-box;
+ }
+ body.brain-live:is(.kiosk-now-playing,.kiosk-playback-active)[data-template=street] .b-identity{
+  grid-area:identity;max-height:min(26vh,190px)!important;overflow:auto;row-gap:.6vh;
+  --logo-box-height:18vh;--logo-box-width:40vw;
+ }
+ body.brain-live:is(.kiosk-now-playing,.kiosk-playback-active)[data-template=street] .title{
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;
+  max-height:none;overflow:hidden;text-overflow:ellipsis;
+  font-size:clamp(32px,3.8vw,54px);line-height:1.04;
+ }
+ body.brain-live:is(.kiosk-now-playing,.kiosk-playback-active)[data-template=street] .subtitle{
+  font-size:clamp(16px,1.8vw,26px);line-height:1.2;
+ }
+ body.brain-live:is(.kiosk-now-playing,.kiosk-playback-active)[data-template=street] .b-meta{
+  grid-area:meta;max-height:16vh!important;overflow:auto;
+ }
+ body.brain-live:is(.kiosk-now-playing,.kiosk-playback-active)[data-template=street] .b-plot{
+  grid-area:plot;min-height:0;height:auto!important;overflow-y:auto;overscroll-behavior:contain;
+  scrollbar-width:thin;scrollbar-color:#ff4fc8aa #21152b88;
+ }
+ body.brain-live:is(.kiosk-now-playing,.kiosk-playback-active)[data-template=street] .b-plot:focus-visible{
+  outline:3px solid #ffcf79;outline-offset:3px;
+ }
+ body.brain-live:is(.kiosk-now-playing,.kiosk-playback-active)[data-template=street] .plot{
+  font-size:clamp(17px,1.65vw,22px);line-height:1.35;
+ }
+ body.brain-live:is(.kiosk-now-playing,.kiosk-playback-active)[data-template=street] .plot-label{
+  display:block;margin-bottom:8px;color:#ff9bda;font-size:clamp(11px,.9vw,14px);
+  font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+ }
+ body.brain-live:is(.kiosk-now-playing,.kiosk-playback-active)[data-template=street] .plot-label[hidden]{display:none}
+ body.brain-live:is(.kiosk-now-playing,.kiosk-playback-active)[data-template=street] .playback-facts{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px;
+  margin-bottom:clamp(18px,3vh,34px);padding-bottom:clamp(14px,2vh,24px);
+  border-bottom:1px solid #ffb8e366;
+ }
+ body.brain-live:is(.kiosk-now-playing,.kiosk-playback-active)[data-template=street] .playback-fact{
+  min-width:0;display:grid;gap:4px;
+ }
+ body.brain-live:is(.kiosk-now-playing,.kiosk-playback-active)[data-template=street] .playback-fact span{
+  color:#ff9bda;font-size:clamp(11px,.9vw,14px);font-weight:700;letter-spacing:.12em;
+ }
+ body.brain-live:is(.kiosk-now-playing,.kiosk-playback-active)[data-template=street] .playback-fact strong{
+  color:#fff3fc;font-size:clamp(15px,1.25vw,19px);font-weight:600;line-height:1.25;
+  overflow-wrap:anywhere;
+ }
+ body.brain-live:is(.kiosk-now-playing,.kiosk-playback-active)[data-template=street] .plot:empty{display:none}
+ body.brain-live:is(.kiosk-now-playing,.kiosk-playback-active)[data-template=street] .playback-facts[hidden]{display:none}
+ body.brain-live:is(.kiosk-now-playing,.kiosk-playback-active)[data-template=street] .b-streetframe{
+  display:block!important;left:auto!important;right:6vw;top:14vh;
+  width:min(31vw,41vh);height:auto;aspect-ratio:392/552;z-index:1;
+ }
+ body.brain-live:is(.kiosk-now-playing,.kiosk-playback-active)[data-template=street] .b-nowplaying{
+  display:block!important;left:auto!important;right:5vw;top:5vh;
+  width:min(33vw,44vh);height:auto;aspect-ratio:396/60;z-index:2;
+ }
+ body.brain-live:is(.kiosk-now-playing,.kiosk-playback-active)[data-template=street] .b-poster{
+  left:auto!important;right:calc(6vw + min(31vw,41vh) * .09);
+  top:calc(14vh + min(31vw,41vh) * .09);
+  width:calc(min(31vw,41vh) * .82);height:auto;max-height:none;
+  aspect-ratio:2/3;align-self:auto;justify-self:auto;z-index:2;
+ }
+ body.brain-live:is(.kiosk-now-playing,.kiosk-playback-active)[data-template=street] .poster{
+  width:100%;height:100%;object-fit:cover;
+ }
+ body.brain-live:is(.kiosk-now-playing,.kiosk-playback-active)[data-template=street] .b-device{display:none!important}
+ body.brain-live:is(.kiosk-now-playing,.kiosk-playback-active)[data-template=street] .b-progress{
+  position:fixed!important;inset:auto auto calc(var(--kiosk-lower-safe-area) + 8px) 5.5vw!important;
+  width:var(--street-lane-width)!important;z-index:9001;
+ }
+ /* The media contract hides .b-poster when artwork is absent. The Street
+    frame must follow that state instead of displaying an empty black box. */
+ body.brain-live:is(.kiosk-now-playing,.kiosk-playback-active)[data-template=street] .stage:has(> .b-poster[hidden]){
+  --street-lane-width:min(76vw,980px);
+ }
+ body.brain-live:is(.kiosk-now-playing,.kiosk-playback-active)[data-template=street] .stage > .b-poster[hidden],
+ body.brain-live:is(.kiosk-now-playing,.kiosk-playback-active)[data-template=street] .stage:has(> .b-poster[hidden]) > .b-streetframe{display:none!important}
+}
+@media(max-width:700px){
+ body.brain-live:is(.kiosk-now-playing,.kiosk-playback-active)[data-template=street] .playback-facts{grid-template-columns:1fr;gap:8px}
+}
+body.brain-live:not(.kiosk-xbox-now-playing) .kiosk-section.now-playing-surface .kiosk-home-action{background:#291542!important;color:#ff8cdd!important;border-color:#ff4fc8!important}
+body.brain-live:not(.kiosk-xbox-now-playing) .kiosk-section.now-playing-surface .kiosk-retry{background:#1b1233!important;color:#ff8cdd!important;border-color:#53316e!important}
+@media(max-aspect-ratio:1/1){body.brain-live .brain-toast.show{left:3vw;right:auto;width:calc(100vw - 6vw);max-width:none}}
+/* Give destination content a readable inset and a clear card hierarchy. */
+@media(min-width:1000px) and (min-height:700px){
+ body.brain-live .kiosk-section:not(.now-playing-surface):not(.weather-surface){padding:clamp(42px,4vw,68px)}
+ body.brain-live .kiosk-section:not(.now-playing-surface) .kiosk-sports-layout,
+ body.brain-live .kiosk-section:not(.now-playing-surface) .kiosk-editorial,
+ body.brain-live .kiosk-section:not(.now-playing-surface) .kiosk-agenda{max-width:1380px;gap:clamp(36px,4vw,64px)}
+ body.brain-live .kiosk-section:not(.now-playing-surface) .kiosk-broadcast-layout{max-width:1240px}
+ body.brain-live .kiosk-broadcast-layout .kiosk-sport-side strong{font-size:clamp(25px,3vw,52px)}
+ body.brain-live .kiosk-section:not(.now-playing-surface) .kiosk-editorial-feature{padding:clamp(36px,4vw,60px);border:1px solid #ffffff20;border-radius:10px;box-shadow:0 18px 54px #0003}
+ body.brain-live .kiosk-section:not(.now-playing-surface) .kiosk-support{box-sizing:border-box;align-self:stretch;min-width:0;padding:clamp(26px,2.5vw,38px);border:1px solid #ffffff18;border-top:3px solid var(--kiosk-accent);border-radius:10px;background:#ffffff08}
+ body.brain-live .kiosk-section:not(.now-playing-surface) .kiosk-support .kiosk-queue-row:first-of-type{padding-top:18px}
+ body.brain-live .kiosk-section:not(.now-playing-surface) .kiosk-sports-layout:not(.kiosk-broadcast-layout) .kiosk-sport-feature{box-sizing:border-box;padding:clamp(30px,3vw,46px);border:1px solid #ffffff1b;border-radius:10px;background:#ffffff07}
+ body.brain-live .kiosk-section:not(.now-playing-surface) .kiosk-broadcast-layout .kiosk-sport-feature{box-sizing:border-box;padding:clamp(24px,2.3vw,36px);border:1px solid var(--kiosk-line);border-top:3px solid var(--kiosk-accent);border-radius:10px;background:linear-gradient(145deg,var(--kiosk-panel-strong),var(--kiosk-panel))}
+ body.brain-live .kiosk-section:not(.now-playing-surface) .kiosk-state{box-sizing:border-box;padding:clamp(28px,3vw,44px);border:1px solid #ffffff1c;border-left:4px solid var(--kiosk-accent);border-radius:10px;background:#ffffff09}
+}
+
+/* Large landscape kiosks have enough room for the Sky panorama and NHL
+   matchup to breathe. Keep the Sky card within the fixed destination stage. */
+@media (min-width:1800px) and (min-height:1100px) and (min-aspect-ratio:4/3){
+ body.brain-live .kiosk-section[data-section=astronomy]{display:flex;flex-direction:column;overflow:hidden}
+ body.brain-live .kiosk-section[data-section=astronomy] .kiosk-section-head{flex:0 0 auto}
+ body.brain-live .kiosk-section[data-section=astronomy] .sky-destination{
+  box-sizing:border-box;flex:1 1 auto;align-self:center;width:min(100%,2200px);max-width:2200px;
+  min-height:0;max-height:1250px;grid-template-rows:minmax(0,1fr) minmax(124px,auto) auto
+ }
+ body.brain-live .kiosk-section[data-section=astronomy] :is(.sky-vista,.sky-vista svg){height:100%;min-height:0}
+ body.brain-live .kiosk-section[data-section=astronomy] :is(.sky-moon-card,.sky-aircraft-panel){height:100%;min-height:0;box-sizing:border-box}
+ body.brain-live .kiosk-section[data-section=nhl]{display:flex;flex-direction:column}
+ body.brain-live .kiosk-section[data-section=nhl] .kiosk-section-head{flex:0 0 auto}
+ body.brain-live .kiosk-section[data-section=nhl] .kiosk-broadcast-layout{
+  box-sizing:border-box;display:flex;flex:1 1 auto;flex-direction:column;justify-content:center;
+  width:min(100%,2000px);max-width:2000px;min-height:0
+ }
+ body.brain-live .kiosk-section[data-section=nhl] .kiosk-broadcast-layout .kiosk-sport-feature{
+  flex:1 1 auto;justify-content:space-between
+ }
+ body.brain-live .kiosk-section[data-section=nhl] .kiosk-broadcast-layout .kiosk-team-logo,
+ body.brain-live .kiosk-section[data-section=nhl] .kiosk-broadcast-layout .kiosk-team-mark{width:clamp(160px,11vw,340px);height:clamp(160px,11vw,340px)}
+ body.brain-live .kiosk-section[data-section=nhl] .kiosk-broadcast-layout .kiosk-sport-side strong{font-size:clamp(52px,2.2vw,64px)}
+ body.brain-live .kiosk-section[data-section=nhl] .kiosk-broadcast-layout .kiosk-sport-eyebrow{font-size:clamp(17px,.8vw,22px)}
+ body.brain-live .kiosk-section[data-section=nhl] .kiosk-broadcast-layout .kiosk-sport-context{font-size:clamp(18px,.85vw,24px)}
+}
+
+/* Keep the editorial card and its complete queue above the house feed. On
+   shorter landscape stages, the queue itself scrolls if it has extra items. */
+@media (min-width:1000px) and (min-height:700px) and (max-height:1100px){
+ body.brain-live .kiosk-section:is([data-section=movies],[data-section=tv],[data-section=gaming]){display:flex;flex-direction:column;overflow:hidden}
+ body.brain-live .kiosk-section:is([data-section=movies],[data-section=tv],[data-section=gaming]) .kiosk-section-head{flex:0 0 auto}
+ body.brain-live .kiosk-section:is([data-section=movies],[data-section=tv],[data-section=gaming]) .kiosk-editorial{flex:1 1 auto;min-height:0;grid-template-rows:minmax(0,1fr)}
+ body.brain-live .kiosk-section:is([data-section=movies],[data-section=tv],[data-section=gaming]) .kiosk-editorial-feature{box-sizing:border-box;height:100%;min-height:0}
+ body.brain-live .kiosk-section:is([data-section=movies],[data-section=tv],[data-section=gaming]) .kiosk-support{min-height:0;max-height:100%;overflow-y:auto;overscroll-behavior:contain;padding:26px clamp(24px,2.5vw,38px)}
+ body.brain-live .kiosk-section:is([data-section=movies],[data-section=tv],[data-section=gaming]) .kiosk-queue-row{padding:10px 0}
+ body.brain-live .kiosk-section:is([data-section=movies],[data-section=tv],[data-section=gaming]) .kiosk-support .kiosk-queue-row:first-of-type{padding-top:10px}
+}
+
+/* On a large wall display, use the actual viewport for editorial imagery and
+   spread the existing queue through its card instead of leaving half a screen blank. */
+@media (min-width:1800px) and (min-height:1101px) and (min-aspect-ratio:4/3){
+ body.brain-live .kiosk-section:is([data-section=movies],[data-section=tv],[data-section=gaming]){display:flex;flex-direction:column;overflow:hidden}
+ body.brain-live .kiosk-section:is([data-section=movies],[data-section=tv],[data-section=gaming]) .kiosk-section-head{flex:0 0 auto}
+ body.brain-live .kiosk-section:is([data-section=movies],[data-section=tv],[data-section=gaming]) .kiosk-editorial{
+  box-sizing:border-box;flex:1 1 auto;align-self:center;width:min(100%,2200px);max-width:2200px;
+  max-height:1250px;min-height:0;grid-template-rows:minmax(0,1fr)
+ }
+ body.brain-live .kiosk-section:is([data-section=movies],[data-section=tv],[data-section=gaming]) .kiosk-editorial-feature{box-sizing:border-box;height:100%;min-height:0}
+ body.brain-live .kiosk-section:is([data-section=movies],[data-section=tv],[data-section=gaming]) .kiosk-support{display:flex;flex-direction:column;justify-content:space-between;min-height:0;max-height:100%;overflow-y:auto}
+}
+
+/* The UFC event switcher must remain above the feed on a landscape kiosk. */
+@media (min-width:1000px) and (min-height:700px) and (max-height:1100px){
+ body.brain-live .kiosk-section[data-section=ufc] .kiosk-broadcast-layout{transform:none;min-height:0}
+ body.brain-live .kiosk-section[data-section=ufc] .kiosk-broadcast-layout h2{font-size:clamp(38px,2.9vw,48px);margin-top:14px}
+ body.brain-live .kiosk-section[data-section=ufc] .kiosk-broadcast-matchup{margin:16px 0}
+ body.brain-live .kiosk-section[data-section=ufc] .kiosk-broadcast-layout .kiosk-team-logo,
+ body.brain-live .kiosk-section[data-section=ufc] .kiosk-broadcast-layout .kiosk-team-mark{width:clamp(120px,10vw,160px);height:clamp(120px,15vh,160px)}
+ body.brain-live .kiosk-section[data-section=ufc] .kiosk-sport-eyebrow{padding-bottom:10px}
+ body.brain-live .kiosk-section[data-section=ufc] .kiosk-sport-context{padding-top:10px}
+ body.brain-live .kiosk-section[data-section=ufc] .kiosk-sports-disclosure{margin-top:10px}
+}
+@media (min-width:1000px) and (min-height:700px) and (max-height:850px){
+ body.brain-live .kiosk-section:not(.now-playing-surface) .kiosk-broadcast-layout .kiosk-sport-feature{padding:16px 28px}
+ body.brain-live .kiosk-broadcast-layout .kiosk-sport-eyebrow{padding-bottom:12px}
+ body.brain-live .kiosk-broadcast-layout .kiosk-sport-context{padding-top:14px}
+ body.brain-live .kiosk-section[data-section=ufc]{padding-bottom:36px!important}
+}
+
+@media(max-width:700px){body.browser-controls .kiosk-rail{gap:4px}}
+
+/* Desktop portrait-ish windows have less vertical room than the large-screen
+   typography assumes. Tighten the UFC stage before it reaches the rail while
+   preserving the normal 16:9 presentation. */
+@media(min-width:901px) and (max-height:850px){
+  body.brain-live .kiosk-section[data-section=ufc] .kiosk-broadcast-layout h2{margin-top:8px!important}
+  body.brain-live .kiosk-section[data-section=ufc] .kiosk-broadcast-matchup{margin-top:10px!important;margin-bottom:14px!important}
+}
+@media(min-width:1000px) and (min-height:851px) and (max-height:1000px){
+  body.brain-live .kiosk-section[data-section=ufc] .kiosk-broadcast-layout h2{margin-top:8px!important}
+  body.brain-live .kiosk-section[data-section=ufc] .kiosk-broadcast-matchup{margin-top:10px!important;margin-bottom:12px!important}
+  body.brain-live .kiosk-section[data-section=ufc] .kiosk-broadcast-layout .kiosk-team-logo,
+  body.brain-live .kiosk-section[data-section=ufc] .kiosk-broadcast-layout .kiosk-team-mark{width:100px!important;height:100px!important}
+  body.brain-live .kiosk-section[data-section=ufc] .kiosk-sport-context{padding-top:8px}
+  body.brain-live .kiosk-section[data-section=ufc] .kiosk-sports-disclosure{margin-top:8px}
+}

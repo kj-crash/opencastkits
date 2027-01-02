@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head><link rel="icon" href="/brand/favicon-dark.ico" type="image/x-icon">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="preload" href="/assets/fonts/JTUSjIg69CK48gW7PXooxW4.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="/assets/fonts/TK3_WkUHHAIjg75cFRf3bXL8LICs18NvgUE.ttf" as="font" type="font/ttf" crossorigin>
+  <title>OpenCastKits — Settings</title>
+  <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">🎬</text></svg>'>
+  <link rel="stylesheet" href="/assets/fonts/google-fonts.css?v=2.15.47">
+  <link rel="stylesheet" href="/control-shell.css?v=2.15.47">
+  <link rel="stylesheet" href="/settings-control.css?v=2.15.47">
+  <link rel="stylesheet" href="/control-touch-contract.css?v=2.15.47">
+  <style>.mode-state{display:inline-block;margin-top:7px;color:var(--amber);font-size:12px;font-weight:750}.product-rows{display:grid;gap:0}.product-row{display:flex;justify-content:space-between;gap:18px;padding:11px 4px;border-top:1px solid var(--line)}.release-copy{max-height:320px;overflow:auto;white-space:pre-wrap;color:var(--mut);font:13px/1.5 ui-monospace,monospace}@media(max-width:520px){html,body{overflow-x:hidden}.shell>*{min-width:0}.setting-row label{min-width:0}.savebar button{min-width:0;font-size:13px}.savebar:has(button:disabled){padding-block:8px}.savebar:has(button:disabled) button:disabled{display:none}.product-row{display:block}.product-row>*:last-child{display:block;margin-top:4px}}</style>
+  <style>.health-item{display:grid;gap:4px;align-content:start;min-width:0}.health-provider{font-size:15px}.health-status{font-weight:750}.health-status.stale{color:var(--amber)}.health-explanation{line-height:1.35}.health-recency{font-size:11px!important;color:var(--muted);line-height:1.35}.health-item>span:not(.health-status):not(.health-explanation):not(.health-recency){font-size:12px;color:var(--muted)}@media(max-width:520px){.health-item{padding:13px 14px}}</style>
+  <link rel="stylesheet" href="/control-shell-narrow.css?v=2.15.47">
+  <script defer src="/numeric-controls.js?v=2.15.47"></script>
+  <script defer src="/control-shell.js?v=2.15.47"></script>
+  <script defer src="/settings-control.js?v=2.15.47"></script>
+</head>
+<body class="admin-touch-contract mq-controls">
+<main class="shell">
+  <p id="admin-numeric-help" class="visually-hidden">Numeric settings use the displayed unit and are bounded by the shown control range. Use arrow keys for precise changes.</p>
+  <header class="mq-page-head">
+    <p class="mq-eyebrow">Control room</p>
+    <h1>Settings</h1>
+    <p>Choose what appears on each display, manage sources and alerts, and check connections.</p>
+  </header>
+
+  <div id="load-state" class="load-state" role="status" aria-live="polite">Loading your settings…</div>
+  <div id="app" hidden>
+    <nav class="tabs" role="tablist" aria-label="Settings areas">
+      <button role="tab" id="tab-displays" aria-controls="panel-displays" aria-selected="true" data-tab="displays">Displays <span class="dirty-dot" hidden>Edited</span></button>
+      <button role="tab" id="tab-content" aria-controls="panel-content" aria-selected="false" data-tab="content" tabindex="-1">Sources <span class="dirty-dot" hidden>Edited</span></button>
+      <button role="tab" id="tab-alerts" aria-controls="panel-alerts" aria-selected="false" data-tab="alerts" tabindex="-1">Alerts <span class="dirty-dot" hidden>Edited</span></button>
+      <button role="tab" id="tab-advanced" aria-controls="panel-advanced" aria-selected="false" data-tab="advanced" tabindex="-1">System <span class="dirty-dot" hidden>Edited</span></button>
+    </nav>
+
+    <div class="mobile-actionbar" id="mobile-actionbar" aria-label="Current settings actions">
+      <span class="mobile-actionbar-status" id="mobile-actionbar-status" role="status" aria-live="polite"></span>
+      <button type="button" class="secondary" id="mobile-discard">Discard</button>
+      <button type="button" class="primary" id="mobile-save">Save</button>
+    </div>
+
+    <section class="tabpanel" id="panel-displays" role="tabpanel" aria-labelledby="tab-displays">
+      <header class="section-head">
+        <div><p class="eyebrow">Displays</p><h2>Choose what each screen shows</h2><p>Cast and browser screens keep separate appearance drafts.</p></div>
+      </header>
+
+      <section class="panel">
+        <div class="panel-title"><div><h3>Cast display modes</h3><p>These switches choose the experience on each physical Cast display.</p></div><span class="scope">Configured displays</span></div>
+        <div class="setting-row">
+          <label for="cast-kiosk"><strong>Main Cast display</strong><small>Use the browser Live/Kiosk experience, including its screens and rotation.</small><span class="mode-state" id="cast-mode-state"></span></label>
+          <input class="switch" id="cast-kiosk" type="checkbox" data-cast-key="castKioskActivity" role="switch">
+        </div>
+        <div class="setting-row">
+          <label for="secondary-kiosk"><strong>Secondary display</strong><small>Use the Live/Kiosk experience on the configured secondary Cast display.</small><span class="mode-state" id="secondary-mode-state"></span></label>
+          <input class="switch" id="secondary-kiosk" type="checkbox" data-cast-key="secondaryKioskActivity" role="switch">
+        </div>
+        <div class="field secondary-idle"><label for="secondary-mode">Secondary display when idle</label><select id="secondary-mode" data-config-path="display.secondary_screen_mode"><option value="off">Off</option><option value="weather">Weather while occupied</option><option value="mirror">Mirror active Cast context</option></select><small>Choose what the configured secondary display shows when no media is playing.</small></div>
+      </section>
+
+      <div class="profile-picker" role="group" aria-label="Appearance profile">
+        <button type="button" data-profile="cast" aria-pressed="true"><b>Cast design</b><span>Media cards on Cast displays</span></button>
+        <button type="button" data-profile="live" aria-pressed="false"><b>Browser Live / Kiosk</b><span>Dashboard and kiosk screens</span></button>
+      </div>
+
+      <section class="panel" aria-labelledby="appearance-heading">
+        <div class="panel-title"><div><h3 id="appearance-heading">Appearance</h3><p id="profile-help"></p></div><span class="scope" id="profile-scope"></span></div>
+        <div class="field-grid">
+          <div class="field cast-only"><label for="template">Card layout</label><select id="template" data-profile-key="template"><option value="spotlight">Spotlight</option><option value="split">Split</option><option value="hero">Hero</option><option value="lowerthird">Lower third</option><option value="bigclock">Big clock</option><option value="street">Street</option><option value="fanart">Fanart</option></select></div>
+          <div class="field cast-only"><label for="theme">Cast card theme</label><select id="theme" data-profile-key="theme"><option value="synthwave">Synthwave violet</option><option value="ice">Ice</option><option value="crimson">Crimson</option><option value="emerald">Emerald</option><option value="campaign">Campaign</option><option value="concrete">Concrete</option><option value="trophy">Trophy</option><option value="bsides">B-sides</option></select><small>Applies to Cast cards. Live / Kiosk has its own theme in the Live layout workspace.</small></div>
+          <p class="profile-note live-only" hidden>Choose the Live / Kiosk theme and arrange its screens in the Live / Kiosk layout workspace.</p><p class="profile-note" role="note"><strong>For the best editing experience, use a mouse on a desktop computer.</strong> Touch screens work too, but a larger workspace makes precise positioning and sizing easier.</p>
+          <div class="field"><label for="clock-format">Clock</label><select id="clock-format" data-profile-key="clockFormat"><option value="12h">12 hour</option><option value="24h">24 hour</option></select></div>
+          <label class="check-field"><input id="clock-seconds" type="checkbox" data-profile-key="clockSeconds"> Show seconds</label>
+        </div>
+        <details class="cast-only"><summary>Cast preview size</summary><div class="field-grid inset"><div class="field"><label for="display-width">Width</label><input id="display-width" type="number" min="320" max="3840" step="1" required aria-describedby="display-width-help" data-profile-key="displayWidth"><small id="display-width-help">Pixels; enter a whole number from 320 to 3840.</small></div><div class="field"><label for="display-height">Height</label><input id="display-height" type="number" min="240" max="2160" step="1" required aria-describedby="display-height-help" data-profile-key="displayHeight"><small id="display-height-help">Pixels; enter a whole number from 240 to 2160.</small></div></div></details>
+        <div class="related-links"><a href="/settings/layout?profile=cast">Open Cast layout workspace</a><a href="/settings/layout?profile=live">Open Live / Kiosk layout workspace</a><span>Set weather visibility, positions, backdrops, and per-item styling in Layout.</span></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-title"><div><h3>When Live / Kiosk is idle</h3><p>Useful content shown between events and takeovers.</p></div><span class="scope">Browser Live / Kiosk</span></div>
+        <div class="field-grid">
+          <div class="field"><label for="kiosk-presentation">Kiosk presentation</label><select id="kiosk-presentation" data-config-path="display.kiosk_presentation"><option value="context">Relevant screens</option><option value="clock_media">Clock and active media</option></select><small>Clock and active media keeps the household clock on screen until playback or a critical alert needs it. Other screens remain in the navigation menu.</small></div>
+          <div class="field"><label for="fallback-screen">Default view</label><select id="fallback-screen" data-config-path="fallback.screen"><option value="clock_weather">Clock &amp; weather</option><option value="ambient">Ambient information</option><option value="plex">Plex</option><option value="blank">Blank</option></select></div>
+          <label class="check-field"><input type="checkbox" data-config-path="fallback.rotate_relevant"> Rotate relevant screens</label>
+          <label class="check-field"><input type="checkbox" data-config-path="fallback.show_clock"> Show clock</label>
+          <label class="check-field"><input type="checkbox" data-config-path="fallback.show_weather"> Show weather</label>
+        </div>
+        <details><summary>Idle timing</summary><div class="field-grid inset"><div class="field"><label for="fallback-rotation">Rotate every</label><div class="suffix"><input id="fallback-rotation" type="number" min="5" max="3600" step="1" required aria-describedby="fallback-rotation-help" data-config-path="fallback.rotation_seconds"><span aria-hidden="true">seconds</span></div><small id="fallback-rotation-help">Seconds; enter a whole number from 5 to 3600.</small></div></div></details>
+      </section>
+      <div class="savebar" data-area="displays"><span class="area-status" role="status" aria-live="polite"></span><button type="button" class="secondary discard">Discard display edits</button><button type="button" class="primary save-area">Save displays</button></div>
+    </section>
+
+    <section class="tabpanel" id="panel-content" role="tabpanel" aria-labelledby="tab-content" hidden>
+      <header class="section-head"><div><p class="eyebrow">Sources</p><h2>Choose what earns screen time</h2><p>Turn sources on here. Open a source for its timing and thresholds.</p></div></header>
+      <section class="panel">
+        <details id="interest-details">
+          <summary>What matters in this household</summary>
+          <p class="intro">These interests help OpenCastKits select relevant sports, shows, releases, artists, and games.</p>
+          <div class="field-grid inset">
+            <div class="field"><label for="interest-sports-teams">Sports interests</label><input id="interest-sports-teams" type="text" data-config-path="interests.sports_teams" data-list="1" placeholder="TOR, Raptors"><small>Optional household tags. Configure each built-in league below for live schedules.</small></div>
+            <div class="field"><label for="interest-shows">Tracked shows</label><input id="interest-shows" type="text" data-config-path="interests.tracked_shows" data-list="1"><small>Comma-separated</small></div>
+            <div class="field"><label for="interest-franchises">Franchises</label><input id="interest-franchises" type="text" data-config-path="interests.franchises" data-list="1"><small>Comma-separated</small></div>
+            <div class="field"><label for="interest-artists">Artists</label><input id="interest-artists" type="text" data-config-path="interests.artists" data-list="1"><small>Comma-separated</small></div>
+            <div class="field"><label for="interest-gaming">Games and platforms</label><input id="interest-gaming" type="text" data-config-path="interests.gaming" data-list="1"><small>Comma-separated</small></div>
+          </div>
+          <p class="intro">Built-in sports sources use ESPN directly and do not require Home Assistant. To add another league or use HA Team Tracker, see the <a href="/docs/sports">sports setup guide</a>.</p>
+        </details>
+      </section>
+      <div id="provider-list" class="provider-list"></div>
+      <div class="savebar" data-area="content"><span class="area-status" role="status" aria-live="polite"></span><button type="button" class="secondary discard">Discard source edits</button><button type="button" class="primary save-area">Save sources</button></div>
+    </section>
+
+    <section class="tabpanel" id="panel-alerts" role="tabpanel" aria-labelledby="tab-alerts" hidden>
+      <header class="section-head"><div><p class="eyebrow">Alerts</p><h2>Household attention</h2><p>Control basic alerts and monitored devices here. For device details and alert behavior, open <a href="/settings/attention">Alert rules</a>.</p></div></header>
+      <section class="panel">
+        <div class="panel-title"><div><h3>Attention alerts</h3><p>Show configured household alerts when they need attention.</p></div><span class="scope">Configured displays</span></div>
+        <div class="setting-row"><label for="attention-enabled"><strong>Alerts enabled</strong><small>Ambient rotation continues when alerts are off.</small></label><input class="switch" id="attention-enabled" type="checkbox" role="switch"></div>
+        <details><summary>Quiet hours</summary><div class="field-grid inset"><div class="field"><label for="quiet-start">Start</label><select id="quiet-start"></select></div><div class="field"><label for="quiet-end">End</label><select id="quiet-end"></select></div></div></details>
+      </section>
+      <section class="panel"><div class="panel-title"><div><h3>Monitored devices</h3><p>Names come from Home Assistant when available. Turning one off removes only OpenCastKits monitoring after you save.</p></div></div><div id="binding-groups"></div><div class="related-links"><a href="/settings/attention#signal-binding-group">Add or edit devices</a><a href="/settings/attention#alert-entities-json">Edit the JSON list</a><span>Device categories, locations, and alert rules live in Alert rules.</span></div></section>
+      <section class="panel" id="device-health"><div class="panel-title"><div><h3>Selected device health</h3><p>Configured monitored bindings and current availability.</p></div><span class="health-badge" id="device-health-badge">Checking…</span></div><div id="device-health-list"></div></section>
+      <div class="savebar" data-area="alerts"><span class="area-status" role="status" aria-live="polite"></span><button type="button" class="secondary discard">Discard alert edits</button><button type="button" class="primary save-area">Save alerts</button></div>
+    </section>
+
+    <section class="tabpanel" id="panel-advanced" role="tabpanel" aria-labelledby="tab-advanced" hidden>
+      <header class="section-head"><div><p class="eyebrow">System</p><h2>Connections and diagnostics</h2><p>Household location, media filters, timing, and source health.</p></div></header>
+      <section class="panel"><div class="panel-title"><div><h3>Home</h3><p>Location and timezone used by schedules, weather, and quiet hours.</p></div><span class="scope">All displays</span></div><div class="field-grid"><div class="field"><label for="timezone">Timezone</label><input id="timezone" type="text" data-config-path="general.timezone" placeholder="America/Toronto"></div><div class="field"><label for="latitude">Latitude</label><input id="latitude" type="number" step="any" min="-90" max="90" aria-describedby="latitude-help" data-config-path="general.latitude"><small id="latitude-help">Degrees; from −90 to 90.</small></div><div class="field"><label for="longitude">Longitude</label><input id="longitude" type="number" step="any" min="-180" max="180" aria-describedby="longitude-help" data-config-path="general.longitude"><small id="longitude-help">Degrees; from −180 to 180.</small></div></div></section>
+      <section class="panel"><div class="panel-title"><div><h3>Media connection and privacy</h3><p>Shared by Cast and Live. Blank secret fields keep their saved values.</p></div><span class="scope">All displays</span></div><div class="field-grid"><div class="field"><label for="media-backend">Media server</label><select id="media-backend" data-cast-key="mediaBackend"><option value="">Container default</option><option value="plex">Plex</option><option value="emby">Emby</option><option value="jellyfin">Jellyfin</option></select></div><div class="field"><label for="media-host">Server address</label><input id="media-host" type="url" autocomplete="off"></div><div class="field"><label for="media-secret">API key / token</label><input id="media-secret" type="password" autocomplete="new-password"><small id="media-secret-help">Blank keeps the saved secret.</small></div><div class="field"><label for="allowed-users">Allowed users</label><input id="allowed-users" type="text" data-cast-key="plexUsers" placeholder="Everyone"></div><div class="field"><label for="allowed-devices">Allowed players</label><input id="allowed-devices" type="text" data-cast-key="plexDevices" placeholder="Any player"></div><div class="field"><label for="blocked-tags">Do not cast</label><input id="blocked-tags" type="text" data-cast-key="blockTags" placeholder="adult, 18+"></div></div></section>
+      <section class="panel"><details open><summary>Display timing and selection</summary><div class="field-grid inset"><div class="field"><label for="minimum-seconds">Minimum screen time</label><div class="suffix"><input id="minimum-seconds" type="number" min="0" max="600" step="1" required aria-describedby="minimum-seconds-help" data-config-path="display.minimum_context_seconds"><span aria-hidden="true">seconds</span></div><small id="minimum-seconds-help">Seconds; enter a whole number from 0 to 600. Sets the minimum time a selected screen stays visible before a routine switch.</small></div><div class="field"><label for="relevance">Source eligibility threshold</label><input id="relevance" type="number" min="0" max="100" step="1" required aria-describedby="relevance-help" data-config-path="context_engine.minimum_relevance"><small id="relevance-help">Points; whole number from 0 to 100. Sources below this weight stay out of normal rotation.</small></div><label class="check-field"><input type="checkbox" data-config-path="context_engine.takeovers_enabled"> Allow explicit Cast takeovers</label></div></details></section>
+      <section class="panel"><div class="panel-title"><div><h3>Diagnostics</h3><p>Read-only status. Refreshing does not change settings.</p></div><button type="button" class="secondary" id="refresh-health">Refresh</button></div><div id="provider-health" class="health-grid"></div><div class="related-links"><a href="/settings/attention">Open alert rules and diagnostics</a><a href="/settings/tests">Test screens</a></div></section>
+      <section class="panel"><div class="panel-title"><div><h3>About OpenCastKits</h3><p>A context-aware household display for media, weather, sports, and the moments that matter at home.</p></div></div><div class="product-rows"><div class="product-row"><strong>Running version</strong><span id="running-version">Checking…</span></div><div class="product-row"><strong>Source</strong><a href="https://github.com/kj-crash/opencastkits" target="_blank" rel="noopener">github.com/kj-crash/opencastkits ↗</a></div><div class="product-row"><strong>Cast design export</strong><span>Copy Cast settings and presets from <a href="/settings/layout?profile=cast&tab=connection">Layout → Media &amp; sharing</a>. Live layouts, alert rules, and system settings are separate.</span></div></div><details id="release-notes-details"><summary>Release notes</summary><pre class="release-copy" id="release-notes">Open to load release notes.</pre></details></section>
+      <div class="savebar" data-area="advanced"><span class="area-status" role="status" aria-live="polite"></span><button type="button" class="secondary discard">Discard system edits</button><button type="button" class="primary save-area">Save system</button></div>
+    </section>
+  </div>
+</main>
+</body>
+</html>

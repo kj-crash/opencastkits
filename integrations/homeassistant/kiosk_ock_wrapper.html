@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenCastKits kiosk</title>
+<style>
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #170f2c; }
+  #ock { position: fixed; inset: 0; display: block; width: 100vw; height: 100dvh; border: 0; }
+  #ha-keepalive { position: absolute; left: 0; top: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; border: 0; }
+  #home { position: fixed; top: 10px; right: 10px; z-index: 10; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; color: #fff; background: #000c; font: 32px Arial, sans-serif; text-decoration: none; }
+  #home:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+</style>
+<iframe id="ock" title="OpenCastKits" src="about:blank"></iframe>
+<iframe id="ha-keepalive" title="Home Assistant connection" aria-hidden="true" src="about:blank"></iframe>
+<a id="home" aria-label="Home controls" title="Home controls">&times;</a>
+<script>
+  const ock = document.getElementById('ock');
+  const config = __OCK_WRAPPER_CONFIG__;
+  const browserQuery = '?BrowserID=' + encodeURIComponent(config.browser_id);
+  const haViews = {home: config.home_path + browserQuery, cameras: config.cameras_path + browserQuery};
+  document.getElementById('ha-keepalive').src = '/browser-mod' + browserQuery;
+  document.getElementById('home').href = haViews.home;
+  const ockUrl = new URL(config.ock_url);
+  window.addEventListener('message', event => {
+    if (event.source !== ock.contentWindow || event.origin !== ockUrl.origin) return;
+    if (event.data?.type !== 'ock:open-ha-view') return;
+    const destination = haViews[event.data.view];
+    if (destination) window.location.assign(destination);
+  });
+  const destination = new URL('/kiosk', ockUrl);
+  destination.searchParams.set('ha_popup', '1');
+  destination.searchParams.set('v', config.cache_version);
+  destination.searchParams.set('open', Date.now());
+  ock.src = destination.href;
+</script>
+</html>

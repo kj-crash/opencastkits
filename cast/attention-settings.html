@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head><link rel="icon" href="/brand/favicon-dark.ico" type="image/x-icon">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="preload" href="/assets/fonts/JTUSjIg69CK48gW7PXooxW4.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="/assets/fonts/TK3_WkUHHAIjg75cFRf3bXL8LICs18NvgUE.ttf" as="font" type="font/ttf" crossorigin>
+  <title>OpenCastKits — Household attention</title>
+  <link rel="stylesheet" href="/assets/fonts/google-fonts.css?v=2.15.47">
+  <link rel="stylesheet" href="/control-shell.css?v=2.15.47">
+  <link rel="stylesheet" href="/settings-admin.css?v=2.15.47">
+<link rel="stylesheet" href="/control-touch-contract.css?v=2.15.47">
+<link rel="stylesheet" href="/control-shell-narrow.css?v=2.15.47">
+<script defer src="/numeric-controls.js?v=2.15.47"></script>
+<script defer src="/control-shell.js?v=2.15.47"></script>
+  <script defer src="/attention-settings.js?v=2.15.47"></script>
+  <style>
+    .attention-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+    .attention-steps li{display:grid;gap:6px;padding:14px;border:1px solid var(--line);border-radius:9px;background:var(--bg)}
+    .attention-steps strong{font-family:'Bebas Neue',sans-serif;color:var(--accent);font-size:19px;font-weight:400;letter-spacing:.05em;text-transform:uppercase}
+    .attention-steps span,.attention-note{color:var(--muted);font-size:13px;line-height:1.5}
+    .attention-note{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+    .field-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+    .field-tools label{margin:0}
+    @media(max-width:780px){.attention-steps{grid-template-columns:1fr 1fr}}
+    @media(max-width:520px){.attention-steps{grid-template-columns:1fr}}
+  </style>
+</head>
+<body class="admin-touch-contract mq-controls">
+  <main class="settings-admin">
+    <header class="page-head mq-page-head">
+      <p class="mq-eyebrow">Household attention</p>
+      <h1>Alert rules</h1>
+      <p>Review active alerts, monitor devices, and set how OpenCastKits responds.</p>
+    </header>
+    <p id="status" class="status" role="status" aria-live="polite">Loading attention…</p>
+
+    <section class="admin-card" aria-labelledby="attention-how-heading">
+      <div class="section-title"><div><h2 id="attention-how-heading">How attention works</h2><p>OpenCastKits turns selected Home Assistant observations into display messages. It does not change the HA device state or run automations.</p></div></div>
+      <ol class="attention-steps">
+        <li><strong>Signals</strong><span>Configured HA entities are read as short-lived observations, such as a door open, a lock state, or a visitor event.</span></li>
+        <li><strong>Rules</strong><span>Rules match those observations, wait for debounce or escalation timers, and assign urgency, wording, and eligible displays.</span></li>
+        <li><strong>Delivery</strong><span>The attention policy decides whether a message may interrupt a screen, remain ambient, or stay suppressed during quiet hours.</span></li>
+        <li><strong>Actions</strong><span>Acknowledge or suppress affects the current attention item only. Saving policy changes affects future observations.</span></li>
+      </ol>
+      <p class="attention-note"><strong>Start safely:</strong> review Diagnostics first, then edit a binding or rule only if the live signal is present and fresh. A blank or stale signal cannot produce a reliable alert.</p>
+    </section>
+
+    <section class="summary-grid" aria-label="Live attention summary">
+      <article><span>Active items</span><strong id="active-count">—</strong></article>
+      <article><span>Fresh signals</span><strong id="signal-count">—</strong></article>
+      <article><span>Configured displays</span><strong id="display-count">—</strong></article>
+      <article><span>Policy state</span><strong id="policy-state">—</strong></article>
+    </section>
+
+    <section class="admin-card">
+      <div class="section-title"><div><h2>Active attention</h2><p>Messages currently eligible for display. These are results of the signals and rules below, not a list of devices.</p></div><button type="button" class="secondary" id="refresh">Refresh</button></div>
+      <div id="active-items" class="compact-list"></div>
+    </section>
+
+    <section class="admin-card">
+      <div class="section-title"><div><h2>Policy</h2><p>Global limits and delivery behavior. These settings apply after a signal matches a rule.</p></div><button type="button" class="secondary" data-expand="policy-editor">Edit policy</button></div>
+      <div id="policy-summary" class="summary-copy"></div>
+      <div id="policy-editor" hidden></div>
+    </section>
+
+    <details class="admin-card grouping" id="signal-binding-group">
+      <summary><span><b>Signal bindings</b><small>Home Assistant entities that create household observations.</small></span><em id="signal-binding-count">0 bindings</em></summary>
+      <div class="group-body"><div class="section-title"><p>Search, review, or edit a binding only when needed.</p><button type="button" class="secondary" id="add-signal" data-rebuild>Add binding</button></div>
+        <label class="search"><span class="visually-hidden">Search signal bindings</span><input id="signal-search" data-rebuild type="search" placeholder="Search entity, category, or location"></label>
+        <div id="signal-bindings" class="editable-list"></div>
+      </div>
+    </details>
+
+    <details class="admin-card grouping" id="alert-entities-json">
+      <summary><span><b>Alert entities · JSON</b><small>Add or remove Home Assistant entities in one editable list.</small></span></summary>
+      <div class="group-body">
+        <p>Each entry needs an <code>entity_id</code>. Set <code>category</code> to match a warning rule below; <code>location</code> groups devices in the household view. Saving validates the list and replaces the current bindings.</p>
+        <div class="field-tools"><label for="signal-bindings-json">Monitored entity bindings</label><button type="button" class="secondary" id="format-signal-json">Format JSON</button></div>
+        <textarea id="signal-bindings-json" class="entity-json" spellcheck="false" aria-describedby="signal-bindings-json-help signal-bindings-json-error"></textarea>
+        <small id="signal-bindings-json-help">JSON array example: [{"entity_id":"binary_sensor.front_door","category":"exterior_door","location":"entrance"}]. Rules with explicit entity lists can be edited below.</small>
+        <small id="signal-bindings-json-error" class="mq-field-error" role="alert" hidden></small>
+      </div>
+    </details>
+
+    <details class="admin-card grouping" id="context-binding-group">
+      <summary><span><b>Context bindings</b><small>Small household facts that policy conditions can reference.</small></span><em id="context-binding-count">0 bindings</em></summary>
+      <div class="group-body"><div class="section-title"><p>Open a context only when its source or value map needs work.</p><button type="button" class="secondary" id="add-context" data-rebuild>Add context</button></div>
+        <div id="context-bindings" class="editable-list"></div>
+      </div>
+    </details>
+
+    <section class="admin-card">
+      <div class="section-title"><div><h2>Rules</h2><p>Each rule matches observations, chooses delivery, and can escalate over time.</p></div><button type="button" class="secondary" id="add-rule" data-rebuild>Add rule</button></div>
+      <label class="search"><span class="visually-hidden">Search rules</span><input id="rule-search" data-rebuild type="search" placeholder="Search rule ID, title, or matched signal"></label>
+      <div id="rules" class="editable-list"></div>
+    </section>
+
+    <section class="admin-card diagnostics">
+      <div class="section-title"><div><h2>Diagnostics</h2><p>Read-only freshness, decisions, context, and recent history.</p></div></div>
+      <details><summary>Display decisions</summary><div id="display-decisions"></div></details>
+      <details><summary>Signals</summary><div id="signals"></div></details>
+      <details><summary>House context</summary><pre id="context"></pre></details>
+      <details><summary>Recent history</summary><div id="history" aria-live="polite"><p class="empty">Loading history…</p></div></details>
+    </section>
+
+    <footer class="savebar"><span id="save-status" role="status" aria-live="polite"></span><button type="button" class="secondary" id="discard" disabled>Discard changes</button><button type="button" class="primary" id="save" disabled>Save attention policy</button></footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,71 @@
+# Copy to AppDaemon's apps.yaml and replace every example entity, receiver,
+# browser ID, URL, and timezone with values from your Home Assistant instance.
+# Remove optional mappings/apps you do not have before starting AppDaemon.
+
+ock_ambient:
+  module: ock_ambient
+  class: OpenCastKitsAmbient
+  bridge_client_config: /config/ock-bridge/client.json
+  bridge_ca_cert: /config/ock-bridge/server.crt
+  kiosk_browser: example-browser-mod-id
+  presence_timezone: Etc/UTC
+  entities:
+    sensor: sensor.example_illuminance
+    weather: weather.example_home
+    feels_like: sensor.example_feels_like
+    weather_summary: sensor.example_weather_summary
+    cloud_cover: sensor.example_cloud_cover
+    visibility: sensor.example_visibility
+    moon_phase: sensor.example_moon_phase
+    sun: sun.sun
+    xbox_now_playing: sensor.example_xbox_now_playing
+    xbox_activity: sensor.example_xbox_activity
+    xbox_in_game: sensor.example_xbox_in_game
+    xbox_poster: sensor.example_xbox_poster
+    # Optional occupancy source for a secondary display. Remove when unused.
+    secondary_occupancy: binary_sensor.example_secondary_display_occupied
+  cast_receivers:
+    192.0.2.20: media_player.example_living_room_display
+  sports_entities:
+    nhl: sensor.example_nhl
+    ufc: sensor.example_ufc
+    pfl: sensor.example_pfl
+  presence_rooms:
+    192.0.2.20:
+      occupancy_entity: binary_sensor.example_living_room_occupied
+      sleep_protected: true
+  sleep_entities:
+    - input_boolean.example_household_asleep
+  # Optional calendar source for UFC event details.
+  ufc_calendar_entity: calendar.example_ufc
+
+ock_sources:
+  module: ock_sources
+  class: OpenCastKitsSources
+  bridge_client_config: /config/ock-bridge/client.json
+  bridge_ca_cert: /config/ock-bridge/server.crt
+  ock_url: http://opencastkits.example:8084
+  radar_entity: camera.example_radar
+  sensor_prefix: sensor.example_weather_
+  kiosk_browser: example-browser-mod-id
+  kiosk_browser_path_entity: sensor.example_kiosk_browser_path
+  kiosk_screen_entity: light.example_kiosk_screen
+  kiosk_idle_entity: sensor.example_kiosk_idle_seconds
+  kiosk_idle_seconds: 30
+  calendar_include_terms:
+    - birthday
+    - garbage
+    - holiday
+  calendar_exclude_terms:
+    - workday
+    - game release
+  calendar_lookahead_days: 21
+  house_summary_entities:
+    laundry: sensor.example_laundry_status
+
+ock_attention:
+  module: ock_attention
+  class: OpenCastKitsAttention
+  bridge_client_config: /config/ock-bridge/client.json
+  bridge_ca_cert: /config/ock-bridge/server.crt
+  ock_url: http://opencastkits.example:8084

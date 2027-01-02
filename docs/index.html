@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="OpenCastKits: information at a glance, so you can rest in peace.">
+  <title>OpenCastKits · Household display</title>
+  <style>
+    :root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,sans-serif;background:#0b1020;color:#eef3ff;font-size:16px}
+    *{box-sizing:border-box}body{margin:0;line-height:1.6;background:radial-gradient(circle at 80% 2%,#21335c 0,transparent 35%),#0b1020}
+    a{color:#8bd9ff}a:focus-visible{outline:3px solid #80e0ce;outline-offset:4px;border-radius:4px}
+    .wrap{width:min(1120px,calc(100% - 40px));margin:auto}.top{display:flex;justify-content:space-between;align-items:center;padding:24px 0;border-bottom:1px solid #ffffff24;gap:20px}.brand{font-size:1.35rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#fff;text-decoration:none}.nav{display:flex;gap:22px;flex-wrap:wrap}.nav a{color:#c8d7ed;text-decoration:none}.nav a:hover{text-decoration:underline}
+    .hero{padding:90px 0 72px;max-width:790px}.eyebrow{text-transform:uppercase;color:#80e0ce;letter-spacing:.16em;font-size:.78rem;font-weight:800}.hero h1{font-size:clamp(2.7rem,7vw,5.25rem);line-height:1.07;letter-spacing:-.055em;margin:16px 0 24px}.hero p{color:#c6d4e9;font-size:clamp(1.08rem,2vw,1.3rem);max-width:680px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.button{padding:12px 20px;border:1px solid #76d5de;border-radius:10px;text-decoration:none;font-weight:750;color:#081322;background:#80e0ce}.button.secondary{color:#d9ebf9;background:#16243c;border-color:#486587}.button:hover{filter:brightness(1.12)}
+    section{padding:58px 0;border-top:1px solid #ffffff24}h2{font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.2;margin:0 0 15px;letter-spacing:-.035em}section>p{color:#b9cae1;max-width:760px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}.card{padding:24px;border:1px solid #ffffff22;border-radius:16px;background:#14213a}.card h3{margin:0 0 8px;font-size:1.15rem}.card p{margin:0;color:#b9cae1}.wide{grid-column:span 2}.label{display:inline-block;color:#80e0ce;text-transform:uppercase;letter-spacing:.13em;font-size:.75rem;font-weight:800;margin-bottom:10px}
+    .steps{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}.steps p{color:#b9cae1}pre{overflow:auto;background:#08111f;border:1px solid #ffffff24;border-radius:12px;padding:20px;color:#ddf9ee;font-size:.9rem;line-height:1.7}code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}footer{padding:30px 0 50px;color:#a8bdd6;border-top:1px solid #ffffff24}footer a{margin-right:18px}
+    @media(max-width:760px){.top{align-items:flex-start;flex-direction:column}.hero{padding:65px 0 55px}.grid,.steps{grid-template-columns:1fr}.wide{grid-column:auto}section{padding:46px 0}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top"><a class="brand" href="#top">OpenCastKits</a><nav class="nav" aria-label="Page navigation"><a href="#screens">Screens</a><a href="#settings">Settings</a><a href="#start">Run it</a><a href="https://github.com/kj-crash/opencastkits">Source</a></nav></header>
+    <main id="top">
+      <div class="hero"><span class="eyebrow">Information at a glance, so you can rest in peace.</span><h1>One place for what matters at home.</h1><p>OpenCastKits gives a browser kiosk a live household dashboard, weather, media, sports, releases, and alerts. Add a compatible Google Cast screen when it fits your setup.</p><div class="actions"><a class="button" href="https://github.com/kj-crash/opencastkits#run-from-source">Run from source</a><a class="button secondary" href="https://github.com/kj-crash/opencastkits/blob/main/docs/ARCHITECTURE.md">How it works</a></div></div>
+      <section id="screens"><span class="eyebrow">Displays</span><h2>Useful in the room, clear at a glance.</h2><p>Browser and Cast presentations have their own layouts and controls, backed by the same configured sources.</p><div class="grid"><div class="card"><span class="label">/live</span><h3>Household dashboard</h3><p>A responsive view for tablets and browser displays, with live context when something deserves attention.</p></div><div class="card"><span class="label">/kiosk</span><h3>Full-screen kiosk</h3><p>Touch-friendly navigation between home, weather, media, and other configured destinations.</p></div><div class="card"><span class="label">/image</span><h3>Optional Cast receiver</h3><p>Media and context cards for compatible Cast displays. Cast is optional; the browser display stands on its own.</p></div></div></section>
+      <section id="settings"><span class="eyebrow">Configuration</span><h2>Settings follow the job you are doing.</h2><div class="grid"><div class="card wide"><h3>Displays, Sources, Alerts, System</h3><p>Set display behavior, connect providers, choose alert policy, and inspect service health from <code>/settings</code>.</p></div><div class="card"><h3>Layout workspaces</h3><p>Edit Cast cards and Live/Kiosk scenes separately, with previews and controls for each surface.</p></div><div class="card"><h3>Optional connections</h3><p>Media servers, weather, sports, calendars, releases, and Home Assistant signals appear when configured.</p></div><div class="card wide"><h3>Trusted LAN</h3><p>Enable <code>OCK_AUTH_USER</code> and <code>OCK_AUTH_PASSWORD_HASH</code> for browser/API login. Keep the service on a trusted network and never port-forward it without authentication.</p></div></div></section>
+      <section id="start"><span class="eyebrow">Source build</span><h2>Start with a browser. Add Cast later.</h2><div class="steps"><div><p>Run the portable Compose file from the repository. It builds locally and stores state in <code>./data</code>.</p><p>Open <code>http://YOUR-LAN-IP:8084/settings</code>. For Cast, set <code>PAGE_URL</code> to a URL the receiver can reach and select its display in the Cast layout workspace.</p><p>See the <a href="https://github.com/kj-crash/opencastkits#security-boundary">security boundary</a> before connecting it to a wider network.</p></div><pre><code>docker compose --env-file opencastkits.env -f compose.yaml up -d --build
+# Browser: http://YOUR-LAN-IP:8084/live
+# Settings: http://YOUR-LAN-IP:8084/settings</code></pre></div></section>
+    </main>
+    <footer><p>OpenCastKits is independently maintained from the original project by Jamison Fitz. Original attribution and contributor credits remain in <a href="https://github.com/kj-crash/opencastkits/blob/main/CREDITS.md">CREDITS.md</a>.</p><a href="https://github.com/kj-crash/opencastkits">Source</a><a href="https://github.com/kj-crash/opencastkits/blob/main/LICENSE">MIT license</a></footer>
+  </div>
+</body>
+</html>

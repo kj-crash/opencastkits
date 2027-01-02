@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head><link rel="icon" href="/brand/favicon-dark.ico" type="image/x-icon">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="preload" href="/assets/fonts/JTUSjIg69CK48gW7PXooxW4.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="/assets/fonts/TK3_WkUHHAIjg75cFRf3bXL8LICs18NvgUE.ttf" as="font" type="font/ttf" crossorigin>
+  <title>OpenCastKits — Display tests</title>
+  <link rel="stylesheet" href="/assets/fonts/google-fonts.css?v=2.15.47">
+  <link rel="stylesheet" href="/control-shell.css?v=2.15.47">
+  <link rel="stylesheet" href="/settings-admin.css?v=2.15.47">
+<link rel="stylesheet" href="/control-touch-contract.css?v=2.15.47">
+  <link rel="stylesheet" href="/control-shell-narrow.css?v=2.15.47">
+  <script defer src="/numeric-controls.js?v=2.15.47"></script>
+  <script defer src="/control-shell.js?v=2.15.47"></script>
+  <script defer src="/display-tests.js?v=2.15.47"></script>
+</head>
+<body class="admin-touch-contract mq-controls">
+  <main class="settings-admin test-page">
+    <header class="page-head mq-page-head"><p class="mq-eyebrow">Preview tools</p><h1>Test screens</h1><p>Show a temporary sample or current provider context. Tests expire automatically and never change provider settings.</p></header>
+    <p id="message" class="status" role="status" aria-live="polite">Loading available screens…</p>
+    <section class="admin-card test-grid">
+      <div>
+        <div class="section-title"><div><h2>Choose a screen</h2><p>Live data uses the current provider result. Samples are safe fixtures.</p></div><button class="secondary" id="refresh" type="button">Refresh</button></div>
+        <label>Screen<select id="screen" name="screen"></select></label>
+        <label>Destination<select id="destination" name="destination"><option value="live">Live / Kiosk</option><option value="cast">Cast display</option><option value="both">Live / Kiosk + selected Cast display</option></select></label>
+        <div id="cast-row"><label>Cast display<select id="cast" name="cast"></select></label><small id="cast-status" class="summary-copy" role="status" aria-live="polite">Cast discovery runs separately.</small></div>
+        <label>Duration<select id="duration" name="duration"><option value="30">30 seconds</option><option value="120" selected>2 minutes</option><option value="300">5 minutes</option><option value="900">15 minutes</option></select></label>
+        <div class="inline-actions"><button class="primary" id="show" type="button">Show temporary screen</button><button class="secondary" id="clear" type="button">Clear active test</button></div>
+        <div id="active-test" class="summary-copy active-test" role="status" aria-live="polite"></div>
+      </div>
+      <aside class="test-aside"><h2>Open a display</h2><a href="/live" target="_blank" rel="noopener">Live display ↗</a><a href="/kiosk" target="_blank" rel="noopener">Kiosk display ↗</a><a href="/image" target="_blank" rel="noopener">Cast receiver ↗</a><p>For a Cast test, select a discovered display. The test is removed when its timer finishes or when you clear it.</p></aside>
+    </section>
+  </main>
+</body>
+</html>

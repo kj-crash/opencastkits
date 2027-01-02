@@ -1,0 +1,23 @@
+[Unit]
+Description=Constrained MQTT backlight control for the Home Assistant kiosk
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=@KIOSK_USER@
+Group=@KIOSK_GROUP@
+Environment=XDG_RUNTIME_DIR=/run/user/@KIOSK_UID@
+Environment=DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/@KIOSK_UID@/bus
+Environment=OCK_BACKLIGHT_POWER=@BACKLIGHT_DIR@/bl_power
+ExecStart=@KIOSK_PYTHON@ @DISPLAY_AGENT_PATH@
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=read-only
+ProtectSystem=strict
+ReadWritePaths=@BACKLIGHT_DIR@
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en"><head><link rel="icon" href="/brand/favicon-dark.ico" type="image/x-icon"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preload" href="/assets/fonts/JTUSjIg69CK48gW7PXooxW4.ttf" as="font" type="font/ttf" crossorigin><link rel="preload" href="/assets/fonts/TK3_WkUHHAIjg75cFRf3bXL8LICs18NvgUE.ttf" as="font" type="font/ttf" crossorigin><title>OpenCastKits — Live screen builder</title>
+  <link rel="preload" href="/assets/fonts/JTUSjIg69CK48gW7PXooxW4.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+:root{color-scheme:dark;--bg:#100b22;--panel:#1b1233;--line:#53316e;--text:#fff0fb;--muted:#c3a9d4;--accent:#ff4fc8}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,sans-serif}a{color:var(--accent)}header.page{max-width:1420px;margin:auto;padding:20px 24px 0}nav{display:flex;gap:18px;flex-wrap:wrap}h1{font-size:26px;margin:22px 0 5px}p{color:var(--muted);line-height:1.5;margin:0 0 16px}main{max-width:1420px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px;padding:20px 24px;align-items:start}.canvas{min-width:0;position:sticky;top:16px}.preview{border:1px solid var(--line);border-radius:16px;background:#000;overflow:hidden}iframe{display:block;width:100%;aspect-ratio:16/10;border:0}.surfaces,.chips,.actions,.align{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}button,select,input[type=number]{font:inherit;color:var(--text);background:#0b0e14;border:1px solid var(--line);border-radius:9px;padding:10px;cursor:pointer}button:hover{border-color:var(--accent)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}button[aria-selected=true],button[aria-pressed=true]{border-color:var(--accent);background:#291542}.chips{margin-top:16px}.chip{border-radius:99px}.chip.off{color:var(--muted);border-style:dashed}.controls{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:20px}h2{font-size:19px;margin:0 0 15px}.field{margin:18px 0}.field label{display:flex;justify-content:space-between;align-items:center;font-weight:650;margin-bottom:8px}output{color:var(--accent)}input[type=range]{width:100%;accent-color:var(--accent)}select{width:100%}input[type=color]{width:48px;height:32px;padding:0;border:0;background:transparent}.field small{display:block;color:var(--muted);margin-top:5px}.primary{background:var(--accent);color:#100b22;font-weight:800;border-color:var(--accent)}.savebar{position:sticky;bottom:0;background:var(--panel);padding-top:16px;border-top:1px solid var(--line);margin-top:20px}.savebar .actions{margin-bottom:8px}.savebar button{flex:1}.status{min-height:42px;color:var(--muted);font-size:13px;line-height:1.5}.check{display:flex;gap:8px;align-items:center;margin:16px 0}summary{cursor:pointer;color:var(--muted);padding:14px 0}.slider-editor{border-top:1px solid var(--line);padding:0}.slider-editor summary{display:flex;justify-content:space-between;align-items:center;min-height:44px;font-weight:650}.slider-editor summary output{margin-left:8px}.slider-editor .field{margin:0 0 10px}.hint{font-size:13px;margin-top:12px}.align button{flex:1}button:disabled{opacity:.45;cursor:default}.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@media(max-width:850px){main{grid-template-columns:1fr;padding:14px}.canvas{position:static}header.page{padding:16px 14px 0}.controls{padding:18px}.surfaces button{flex:1;white-space:nowrap}.savebar{position:static;background:var(--panel);bottom:auto}}
+#weather-views[hidden]{display:none}
+ .preview{position:relative;margin:auto}
+#preview{position:absolute;inset:0;transform-origin:0 0;max-width:none}
+.preview-options{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.preview-options label{flex:1 1 200px;min-width:0;color:var(--muted)}
+.range-with-number{display:grid;grid-template-columns:minmax(0,1fr) 76px;gap:10px;align-items:center}
+.range-with-number input[type=number]{width:100%;padding:7px 8px}
+input[type=range]{touch-action:none}
+.mobile-slider-lock{display:none}
+@media(max-width:850px){.mobile-slider-lock{display:inline-flex;margin:8px 0 4px}.mobile-sliders-locked .controls input[type=range]{pointer-events:none;opacity:.6}}
+.preview-options select{display:block;width:100%;min-width:0;margin-top:4px}
+#weather-views{margin-top:12px}
+</style>
+<link rel="stylesheet" href="/assets/fonts/google-fonts.css?v=2.15.47">
+<link rel="stylesheet" href="/control-shell.css?v=2.15.47">
+<link rel="stylesheet" href="/control-touch-contract.css?v=2.15.47">
+<link rel="stylesheet" href="/control-shell-narrow.css?v=2.15.47">
+<script defer src="/numeric-controls.js?v=2.15.47"></script><script defer src="/control-shell.js?v=2.15.47"></script><script src="/settings-draft.js?v=2.15.47"></script></head><body class="admin-touch-contract mq-controls mobile-sliders-locked">
+<header class="page mq-page-head"><p class="mq-eyebrow">Live / Kiosk screens</p><h1>Layout</h1><p>Choose a screen, then arrange its items in the preview. Sports and Events &amp; media edit display scenes. Their destination pages in the Live menu use separate layouts.</p></header><div class="mq-profile-row"><nav class="mq-profile-picker" aria-label="Layout profile"><a href="/settings/layout?profile=cast">Cast cards</a><a href="/settings/layout?profile=live" aria-current="page">Live / Kiosk screens</a></nav></div>
+<main><section class="canvas" aria-label="Screen preview"><div class="surfaces" id="surfaces" role="tablist" aria-label="Preview surface"></div><div id="surface-panel" role="tabpanel"><div class="preview-options">
+<label>Preview display<select id="preview-size">
+<option value="">Saved size</option><option>1024 × 600</option><option>1280 × 800</option>
+<option>1920 × 1080</option><option>1080 × 1920</option></select></label>
+<label>Preview card<select id="preview-card"></select></label>
+</div><div class="preview"><iframe id="preview" title="Interactive preview of the selected Live screen"></iframe></div><div class="actions" id="weather-views" hidden><button type="button" data-weather-view="weather-clear" aria-pressed="true">Conditions &amp; forecast</button><button type="button" data-weather-view="weather" aria-pressed="false">Rain &amp; radar</button></div><div class="chips" id="chips" role="group" aria-label="Select a screen item"></div><p class="hint">Tap an item in the preview to edit it. Drag to move it. Preview choices are temporary. Cards on the same tab share one layout.</p></div></section>
+<aside class="controls"><h2 id="selected-title">Clock</h2><label class="check"><input id="visible" type="checkbox"> Show this item</label>
+<p id="position-help" class="hint">Positions and width are percentages; size is a multiplier from 0.3× to 3×.</p>
+<button id="mobile-slider-lock" class="mobile-slider-lock" type="button" aria-pressed="false">Enable slider adjustments</button>
+<div id="position-controls">
+<details class="slider-editor" open><summary>Horizontal position <output id="xOut">0%</output></summary><div class="field range-with-number"><label class="visually-hidden" for="position-x">Horizontal position</label><input id="position-x" data-field="x" type="range" min="-100" max="100" step="0.1" aria-describedby="position-help"><input data-field="x" data-number-field="x" type="number" min="-100" max="100" step="0.1" aria-label="Exact horizontal position" aria-describedby="position-help"></div></details>
+<details class="slider-editor"><summary>Vertical position <output id="yOut">0%</output></summary><div class="field range-with-number"><label class="visually-hidden" for="position-y">Vertical position</label><input id="position-y" data-field="y" type="range" min="-100" max="100" step="0.1" aria-describedby="position-help"><input data-field="y" data-number-field="y" type="number" min="-100" max="100" step="0.1" aria-label="Exact vertical position" aria-describedby="position-help"></div></details>
+<details class="slider-editor"><summary>Width <output id="widthOut">25%</output></summary><div class="field range-with-number"><label class="visually-hidden" for="position-width">Width</label><input id="position-width" data-field="width" type="range" min="5" max="100" step="1" aria-describedby="position-help"><input data-field="width" data-number-field="width" type="number" min="5" max="100" step="1" aria-label="Exact width" aria-describedby="position-help"></div></details>
+<details class="slider-editor"><summary>Size <output id="scaleOut">100%</output></summary><div class="field range-with-number"><label class="visually-hidden" for="position-scale">Size</label><input id="position-scale" data-field="scale" type="range" min="0.3" max="3" step="0.05" aria-describedby="position-help"><input data-field="scale" data-number-field="scale" type="number" min="0.3" max="3" step="0.05" aria-label="Exact size" aria-describedby="position-help"></div></details>
+<div class="field"><label for="item-font">Font</label><select id="item-font" data-field="font"><option value="">Screen default</option><option value="system">System</option><option value="playfair">Playfair</option><option value="grotesk">Space Grotesk</option><option value="orbitron">Orbitron</option><option value="oswald">Oswald</option><option value="montserrat">Montserrat</option></select></div>
+<div class="field"><label for="item-color">Color <input id="item-color" data-field="color" type="color" value="#ffffff"></label><button id="default-color" type="button">Use screen color</button></div>
+<div class="align" aria-label="Text alignment"><button data-align="left" aria-pressed="false">Left</button><button data-align="center" aria-pressed="false">Center</button><button data-align="right" aria-pressed="false">Right</button></div>
+<div class="actions"><button id="snap">Snap to grid</button><button id="reset-item">Reset item</button></div></div>
+<details><summary>Theme, clock &amp; screen-wide sizes</summary><div class="field"><label for="liveTheme">Live / Kiosk theme</label><select id="liveTheme"><option value="synthwave">Synthwave violet</option><option value="ice">Ice</option><option value="crimson">Crimson</option><option value="emerald">Emerald</option><option value="concrete">Concrete</option><option value="trophy">Trophy</option><option value="bsides">B-sides</option></select><small class="hint">This changes the Live/Kiosk surface only. Cast cards keep their own theme.</small></div><div class="field"><label for="clockFormat">Clock format</label><select id="clockFormat"><option value="12h">12 hour</option><option value="24h">24 hour</option></select></div><label class="check"><input type="checkbox" id="clockSeconds"> Show seconds</label><p id="size-help" class="hint">Screen-wide sizes are percentages, bounded to 60–180% by the layout model.</p><div id="size-fields"></div></details>
+<button id="reset-surface">Reset this screen's positions</button>
+<details class="code-layout"><summary>Layout JSON</summary><p class="hint">Export a layout to edit it as code, then import the reviewed JSON as a draft. Save applies the draft.</p><div class="actions"><button id="export-layout" type="button">Export JSON</button><button id="import-layout" type="button">Import JSON</button><input id="layout-file" type="file" accept="application/json,.json" hidden></div></details>
+<div class="savebar"><div class="actions"><button class="primary" id="save" disabled>Save Live screens</button><button id="discard" disabled>Discard</button></div><div id="status" class="status" role="status" aria-live="polite" aria-atomic="true"></div></div></aside></main>
+<script>
+const $=id=>document.getElementById(id);
+const SURFACES={home:{label:'Home',query:'context-demo=home',blocks:['greeting','clock','date','weather','house','activity','agenda']},sports:{label:'Sports',query:'sports-demo=1',blocks:['clock','date','weather','event','matchup','status','details','rows']},weather:{label:'Weather',query:'context-demo=weather-clear',blocks:['clock','conditions','hours','forecast','radar','headline','details','stats']},media:{label:'Events & media',query:'context-demo=media',blocks:['clock','weather','source','artwork','title','status','details','rows']}};
+let cfg={},saved={},dirty=false,surface='home',selected='clock',ready=false,saving=false;
+const mobileSliderLock=$('mobile-slider-lock');
+mobileSliderLock.onclick=()=>{const locked=document.body.classList.toggle('mobile-sliders-locked');mobileSliderLock.setAttribute('aria-pressed',String(!locked));mobileSliderLock.textContent=locked?'Enable slider adjustments':'Lock slider adjustments'};
+const sizes={sportsClockSize:'Clock base size',sportsArtworkSize:'Artwork base size',sportsTextSize:'Text base size',sportsWeatherSize:'Weather base size'};
+const LIVE_LAYOUT_FORMAT='ock-live-layout',LIVE_LAYOUT_VERSION=1;
+function post(msg){$('preview').contentWindow?.postMessage(msg,location.origin)}
+function title(s){return s.replace(/^./,c=>c.toUpperCase())}
+function enabled(block){return cfg.liveVisibility?.[surface]?.[block]!==false}
+function markDirty(message){dirty=ready&&JSON.stringify(cfg)!==JSON.stringify(saved);$('save').disabled=!dirty||saving;$('discard').disabled=!dirty||saving;if(message)$('status').textContent=message;else if(dirty&&(!$('status').textContent||$('status').textContent.startsWith('Unsaved')))$('status').textContent='Unsaved changes — the preview shows your draft.';else if(!dirty&&$('status').textContent.startsWith('Unsaved'))$('status').textContent=''}
+function send(){post({type:'ock-cfg',cfg})}
+function select(block){selected=block;drawChips();$('selected-title').textContent=title(block);$('visible').checked=enabled(block);post({type:'ock-live-select',block})}
+function drawChips(){
+ const chips=$('chips');
+ if(chips.dataset.surface!==surface){
+  chips.replaceChildren(...SURFACES[surface].blocks.map(block=>{
+   const button=document.createElement('button');
+   button.type='button';
+   button.className='chip';
+   button.dataset.block=block;
+   button.onclick=()=>select(block);
+   return button;
+  }));
+  chips.dataset.surface=surface;
+ }
+ for(const button of chips.children){
+  const {block}=button.dataset;
+  const shown=enabled(block);
+  button.classList.toggle('off',!shown);
+  button.textContent=title(block)+(shown?'':' · hidden');
+  button.setAttribute('aria-pressed',String(block===selected));
+ }
+}
+const surfaceTabs=Object.entries(SURFACES).map(([id,{label}])=>{
+ const button=document.createElement('button');
+ button.id='surface-tab-'+id;
+ button.type='button';
+ button.setAttribute('role','tab');
+ button.setAttribute('aria-controls','surface-panel');
+ button.dataset.surface=id;
+ button.textContent=label;
+ button.onclick=()=>{if(surface!==id){surface=id;selected='clock';draw()}};
+ return button;
+});
+$('surfaces').append(...surfaceTabs);
+$('surfaces').addEventListener('keydown',event=>{
+ const index=surfaceTabs.indexOf(event.target);
+ if(index===-1)return;
+ const last=surfaceTabs.length-1;
+ const next={ArrowLeft:index===0?last:index-1,ArrowRight:index===last?0:index+1,Home:0,End:last}[event.key];
+ if(next===undefined)return;
+ event.preventDefault();
+ for(const [i,tab] of surfaceTabs.entries())tab.tabIndex=i===next?0:-1;
+ surfaceTabs[next].focus();
+});
+function draw(){
+ for(const tab of surfaceTabs){
+  const current=tab.dataset.surface===surface;
+  tab.setAttribute('aria-selected',String(current));
+  tab.tabIndex=current?0:-1;
+  if(current)$('surface-panel').setAttribute('aria-labelledby',tab.id);
+ }
+ drawCards();
+ drawChips();
+ loadPreview();
+ $('selected-title').textContent=title(selected);
+ $('visible').checked=enabled(selected);
+}
+const box=$('preview').parentElement;
+function scalePreview(){
+ const width=Math.min(3840,Math.max(320,Number(cfg.displayWidth)||1280));
+ const height=Math.min(2160,Math.max(240,Number(cfg.displayHeight)||800));
+ $('preview-size').options[0].textContent='Saved · '+width+' × '+height;
+ const [w,h]=$('preview-size').value ? $('preview-size').value.split(' × ').map(Number) : [width,height];
+ box.style.maxWidth=(w/h*75)+'dvh';
+ const scale=box.clientWidth/w;
+ box.style.height=(h*scale+2)+'px';
+ Object.assign($('preview').style,{width:w+'px',height:h+'px',transform:'scale('+scale+')'});
+}
+new ResizeObserver(scalePreview).observe(box);
+$('preview-size').onchange=scalePreview;
+const samples={sports:'UFC fight night',media:'Gaming event',weather:'Weather'};
+const cards={sports:[],media:[],weather:[]}, choices={};
+function drawCards(){
+ const picker=$('preview-card');
+ picker.replaceChildren();
+ if(surface==='home'){
+  picker.add(new Option('Current household','household'));
+  picker.add(new Option('Sample · Home',''));
+  picker.value=choices.home??'household';
+ }else{
+  cards[surface].forEach((card,i)=>picker.add(new Option(
+   String(card.source||card.type).toUpperCase()+' · '+[card.title||card.status||card.type,card.subtitle].filter(Boolean).join(' · '),String(i))));
+  picker.add(new Option('Sample · '+samples[surface],''));
+  picker.value=surface in choices?choices[surface]:'';
+ }
+ $('weather-views').hidden=surface!=='weather'||picker.value!=='';
+}
+async function loadCards(){
+ try{
+  const response=await fetch('/contexts',{cache:'no-store'});
+  if(!response.ok)return;
+  const data=await response.json(),seen=new Set();
+  for(const card of [...(data.contexts||[]),...Object.values(data.browse||{}).flat()]){
+   if(!card?.id||!card.type||seen.has(card.id)||String(card.id).startsWith('screen-test:')||
+      ['expired','house_summary'].includes(card.type)||Date.parse(card.expires)<=Date.now()||
+      (card.targets?.length&&!card.targets.includes('kiosk')))continue;
+   seen.add(card.id);
+   const group=/^(nhl|ufc|pfl|nba|mls)_/.test(card.type)?'sports':card.type==='weather'?'weather':'media';
+   cards[group].push(card);
+  }
+  // Never interrupt a draft if the feed arrives after a tab was opened.
+  if(surface!=='home'){choices[surface]=$('preview-card').value;drawCards()}
+ }catch{ /* Samples remain available offline. */ }
+}
+$('preview-card').onchange=()=>{choices[surface]=$('preview-card').value;drawCards();loadPreview()};
+function selectedCard(){return cards[surface]?.[$('preview-card').value]}
+function loadPreview(){
+ scalePreview();
+ const household=selectedCard()||$('preview-card').value==='household';
+ const query=(selectedCard()?'context-demo=selected':SURFACES[surface].query)+(household?'&household=1':'');
+ $('preview').src='/live?demo=1&edit=1&'+query;
+}
+loadCards();
+function sync(){ $('liveTheme').value=cfg.liveTheme||'synthwave'; for(const [id] of Object.entries(sizes)){$(id).value=cfg[id]||100;$(id+'Out').textContent=$(id).value+'%'}$('clockFormat').value=cfg.clockFormat||'12h';$('clockSeconds').checked=!!cfg.clockSeconds;draw()}
+for(const [id,label] of Object.entries(sizes)){const wrap=document.createElement('div');wrap.className='field';wrap.innerHTML=`<label for="${id}">${label}<output id="${id}Out"></output></label><input id="${id}" type="range" min="60" max="180" step="1" aria-describedby="size-help">`;$('size-fields').append(wrap);$(id).oninput=()=>{cfg[id]=Number($(id).value);$(id+'Out').textContent=$(id).value+'%';send();markDirty()}}
+document.querySelectorAll('[data-weather-view]').forEach(button=>button.onclick=()=>{
+ if(surface!=='weather')return;
+ const query='context-demo='+button.dataset.weatherView;
+ if(SURFACES.weather.query===query)return;
+ SURFACES.weather.query=query;
+ for(const view of $('weather-views').children)view.setAttribute('aria-pressed',String(view===button));
+ loadPreview();
+});
+$('preview').onload=()=>{send();if(selectedCard())post({type:'ock-preview-card',context:selectedCard()});setTimeout(()=>select(selected),600)};
+window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==$('preview').contentWindow||saving)return;const m=e.data||{};
+ if(m.type==='ock-live-layout'){cfg.liveLayout=m.layout;markDirty()}
+ if(m.type==='ock-live-selection'&&m.surface===surface){selected=m.block;drawChips();$('selected-title').textContent=title(selected);$('visible').checked=enabled(selected);const v=m.values||{};for(const field of ['x','y','width','scale']){const value=v[field]??(field==='scale'?1:0);document.querySelectorAll(`[data-field="${field}"]`).forEach(input=>input.value=value);$(field+'Out').textContent=field==='scale'?Math.round(Number(value)*100)+'%':Number(value).toFixed(field==='x'||field==='y'?1:0)+'%'}$('item-font').value=v.font||'';$('item-color').value=v.color||'#ffffff';document.querySelectorAll('[data-align]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.align===v.align)))}
+});
+document.querySelectorAll('[data-field]').forEach(el=>el.oninput=()=>{const field=el.dataset.field;const value=['font','color'].includes(field)?el.value:Number(el.value);document.querySelectorAll(`[data-field="${field}"]`).forEach(input=>{if(input!==el)input.value=el.value});if(['x','y','width','scale'].includes(field))$(field+'Out').textContent=field==='scale'?Math.round(value*100)+'%':Number(value).toFixed(field==='x'||field==='y'?1:0)+'%';post({type:'ock-live-set',field,value})});
+document.querySelectorAll('.slider-editor').forEach(details=>details.addEventListener('toggle',()=>{if(!details.open)return;document.querySelectorAll('.slider-editor').forEach(other=>{if(other!==details)other.open=false})}));
+document.querySelectorAll('[data-align]').forEach(b=>b.onclick=()=>post({type:'ock-live-set',field:'align',value:b.dataset.align}));
+$('default-color').onclick=()=>post({type:'ock-live-set',field:'color',value:''});
+$('visible').onchange=()=>{cfg.liveVisibility??={};cfg.liveVisibility[surface]??={};cfg.liveVisibility[surface][selected]=$('visible').checked;drawChips();send();markDirty()};
+$('snap').onclick=()=>post({type:'ock-live-snap'});$('reset-item').onclick=()=>post({type:'ock-live-reset'});$('reset-surface').onclick=()=>post({type:'ock-live-reset',surface:true});
+$('clockFormat').onchange=()=>{cfg.clockFormat=$('clockFormat').value;send();markDirty()};$('clockSeconds').onchange=()=>{cfg.clockSeconds=$('clockSeconds').checked;send();markDirty()};
+$('liveTheme').onchange=()=>{cfg.liveTheme=$('liveTheme').value;send();markDirty()};
+function layoutDocument(){return {format:LIVE_LAYOUT_FORMAT,version:LIVE_LAYOUT_VERSION,liveTheme:cfg.liveTheme||'synthwave',liveLayout:cfg.liveLayout||{},liveVisibility:cfg.liveVisibility||{},clockFormat:cfg.clockFormat||'12h',clockSeconds:!!cfg.clockSeconds,...Object.fromEntries(Object.keys(sizes).map(key=>[key,cfg[key]||100]))}}
+function validateLayoutDocument(doc){
+ if(!doc||typeof doc!=='object'||Array.isArray(doc)||doc.format!==LIVE_LAYOUT_FORMAT||doc.version!==LIVE_LAYOUT_VERSION)throw Error('Expected an ock-live-layout version 1 document.');
+ const cleanMap=(value,allowed,label,visibility=false)=>{if(value===undefined)return {};if(!value||typeof value!=='object'||Array.isArray(value))throw Error(label+' must be an object.');const out={};for(const [surface,blocks] of Object.entries(value)){if(!Object.hasOwn(SURFACES,surface))throw Error('Unknown surface: '+surface);if(!blocks||typeof blocks!=='object'||Array.isArray(blocks))throw Error(label+'.'+surface+' must be an object.');out[surface]={};for(const [block,item] of Object.entries(blocks)){if(!allowed[surface].includes(block))throw Error('Unknown '+surface+' block: '+block);if(visibility){if(typeof item!=='boolean')throw Error('Visibility values must be true or false.');out[surface][block]=item}else{if(!item||typeof item!=='object'||Array.isArray(item))throw Error('Position for '+surface+'.'+block+' must be an object.');out[surface][block]=item}}}return out};
+ const liveLayout=cleanMap(doc.liveLayout,Object.fromEntries(Object.entries(SURFACES).map(([key,value])=>[key,value.blocks])),'liveLayout');
+ const liveVisibility=cleanMap(doc.liveVisibility,Object.fromEntries(Object.entries(SURFACES).map(([key,value])=>[key,value.blocks])),'liveVisibility',true);
+ const liveThemes=['synthwave','ice','crimson','emerald','concrete','trophy','bsides'];
+ if(doc.liveTheme!==undefined&&!liveThemes.includes(doc.liveTheme))throw Error('liveTheme is not a supported theme.');
+ if(doc.clockFormat!==undefined&&!['12h','24h'].includes(doc.clockFormat))throw Error('clockFormat must be 12h or 24h.');
+ if(doc.clockSeconds!==undefined&&typeof doc.clockSeconds!=='boolean')throw Error('clockSeconds must be true or false.');
+ const result={liveTheme:doc.liveTheme||'synthwave',liveLayout,liveVisibility,clockFormat:doc.clockFormat||'12h',clockSeconds:!!doc.clockSeconds};for(const key of Object.keys(sizes)){if(doc[key]!==undefined&&(!Number.isFinite(doc[key])||doc[key]<60||doc[key]>180))throw Error(key+' must be from 60 to 180.');result[key]=doc[key]??100}return result;
+}
+$('export-layout').onclick=()=>{const blob=new Blob([JSON.stringify(layoutDocument(),null,2)+'\n'],{type:'application/json'});const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download='ock-live-layout.json';link.click();URL.revokeObjectURL(url);$('status').textContent='Layout JSON exported.'};
+$('import-layout').onclick=()=> $('layout-file').click();
+$('layout-file').onchange=async()=>{const file=$('layout-file').files?.[0];if(!file)return;try{const incoming=validateLayoutDocument(JSON.parse(await file.text()));Object.assign(cfg,incoming);send();sync();markDirty('Layout JSON imported into your draft. Review it, then Save Live screens.')}catch(error){$('status').textContent='Import failed: '+error.message}finally{$('layout-file').value=''}};
+$('save').onclick=async()=>{if(!ready||saving||!dirty)return;saving=true;OCKDraft.freeze(true);$('status').textContent='Saving…';try{cfg=await OCKDraft.save('/live-settings',saved,cfg);saved=structuredClone(cfg);dirty=false;$('status').textContent='Saved — Live screens update within two seconds.'}catch(e){$('status').textContent='Save failed: '+e.message}finally{saving=false;OCKDraft.freeze(false);markDirty()}};
+$('discard').onclick=async()=>{if(saving)return;try{const response=await fetch('/live-settings.json');if(!response.ok)throw Error(response.status);cfg=await response.json();saved=structuredClone(cfg);dirty=false;sync();markDirty('Draft discarded; current settings loaded.')}catch(e){$('status').textContent='Could not reload settings: '+e.message}};
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+fetch('/live-settings.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(v=>{cfg=v;saved=structuredClone(v);ready=true;sync()}).catch(e=>{$('status').textContent='Could not load settings. Reload to try again.';$('save').disabled=true});
+</script></body></html>

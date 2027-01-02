@@ -1,0 +1,15 @@
+[Unit]
+Description=OpenCastKits and Home Assistant Firefox kiosk
+After=graphical-session.target network-online.target
+Wants=network-online.target
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+EnvironmentFile=%h/.config/ock/kiosk-browser.env
+ExecStart=%h/.local/bin/ock-kiosk-browser-supervisor
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=graphical-session.target
